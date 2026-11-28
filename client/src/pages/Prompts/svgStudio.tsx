@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Check, Copy, Download, Shuffle, Sparkles, Wand2 } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, Shuffle, Sparkles, Wand2 } from "lucide-react";
 import { bullets, Field, Multi, OutputPanel, Pick, pick, Step, useSharedState, type Opt } from "./builders";
 import "./svg.css";
 
@@ -137,6 +137,28 @@ const ICONS: [string, string, string, string][] = [
   ["user", "User", "a person: head and shoulders", `<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>`],
   ["mail", "Mail", "an envelope", `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`],
   ["check", "Check circle", "a tick inside a circle", `<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>`],
+  ["trash", "Trash", "a bin with a lid", `<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>`],
+  ["edit", "Edit", "a pencil", `<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>`],
+  ["download", "Download", "an arrow down onto a tray", `<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>`],
+  ["link", "Link", "two chain links", `<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>`],
+  ["star", "Star", "a five-point star", `<path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L12 17.4l-5.6 2.9 1.1-6.2L3 9.7l6.2-.9z"/>`],
+  ["bookmark", "Bookmark", "a bookmark ribbon", `<path d="M6 3h12v18l-6-4-6 4z"/>`],
+  ["play", "Play", "a play triangle", `<path d="M7 4v16l13-8z"/>`],
+  ["pause", "Pause", "two pause bars", `<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>`],
+  ["camera", "Camera", "a camera body with a lens", `<path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/>`],
+  ["pin", "Map pin", "a location pin", `<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>`],
+  ["cart", "Cart", "a shopping cart", `<path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>`],
+  ["folder", "Folder", "a folder", `<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>`],
+  ["file", "File", "a document with a folded corner", `<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>`],
+  ["globe", "Globe", "a globe with meridians", `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>`],
+  ["bolt", "Bolt", "a lightning bolt", `<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>`],
+  ["filter", "Filter", "a funnel", `<path d="M3 5h18l-7 8v6l-4 2v-8z"/>`],
+  ["plus", "Plus circle", "a plus inside a circle", `<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>`],
+  ["eye", "Eye", "an eye", `<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>`],
+  ["clock", "Clock", "a clock face", `<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>`],
+  ["terminal", "Terminal", "a terminal window with a prompt", `<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>`],
+  ["image", "Image", "a picture frame with a mountain and sun", `<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-9 9"/>`],
+  ["phone", "Mobile", "a smartphone", `<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>`],
 ];
 
 const zigzag = (() => {
@@ -410,6 +432,106 @@ const TEMPLATES: Tpl[] = [
     body: (o) =>
       `<path d="m160 70 70 30v60l-70 30-70-30v-60z" fill="${o.bg}" stroke="${o.ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="m90 100 70 30 70-30M160 130v60" fill="none" stroke="${o.ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="m90 100-22-24 70-30 22 24M230 100l22-24-70-30-22 24" fill="${o.accent}" fill-opacity="0.25" stroke="${o.ink}" stroke-width="2.5" stroke-linejoin="round"/><path d="m160 18 3 8 8 3-8 3-3 8-3-8-8-3 8-3zM206 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${o.accent}"/>`,
   },
+  {
+    id: "mark-spark",
+    name: "Soft spark",
+    cat: "Logo marks",
+    vb: "0 0 64 64",
+    brief: "a soft four-point spark logo mark with rounded tips and a small dot",
+    body: (o) => `<path d="M32 6c2 14 12 24 26 26-14 2-24 12-26 26-2-14-12-24-26-26 14-2 24-12 26-26z" fill="${o.accent}"/><circle cx="50" cy="14" r="4" fill="${o.ink}"/>`,
+  },
+  {
+    id: "mark-stack",
+    name: "Layer stack",
+    cat: "Logo marks",
+    vb: "0 0 64 64",
+    brief: "a logo mark of three stacked rhombus layers, the top one in the accent colour",
+    body: (o) =>
+      `<path d="m32 40 24-10 0 4-24 10-24-10v-4z" fill="${o.ink}" fill-opacity="0.4"/><path d="m32 32 24-10v4L32 36 8 26v-4z" fill="${o.ink}" fill-opacity="0.7"/><path d="M32 8 56 18 32 28 8 18z" fill="${o.accent}"/>`,
+  },
+  {
+    id: "pat-triangles",
+    name: "Triangles",
+    cat: "Patterns",
+    vb: "0 0 240 240",
+    brief: "a seamless pattern of small alternating up and down triangles",
+    body: (o) =>
+      `<defs><pattern id="pat-tri-p" width="30" height="26" patternUnits="userSpaceOnUse"><path d="M15 4 24 22H6z" fill="${o.accent}" fill-opacity="0.45"/></pattern></defs><rect width="240" height="240" fill="${o.bg}"/><rect width="240" height="240" fill="url(#pat-tri-p)"/>`,
+  },
+  {
+    id: "pat-waves",
+    name: "Wavy lines",
+    cat: "Patterns",
+    vb: "0 0 240 240",
+    brief: "a seamless pattern of thin horizontal wavy lines",
+    body: (o) =>
+      `<defs><pattern id="pat-wav-p" width="40" height="16" patternUnits="userSpaceOnUse"><path d="M0 8c10-8 10 8 20 0s10 8 20 0" fill="none" stroke="${o.accent}" stroke-width="1.6"/></pattern></defs><rect width="240" height="240" fill="${o.bg}"/><rect width="240" height="240" fill="url(#pat-wav-p)"/>`,
+  },
+  {
+    id: "shape-ring",
+    name: "Gradient ring",
+    cat: "Shapes",
+    vb: "0 0 200 200",
+    brief: "a thick ring with a conic-style gradient from accent to ink",
+    body: (o) =>
+      `<defs><linearGradient id="ring-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${o.accent}"/><stop offset="1" stop-color="${o.ink}"/></linearGradient></defs><circle cx="100" cy="100" r="66" fill="none" stroke="url(#ring-g)" stroke-width="28"/>`,
+  },
+  {
+    id: "shape-arch",
+    name: "Arch",
+    cat: "Shapes",
+    vb: "0 0 200 200",
+    brief: "a tall arch shape like a window, with a smaller circle in the top",
+    body: (o) => `<path d="M40 190V100a60 60 0 0 1 120 0v90z" fill="${o.accent}"/><circle cx="100" cy="92" r="22" fill="${o.bg}"/>`,
+  },
+  {
+    id: "anim-equalizer",
+    name: "Equalizer",
+    cat: "Animated",
+    vb: "0 0 48 48",
+    brief: "a music equalizer: four bars bouncing at different speeds (SMIL)",
+    body: (o) =>
+      [6, 16, 26, 36]
+        .map(
+          (x, i) =>
+            `<rect x="${x}" y="12" width="6" height="24" rx="3" fill="${o.accent}"><animate attributeName="height" values="10;30;14;26;10" dur="${0.9 + i * 0.17}s" repeatCount="indefinite"/><animate attributeName="y" values="29;9;25;13;29" dur="${0.9 + i * 0.17}s" repeatCount="indefinite"/></rect>`,
+        )
+        .join(""),
+  },
+  {
+    id: "anim-progress",
+    name: "Progress ring",
+    cat: "Animated",
+    vb: "0 0 64 64",
+    brief: "a circular progress ring that fills from 0 to 100% and resets (SMIL)",
+    body: (o) =>
+      `<circle cx="32" cy="32" r="26" fill="none" stroke="${o.ink}" stroke-opacity="0.12" stroke-width="6"/><circle cx="32" cy="32" r="26" fill="none" stroke="${o.accent}" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"><animate attributeName="stroke-dashoffset" values="163.4;0;0" keyTimes="0;0.8;1" dur="2.4s" repeatCount="indefinite"/></circle>`,
+  },
+  {
+    id: "ill-phone",
+    name: "Phone mockup",
+    cat: "Illustrations",
+    vb: "0 0 320 200",
+    brief: "a smartphone mockup showing an app screen with a header, a card and a button",
+    body: (o) =>
+      `<rect width="320" height="200" fill="${o.bg}"/><rect x="118" y="12" width="84" height="176" rx="14" fill="${o.ink}"/><rect x="124" y="22" width="72" height="156" rx="9" fill="${o.bg}"/><rect x="146" y="16" width="28" height="4" rx="2" fill="${o.bg}" fill-opacity="0.4"/><rect x="132" y="34" width="40" height="7" rx="3" fill="${o.ink}"/><rect x="132" y="50" width="56" height="48" rx="7" fill="${o.accent}" fill-opacity="0.35"/><rect x="132" y="106" width="56" height="5" rx="2.5" fill="${o.ink}" fill-opacity="0.3"/><rect x="132" y="116" width="40" height="5" rx="2.5" fill="${o.ink}" fill-opacity="0.3"/><rect x="132" y="152" width="56" height="16" rx="8" fill="${o.accent}"/>`,
+  },
+  {
+    id: "ill-team",
+    name: "Team avatars",
+    cat: "Illustrations",
+    vb: "0 0 320 200",
+    brief: "a row of four overlapping round team avatars with simple head-and-shoulder silhouettes and a '+12' bubble",
+    body: (o) =>
+      `<rect width="320" height="200" fill="${o.bg}"/>` +
+      [0, 1, 2, 3]
+        .map((i) => {
+          const cx = 76 + i * 46;
+          return `<g><circle cx="${cx}" cy="100" r="30" fill="${i % 2 ? o.accent : o.ink}" fill-opacity="${i % 2 ? 0.55 : 0.85}" stroke="${o.bg}" stroke-width="4"/><circle cx="${cx}" cy="92" r="9" fill="${o.bg}"/><path d="M${cx - 15} 120a15 13 0 0 1 30 0z" fill="${o.bg}"/></g>`;
+        })
+        .join("") +
+      `<circle cx="260" cy="100" r="30" fill="${o.bg}" stroke="${o.ink}" stroke-opacity="0.2" stroke-width="2"/><path d="M247 100h10M252 95v10" stroke="${o.ink}" stroke-width="3" stroke-linecap="round"/><path d="M263 94l4-2v16" fill="none" stroke="${o.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M272 95a4 4 0 0 1 7 2c0 3-7 7-7 11h8" fill="none" stroke="${o.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  },
 ];
 
 const isIcon = (t: Tpl) => t.cat === "Icons";
@@ -511,6 +633,171 @@ function Gallery({ pal, onCustomize }: { pal: Pal; onCustomize: (t: Tpl) => void
         })}
       </div>
       {list.length === 0 && <p className="pl-empty">No SVGs match that search.</p>}
+    </>
+  );
+}
+
+// ───────────────────────────── brands (Simple Icons, CC0) ─────────────────────────────
+
+type Brand = { s: string; t: string; h: string; g?: string };
+type BrandIndex = { source: string; license: string; version: string; count: number; icons: Brand[] };
+
+const POPULAR = (
+  "google netflix youtube spotify apple github figma vercel claude anthropic discord notion stripe react nextdotjs typescript javascript python " +
+  "docker tailwindcss supabase firebase meta instagram facebook x tiktok whatsapp telegram reddit airbnb uber paypal shopify wordpress " +
+  "dropbox googledrive gmail zoom twitch steam playstation android linux ubuntu nodedotjs vite npm git gitlab framer webflow cloudflare netlify " +
+  "postgresql mongodb redis kotlin swift rust go flutter googlechrome firefoxbrowser safari visa mastercard coinbase pinterest snapchat " +
+  "medium dribbble behance producthunt"
+).split(" ");
+
+let brandCache: Promise<BrandIndex> | null = null;
+const loadBrands = () => (brandCache ??= fetch("/data/brands.json").then((r) => r.json() as Promise<BrandIndex>));
+
+function useBrands() {
+  const [data, setData] = useState<BrandIndex | null>(null);
+  const [err, setErr] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    loadBrands()
+      .then((d) => alive && setData(d))
+      .catch(() => {
+        brandCache = null;
+        if (alive) setErr(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return { data, err };
+}
+
+const lum = (hex: string) => {
+  const n = parseInt(hex, 16);
+  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => c / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+async function brandSvg(b: Brand, color: string | null) {
+  const raw = await fetch(`/brands/${b.s}.svg`).then((r) => r.text());
+  return color ? raw.replace("<svg ", `<svg fill="${color}" `) : raw;
+}
+
+const PAGE = 96;
+
+function Brands() {
+  const { data, err } = useBrands();
+  const [q, setQ] = useState("");
+  const [view, setView] = useState<"popular" | "all">("popular");
+  const [mono, setMono] = useState(false);
+  const [limit, setLimit] = useState(PAGE);
+  const [flash, setFlash] = useFlash();
+  useEffect(() => setLimit(PAGE), [q, view]);
+
+  const list = useMemo(() => {
+    if (!data) return [];
+    const needle = q.trim().toLowerCase();
+    if (needle) {
+      const hits = data.icons.filter((b) => b.t.toLowerCase().includes(needle) || b.s.includes(needle.replace(/[^a-z0-9]/g, "")));
+      return hits.sort((a, b) => Number(!a.t.toLowerCase().startsWith(needle)) - Number(!b.t.toLowerCase().startsWith(needle)));
+    }
+    if (view === "popular") {
+      const by = new Map(data.icons.map((b) => [b.s, b] as const));
+      return POPULAR.map((s) => by.get(s)).filter(Boolean) as Brand[];
+    }
+    return data.icons;
+  }, [data, q, view]);
+
+  if (err) return <p className="pl-empty">Couldn't load the brand icons. Try again in a moment.</p>;
+  if (!data) return <p className="pl-empty">Loading brand icons…</p>;
+
+  const shown = list.slice(0, limit);
+  const act = async (b: Brand, kind: "copy" | "dl") => {
+    const svg = await brandSvg(b, mono ? null : `#${b.h}`);
+    if (kind === "copy") {
+      copyText(svg);
+      setFlash(`b-${b.s}`);
+    } else download(`${b.s}.svg`, svg);
+  };
+
+  return (
+    <>
+      <div className="sv-bar">
+        <input
+          className="sv-search"
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder={`Search ${data.count.toLocaleString()} brands: Netflix, Google, Stripe…`}
+          aria-label="Search brand icons"
+        />
+        <div className="bd-chips" role="group" aria-label="Brand view">
+          <button type="button" className="pl-chip mn-mono" aria-pressed={!q && view === "popular"} onClick={() => (setQ(""), setView("popular"))}>
+            Popular <span>{POPULAR.length}</span>
+          </button>
+          <button type="button" className="pl-chip mn-mono" aria-pressed={!q && view === "all"} onClick={() => (setQ(""), setView("all"))}>
+            All A–Z <span>{data.count.toLocaleString()}</span>
+          </button>
+          <button type="button" className="pl-chip mn-mono" aria-pressed={mono} onClick={() => setMono((m) => !m)}>
+            {mono ? "Mono" : "Brand colour"}
+          </button>
+        </div>
+      </div>
+      {q && <p className="sv-count mn-mono">{list.length.toLocaleString()} matches</p>}
+      <div className="sv-grid brands">
+        {shown.map((b) => {
+          const dark = lum(b.h) > 0.82;
+          return (
+            <article key={b.s} className="sv-card brand">
+              <div className={`sv-prev${dark && !mono ? " dark" : ""}`}>
+                <span
+                  className="sv-mask"
+                  role="img"
+                  aria-label={b.t}
+                  style={{
+                    WebkitMaskImage: `url(/brands/${b.s}.svg)`,
+                    maskImage: `url(/brands/${b.s}.svg)`,
+                    background: mono ? "var(--mn-fg)" : `#${b.h}`,
+                  }}
+                />
+              </div>
+              <div className="sv-meta">
+                <b title={b.t}>{b.t}</b>
+                <button type="button" className="sv-hex mn-mono" onClick={() => (copyText(`#${b.h}`), setFlash(`h-${b.s}`))} title="Copy brand colour">
+                  <i style={{ background: `#${b.h}` }} />
+                  {flash === `h-${b.s}` ? "copied" : `#${b.h}`}
+                </button>
+              </div>
+              <div className="sv-acts">
+                <button type="button" onClick={() => act(b, "copy")} title="Copy SVG code">
+                  {flash === `b-${b.s}` ? <Check size={14} /> : <Copy size={14} />} SVG
+                </button>
+                <button type="button" onClick={() => act(b, "dl")} title="Download .svg" aria-label={`Download ${b.t}`}>
+                  <Download size={14} />
+                </button>
+                {b.g && (
+                  <a className="sv-guide" href={b.g} target="_blank" rel="noopener noreferrer" title="Brand guidelines">
+                    Guidelines <ArrowUpRight size={12} />
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      {list.length === 0 && <p className="pl-empty">No brand matches “{q}”. A few brands aren't in the set because their owners asked to be left out.</p>}
+      {list.length > limit && (
+        <button type="button" className="mn-btn sv-more" onClick={() => setLimit((l) => l + PAGE * 2)}>
+          Show more ({(list.length - limit).toLocaleString()} left)
+        </button>
+      )}
+      <p className="pl-credit">
+        Brand icons from{" "}
+        <a href="https://simpleicons.org" target="_blank" rel="noopener noreferrer">
+          Simple Icons
+        </a>{" "}
+        (CC0, v{data.version}). Logos are trademarks of their owners: use them to refer to the brand, follow its guidelines, and don't imply
+        endorsement.
+      </p>
     </>
   );
 }
@@ -889,7 +1176,7 @@ function Builder({ s, setS, pal }: { s: SvgState; setS: (f: (p: SvgState) => Svg
 
 // ───────────────────────────── studio ─────────────────────────────
 
-type Mode = "templates" | "creator" | "builder";
+type Mode = "templates" | "brands" | "creator" | "builder";
 
 export function SvgStudio() {
   const [s, setS] = useSharedState("svg-builder", S_DEFAULT);
@@ -919,6 +1206,7 @@ export function SvgStudio() {
           {(
             [
               ["templates", `Templates (${TEMPLATES.length})`],
+              ["brands", "Brand icons"],
               ["creator", "Creator"],
               ["builder", "Prompt builder"],
             ] as [Mode, string][]
@@ -947,9 +1235,10 @@ export function SvgStudio() {
         </div>
       </div>
       {mode === "templates" && <Gallery pal={pal} onCustomize={customize} />}
+      {mode === "brands" && <Brands />}
       {mode === "creator" && <Creator pal={pal} />}
       {mode === "builder" && <Builder s={s} setS={setS} pal={pal} />}
-      <p className="pl-credit">Every SVG here is original and free to use (CC0). Colours follow the palette you pick.</p>
+      {mode !== "brands" && <p className="pl-credit">Every SVG here is original and free to use (CC0). Colours follow the palette you pick.</p>}
     </div>
   );
 }
