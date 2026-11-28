@@ -439,7 +439,7 @@ const CATEGORIES: DocCategory[] = [
     id: "repos",
     label: "GitHub Repos",
     tag: "Useful open source",
-    blurb: "Repos worth bookmarking, grouped by job, each with what it's actually for. Star counts change; the use cases don't.",
+    blurb: "Repos worth bookmarking, grouped by job, each with what it's actually for. Includes this season's fast risers on GitHub; newer projects move fast, so check recent activity before you depend on one.",
     guides: [
       {
         title: "Official Anthropic repos",
@@ -485,6 +485,7 @@ const CATEGORIES: DocCategory[] = [
               { repo: "microsoft/playwright-mcp", use: "Let an agent drive a real browser: click through flows, fill forms, take screenshots." },
               { repo: "upstash/context7", use: "Feed the agent current library docs so it stops using outdated APIs." },
               { repo: "punkpeye/awesome-mcp-servers", use: "Find an existing server for almost any service." },
+              { repo: "Ryze-AI-Adgent/open-seo-mcp-skills", use: "Free SEO MCP server and skills: keyword research, rank tracking, site audits and backlinks from inside Claude." },
           ] },
         ],
       },
@@ -500,6 +501,53 @@ const CATEGORIES: DocCategory[] = [
               { repo: "hesreallyhim/awesome-claude-code", use: "Curated list of commands, hooks, workflows and tools for Claude Code." },
               { repo: "Panniantong/Agent-Reach", use: "Give your agent search and read access to X, Reddit, YouTube, GitHub and more from one CLI, with no API fees. Some sites use your own login; respect their terms." },
               { repo: "Aider-AI/aider", use: "A terminal pair programmer that works with many models; handy for comparing approaches." },
+              { repo: "addyosmani/agent-skills", use: "Engineering workflow skills from spec to ship: planning, building, testing, review and release checks the agent follows every time." },
+              { repo: "google/elephant-goldfish-model", use: "Draft a spec with full project context, then have fresh-eyes reviewers check it without the earlier chat to catch hidden assumptions." },
+              { repo: "DietrichGebert/ponytail", use: "Pushes the agent to write less code: smaller diffs and fewer tokens, while risky logic still ships with a test." },
+              { repo: "JuliusBrussee/caveman", use: "Shorter answers and smaller context to cut token use, as a skill plus a local proxy." },
+              { repo: "QingYunA/answer-me-with-html", use: "Makes the agent answer hard questions as a readable one-page HTML document instead of a wall of chat." },
+              { repo: "janestreet/agent_skills", use: "A Socratic tutor skill: it maps what you already know and teaches a new topic one question at a time." },
+              { repo: "erkamyaman/rust-anything", use: "Rewrite an app in Rust piece by piece, checking each part against the original as you go." },
+          ] },
+        ],
+      },
+      {
+        title: "Design & UI",
+        summary: "Skills and libraries that stop agent-built interfaces looking generic.",
+        body: [
+          "Agents default to the same safe layouts. These give them taste, references and solid UI behaviour to build on.",
+          { repos: [
+              { repo: "Leonxlnx/taste-skill", use: "Gives coding agents art direction: reference images and a browser check instead of generic UI." },
+              { repo: "heydamir/unslop", use: "Turns vibe-coded, AI-looking UI into a designed interface." },
+              { repo: "nextlevelbuilder/ui-ux-pro-max-skill", use: "Design intelligence for UI work: styles, palettes, font pairings and stack-specific guidance." },
+              { repo: "vercel-labs/ui", use: "Accessible UI behaviours (focus, keyboard, popups, drag and drop) for React, Vue, Svelte and Solid, with a skill so agents use them. In beta." },
+              { repo: "kaankiziltug/logo-design-skill", use: "Logo design principles, process and SVG output for Claude and other agents." },
+              { repo: "shader-effects-inc/shaders", use: "WebGPU shader components for React, Vue, Svelte, Solid and plain JS." },
+          ] },
+        ],
+      },
+      {
+        title: "Memory, context & cost",
+        summary: "Help agents remember, understand big codebases and spend fewer tokens.",
+        body: [
+          "Most agent mistakes come from missing context. These keep the right context around without paying for all of it every turn.",
+          { repos: [
+              { repo: "thedotmack/claude-mem", use: "Keeps context across sessions: records what the agent did and brings the relevant parts back next time." },
+              { repo: "Graphify-Labs/graphify", use: "Turns a codebase, with its docs, SQL schemas and configs, into a queryable knowledge graph for agents and people." },
+              { repo: "microsoft/TokenEconomizer", use: "A Microsoft Research project that learns from past runs in your repos to cut coding-agent cost without changing the agent." },
+          ] },
+        ],
+      },
+      {
+        title: "Run agents at work",
+        summary: "Orchestrate agents, hand them tickets and let them use the web.",
+        body: [
+          "For when one chat isn't enough: agents picking up issues, working in the background and reporting back.",
+          { repos: [
+              { repo: "paperclipai/paperclip", use: "Open-source dashboard for a team of AI agents: assign goals, track work, permissions and costs in one place." },
+              { repo: "stablyai/orca", use: "Ask a bot in Slack, Linear or GitHub to fix a bug and get back a tested pull request, running on your own Claude Code or Codex." },
+              { repo: "NousResearch/hermes-agent", use: "A self-hosted agent that writes skills from experience and remembers across sessions; works with any model." },
+              { repo: "browser-use/browser-use", use: "Let an agent use websites: fill forms, pull data and run multi-step tasks in a real browser." },
           ] },
         ],
       },
@@ -511,6 +559,11 @@ const CATEGORIES: DocCategory[] = [
           { repos: [
               { repo: "remotion-dev/remotion", use: "Make videos with React; an agent writes the compositions and renders MP4s. Check the licence for company use." },
               { repo: "sloemo01/diorama", use: "A playbook and Three.js kit for detailed 3D dioramas (pixel art, toon or both) that an agent follows step by step." },
+              { repo: "kajisho5/ffmpeg-skill", use: "Local video editing for coding agents: 42 FFmpeg tools with a machine-readable contract and an MCP server." },
+              { repo: "openfilm/openfilm", use: "Turns a coding agent into a video agent, with editors to change anything it makes." },
+              { repo: "wheresryan22/anatomy", use: "A skill for detailed, interactive isometric illustrations of machines and complex systems." },
+              { repo: "patch-gg/pixelfx", use: "244 pixel-art effects, each a small piece of code, plus a skill for making your own." },
+              { repo: "Leonxlnx/earshot", use: "Sound effects for coding agents: describe a sound in plain words and it's rendered in code, no audio files." },
           ] },
         ],
       },
