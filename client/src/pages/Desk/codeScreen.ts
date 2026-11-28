@@ -70,7 +70,6 @@ function buildSource(c: DeskContent): string[] {
     "  ],",
     `  shipped: ${shipped},`,
     "  coffee: Infinity,",
-    "  available: true,",
     "};",
     "",
     "export function build(idea: Idea) {",

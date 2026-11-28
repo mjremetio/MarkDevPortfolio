@@ -260,7 +260,6 @@ const Home = () => {
 
   const name: string = hero?.name ?? "Mark Remetio";
   const email: string = contact?.email || "";
-  const status: string = hero?.badges?.[0]?.text ?? "Available for work";
   const socials: { name: string; url: string }[] = useMemo(
     () => (contact?.socialLinks ?? []).filter((s: Any) => isRealUrl(s.url)),
     [contact],
@@ -333,7 +332,6 @@ const Home = () => {
       {/* ── intro ── */}
       <section className="mn-wrap mn-hero" id="top">
         <div className="mn-eyebrow mn-mono rv">
-          <span className="mn-status">{status}</span>
           <span>{hero?.title ?? "Full-Stack Developer"}</span>
           <span>Based in the Philippines</span>
         </div>
@@ -457,10 +455,6 @@ const Home = () => {
               <div>
                 <dt className="mn-mono">Experience</dt>
                 <dd>{hero?.stats?.[0]?.value ?? "7+"} years shipping</dd>
-              </div>
-              <div>
-                <dt className="mn-mono">Status</dt>
-                <dd>{status}</dd>
               </div>
             </dl>
           </div>
@@ -642,7 +636,6 @@ const Home = () => {
       {/* ── contact ── */}
       <section className="mn-wrap mn-contact" id="say-hi">
         <div className="mn-eyebrow mn-mono rv">
-          <span className="mn-status">{status}</span>
           <span>Freelance · Full-time · Consulting</span>
         </div>
         <h2 className="mn-display rv">

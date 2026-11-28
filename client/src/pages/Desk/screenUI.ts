@@ -1283,19 +1283,6 @@ export class PortfolioScreen implements UI {
       sx += w + 18;
     }
 
-    ctx.fillStyle = C.dim;
-    ctx.font = `500 24px ${F.mono}`;
-    ctx.fillText("AVAILABLE FOR", x, 700);
-    let ax = x;
-    ctx.font = `500 26px ${F.body}`;
-    for (const a of c.availableFor ?? []) {
-      const w = ctx.measureText(a.type).width + 48;
-      this.roundRect(ax, 724, w, 58, 29, "rgba(74,222,128,0.12)", "rgba(74,222,128,0.35)");
-      ctx.fillStyle = "#86efac";
-      ctx.fillText(a.type, ax + 24, 763);
-      ax += w + 14;
-    }
-
     // info card
     const ix = 1290;
     this.roundRect(ix, 400, 662, 382, 28, C.panel, C.line);

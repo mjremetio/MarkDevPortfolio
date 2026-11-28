@@ -31,6 +31,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
 const AI_TITLES = ["AI Engineering & LLMs", "Agentic Systems", "RAG & Retrieval", "LLMOps & Cost Optimization"];
 const DDD_SKILLS = ["Domain-Driven Design (DDD)", "Clean / Hexagonal Architecture"];
 const REMOVED_PROJECTS = ["Online Ordering and Inventory Management System", "AIDEA LMS", "DTI COMPASS"];
+const ADDED_PROJECTS = ["Prompts & Builders"];
 
 /** Each patch takes the live payload and returns [newPayload, list of change notes]. */
 const PATCHES = {
@@ -73,7 +74,13 @@ const PATCHES = {
     const list = next.projects ?? [];
     const gone = list.filter((p) => REMOVED_PROJECTS.includes(p.title)).map((p) => p.title);
     next.projects = list.filter((p) => !REMOVED_PROJECTS.includes(p.title));
-    return [next, gone.map((t) => `remove project: ${t}`)];
+    const notes = gone.map((t) => `remove project: ${t}`);
+    for (const title of ADDED_PROJECTS.slice().reverse()) {
+      if (next.projects.some((p) => p.title === title)) continue;
+      next.projects.unshift(clone(local.projects.projects.find((p) => p.title === title)));
+      notes.push(`add project: ${title}`);
+    }
+    return [next, notes];
   },
   contact(live) {
     const next = clone(live);

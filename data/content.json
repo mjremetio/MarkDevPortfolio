@@ -512,6 +512,18 @@
     "title": "Featured Projects",
     "projects": [
       {
+        "title": "Prompts & Builders",
+        "liveLink": "https://www.markremetio.com/prompts",
+        "description": "A free prompt library on this site: coding prompts for agents and RAG, step-by-step builders for videos, banners, resumes and SVGs with live previews, fix-it prompts, a credited video gallery, a CC0 sound-effects pack and 3,400+ brand icons.",
+        "technologies": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "Vercel"
+        ],
+        "imagePlaceholder": "/media/prompts.jpg"
+      },
+      {
         "title": "Karen & Daniel — Wedding Invitation",
         "liveLink": "https://karendaniel.online/",
         "description": "An elegant digital wedding invitation with an animated hero, live countdown to the big day, online RSVP, entourage and gallery pages, travel details, FAQs, and ambient background music.",
