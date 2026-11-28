@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Check, Copy, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { useContentSection as useSection } from "@/hooks/useContentSection";
 import { getRenderableImageSource } from "@/utils/imagePath";
+import { PaletteButton } from "@/components/CommandPalette";
 import {
   getAboutContent,
   getContactContent,
@@ -732,6 +733,7 @@ function Header({ name, ready }: { name: string; ready: boolean }) {
           <a href="/stack">Tools</a>
         </nav>
         <div className="mn-tools">
+          <PaletteButton />
           <span className="mn-clock mn-mono" title="Local time in Manila">
             <Clock timeZone="Asia/Manila" prefix="PH " />
           </span>

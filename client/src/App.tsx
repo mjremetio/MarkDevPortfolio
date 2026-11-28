@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
+import CommandPalette from "@/components/CommandPalette";
 
 // Everything but the homepage is split out so visitors don't download admin/three.js code.
 const AdminLogin = lazy(() => import("@/pages/AdminLogin"));
@@ -51,6 +52,7 @@ function App() {
             </Route>
           </Switch>
         </Suspense>
+        <CommandPalette />
         <Toaster />
       </ThemeProvider>
     </QueryClientProvider>

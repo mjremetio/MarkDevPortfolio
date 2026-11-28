@@ -900,3 +900,25 @@ html.dark .hb {
 .hb-shots[hidden] {
   display: none;
 }
+
+.hb-search.cp-trigger {
+  width: 100%;
+  height: 40px;
+  justify-content: space-between;
+  padding: 0 10px 0 14px;
+  border-radius: 10px;
+}
+.hb-search.cp-trigger::after {
+  content: "Search";
+  order: 1;
+  margin-right: auto;
+  font-size: 14px;
+}
+.hb-search.cp-trigger kbd {
+  order: 2;
+}
+@media (max-width: 900px) {
+  .hb-search.cp-trigger {
+    display: none;
+  }
+}

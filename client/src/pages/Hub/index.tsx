@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { PaletteButton } from "@/components/CommandPalette";
 import { useContentSection } from "@/hooks/useContentSection";
 import { getRenderableImageSource } from "@/utils/imagePath";
 import { getContactContent, getHeroContent, getProjectsContent } from "@/utils/contentLoader";
@@ -303,6 +304,7 @@ export default function Hub() {
               </button>
             </div>
           </div>
+          <PaletteButton className="hb-search" />
           <nav className="hb-nav" aria-label="Primary">
             {nav.map(({ href, label, icon: Icon, on }) => (
               <a key={label} href={href} className={on ? "on" : undefined} aria-current={on ? "page" : undefined}>

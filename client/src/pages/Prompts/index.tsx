@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Check, Copy, Download, Moon, Pause, Play, Search, Shuffle, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { PaletteButton } from "@/components/CommandPalette";
 import { CODING_CATEGORIES, CODING_PROMPTS } from "./codingPrompts";
 import { FIX_GROUPS, FIX_PROMPTS } from "./fixPrompts";
 import { BannerBuilder, VideoBuilder } from "./builders";
@@ -573,6 +574,7 @@ export default function Prompts() {
             <a href="/learn">Playbook</a>
           </nav>
           <div className="mn-tools">
+            <PaletteButton />
             <button
               className="mn-icon"
               onClick={toggleTheme}
