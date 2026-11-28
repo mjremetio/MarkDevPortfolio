@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpRight, Check, Copy, Download, Moon, Pause, Play, Search, Sun } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, Moon, Pause, Play, Search, Shuffle, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { CODING_CATEGORIES, CODING_PROMPTS } from "./codingPrompts";
 import "../Home/minimal.css";
 import "./prompts.css";
@@ -113,11 +114,34 @@ function Chips<T extends string>({
   );
 }
 
+/** Search field; press "/" anywhere on the page to focus it. */
 function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)
+        return;
+      e.preventDefault();
+      ref.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
   return (
     <label className="pl-search">
       <Search size={16} aria-hidden="true" />
-      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      <input
+        ref={ref}
+        type="search"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        onKeyDown={(e) => e.key === "Escape" && (onChange(""), e.currentTarget.blur())}
+      />
+      <kbd className="mn-mono" aria-hidden="true">
+        /
+      </kbd>
     </label>
   );
 }
@@ -151,7 +175,7 @@ function CodingTab() {
       <p className="pl-count mn-mono">{list.length} prompts</p>
       <ul className="pl-code mn-list">
         {list.map((p) => (
-          <li key={p.id} className="pl-card">
+          <li key={p.id} id={p.id} className="pl-card">
             <div className="pl-meta mn-mono">
               {p.category} · {p.level}
             </div>
@@ -189,7 +213,11 @@ function VideoTab() {
   const [cat, setCat] = useState("all");
   const [sort, setSort] = useState<"new" | "short" | "long">("new");
   const [shown, setShown] = useState(VIDEO_PAGE);
-  useEffect(() => setShown(VIDEO_PAGE), [q, cat, sort]);
+  const [pick, setPick] = useState<VideoPrompt | null>(null);
+  useEffect(() => {
+    setShown(VIDEO_PAGE);
+    setPick(null);
+  }, [q, cat, sort]);
 
   const list = useMemo(() => {
     const out = videos.filter(
@@ -229,10 +257,29 @@ function VideoTab() {
             { value: "long", label: "Longest prompt" },
           ]}
         />
+        <button
+          type="button"
+          className="pl-chip mn-mono"
+          disabled={list.length === 0}
+          onClick={() => setPick(list[Math.floor(Math.random() * list.length)])}
+        >
+          <Shuffle size={13} /> Surprise me
+        </button>
       </div>
-      <p className="pl-count mn-mono">{list.length} videos</p>
+      <p className="pl-count mn-mono">
+        {pick ? (
+          <>
+            Random pick ·{" "}
+            <button type="button" className="pl-reset mn-mono" onClick={() => setPick(null)}>
+              back to all {list.length}
+            </button>
+          </>
+        ) : (
+          `${list.length} videos`
+        )}
+      </p>
       <ul className="pl-videos mn-list">
-        {list.slice(0, shown).map((v) => (
+        {(pick ? [pick] : list.slice(0, shown)).map((v) => (
           <li key={v.id} className="pl-card pl-video">
             <a
               className="pl-poster"
@@ -281,7 +328,7 @@ function VideoTab() {
         ))}
       </ul>
       {list.length === 0 && <p className="pl-empty">Nothing matches that search.</p>}
-      {shown < list.length && (
+      {!pick && shown < list.length && (
         <button className="mn-btn pl-more" onClick={() => setShown((n) => n + VIDEO_PAGE)}>
           Show more ({list.length - shown} left)
         </button>
@@ -423,9 +470,13 @@ export default function Prompts() {
   const { theme, toggleTheme } = useTheme();
   const [tab, setTab] = useState<TabId>(readTab);
 
+  usePageMeta(
+    "Prompt Library — Mark Remetio",
+    "Free coding prompts for agents, RAG and LLM cost optimization, 700+ credited Claude video prompts, and a CC0 sound-effects pack.",
+  );
+
   useEffect(() => {
     document.body.classList.add("mn-body");
-    document.title = "Prompt Library — Mark Remetio";
     const onHash = () => setTab(readTab());
     window.addEventListener("hashchange", onHash);
     return () => {

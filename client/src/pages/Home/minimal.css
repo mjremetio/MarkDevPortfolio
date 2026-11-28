@@ -1135,3 +1135,14 @@ a.mn-proj:hover .go {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 404 */
+.nf {
+  min-height: 100vh;
+  padding-top: clamp(64px, 12vw, 160px);
+  padding-bottom: 64px;
+}
+.nf .mn-lede {
+  margin: clamp(20px, 3vw, 32px) 0 clamp(36px, 5vw, 56px);
+  max-width: 48ch;
+}

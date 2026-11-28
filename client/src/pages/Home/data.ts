@@ -172,6 +172,7 @@ export const RESOURCE_TABS: ResourceTab[] = [
     label: "AI Engineering & LLMs",
     icon: "robot",
     items: [
+      { name: "Matt Pocock's Agent Skills", desc: "Open-source skills for an idea-to-ship agent workflow (/grill-me, /tdd).", url: "https://www.aihero.dev/skills" },
       { name: "Ponytail", desc: "A skill that makes AI coding agents write less, leaner code.", url: "https://github.com/DietrichGebert/ponytail" },
       { name: "Anthropic Prompt Engineering", desc: "Official guidance for prompting Claude.", url: "https://platform.claude.com/docs" },
       { name: "Anthropic Cookbook", desc: "Recipes and patterns for building with Claude.", url: "https://github.com/anthropics/claude-cookbooks" },

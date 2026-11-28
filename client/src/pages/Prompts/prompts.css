@@ -418,3 +418,33 @@
 .pl-credit a:hover {
   color: var(--mn-fg);
 }
+
+.pl-search kbd {
+  font-size: 11px;
+  padding: 1px 7px;
+  border: 1px solid var(--mn-line);
+  border-radius: 5px;
+  color: var(--mn-faint);
+}
+.pl-search:focus-within kbd {
+  display: none;
+}
+.pl-chip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.pl-reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mn-accent-text);
+  cursor: pointer;
+  border-bottom: 1px solid currentColor;
+}
+.pl-card:target {
+  border-color: var(--mn-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mn-accent) 18%, transparent);
+}
+.pl-card {
+  scroll-margin-top: calc(var(--mn-header-h) + 80px);
+}

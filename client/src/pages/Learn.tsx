@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { useTheme } from "@/hooks/useTheme";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { Moon, Sun, ArrowLeft, ChevronDown } from "lucide-react";
 
 type BodyBlock =
@@ -414,6 +415,10 @@ const Learn = () => {
   const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState(CATEGORIES[0].id);
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  usePageMeta(
+    "Claude Playbook — Mark Remetio",
+    "Practical guides for getting real work done with Claude: prompting, projects, skills, Claude Code and agent skills.",
+  );
 
   useEffect(() => {
     const onScroll = () => {
@@ -430,10 +435,19 @@ const Learn = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const jump = (id: string) => {
+  const jump = (id: string, smooth = true) => {
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.offsetTop - 110, behavior: "smooth" });
+    if (!el) return;
+    window.scrollTo({ top: el.offsetTop - 110, behavior: smooth ? "smooth" : "auto" });
+    history.replaceState(null, "", `#${id}`);
   };
+
+  // Deep links such as /learn#skills land on that section.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (CATEGORIES.some((c) => c.id === id)) requestAnimationFrame(() => jump(id, false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const totalGuides = CATEGORIES.reduce((n, c) => n + c.guides.length, 0);
 
