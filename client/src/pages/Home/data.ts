@@ -62,6 +62,16 @@ export const experiences: ExperienceItem[] = [
       "Created and implemented a Clearance Management System",
     ],
   },
+  {
+    title: "Programmer",
+    company: "FDCADCAM.com Software Services",
+    responsibilities: [
+      "Programmed CAD projects for a software house specialising in CAD/CAM",
+      "Wrote software in the FreeBASIC language",
+      "Built tools for designing and generating gears",
+      "Worked on cutting-edge CAD technology",
+    ],
+  },
 ];
 
 export interface Service {
@@ -312,22 +322,23 @@ export const DEFAULT_CREDENTIALS: CredentialsContent = {
   certifications: [
     {
       category: "AI & Machine Learning",
-      name: "No-Code AI App Builder Certification",
-      issuer: "Airtable",
-      year: "2026",
-      credentialId: "jyfqqb3hk2j8",
-      skills: "Generative AI · Software Development",
+      name: "AWS Certified AI Practitioner",
+      issuer: "Amazon Web Services (AWS)",
+      skills: "AI/ML · Generative AI on AWS",
     },
     {
       category: "AI & Machine Learning",
-      name: "Generative AI Certified",
+      name: "Google AI Certified",
       issuer: "Google",
       skills: "Generative AI",
     },
     {
       category: "AI & Machine Learning",
-      name: "AI Practitioner",
-      issuer: "",
+      name: "No-Code AI App Builder Certification",
+      issuer: "Airtable",
+      year: "2026",
+      credentialId: "jyfqqb3hk2j8",
+      skills: "Generative AI · Software Development",
     },
     {
       category: "Education & E-Learning",
@@ -380,10 +391,3 @@ export const DEFAULT_CREDENTIALS: CredentialsContent = {
     },
   ],
 };
-
-/** Hero stats: what the site itself offers, each linking to its section. */
-export const SITE_STATS = [
-  { value: "40", label: "Coding prompts", href: "/prompts#coding" },
-  { value: "3,500+", label: "SVG & brand icons", href: "/prompts#svg-builder" },
-  { value: "106", label: "Free sound effects", href: "/prompts#sounds" },
-];

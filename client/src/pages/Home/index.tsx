@@ -13,7 +13,8 @@ import {
   getProjectsContent,
   getSkillsContent,
 } from "@/utils/contentLoader";
-import { DEFAULT_CREDENTIALS, experiences, RESOURCE_TABS, SERVICES, SITE_STATS, STEPS } from "./data";
+import { DEFAULT_CREDENTIALS, experiences, RESOURCE_TABS, SERVICES, STEPS } from "./data";
+import { SiteStats } from "./SiteStats";
 import "./minimal.css";
 
 /**
@@ -105,47 +106,6 @@ function useReveal(active: boolean) {
   }, [active]);
 }
 
-/** "30+" → counts 0 → 30 once visible, keeping the prefix/suffix. Writes the DOM directly. */
-function CountUp({ value }: { value: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    const m = /^(\D*)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(value);
-    if (!el || !m || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window))
-      return;
-    const target = parseFloat(m[2].replace(/,/g, ""));
-    const decimals = (m[2].split(".")[1] ?? "").length;
-    const grouped = m[2].includes(",");
-    const fmt = (v: number) => (grouped ? Math.round(v).toLocaleString("en-US") : v.toFixed(decimals));
-    el.textContent = `${m[1]}0${m[3]}`;
-    let raf = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const step = (t: number) => {
-        const k = Math.min(1, (t - t0) / 1400);
-        el.textContent = `${m[1]}${fmt(target * (1 - Math.pow(1 - k, 4)))}${m[3]}`;
-        if (k < 1) raf = requestAnimationFrame(step);
-      };
-      raf = requestAnimationFrame(step);
-    });
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-      el.textContent = value;
-    };
-  }, [value]);
-  return (
-    <b aria-label={value}>
-      <span ref={ref} aria-hidden="true">
-        {value}
-      </span>
-    </b>
-  );
-}
-
 function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -175,7 +135,7 @@ function MoreToggle({ open, onToggle, label }: { open: boolean; onToggle: () => 
   );
 }
 
-type PreviewItem = { img: string | null; title: string; tech: string };
+type PreviewItem = { img: string | null; shots?: string[]; title: string; tech: string };
 type PreviewHandle = { show: (item: PreviewItem | null) => void };
 
 /**
@@ -224,12 +184,21 @@ const CursorPreview = forwardRef<PreviewHandle>(function CursorPreview(_, handle
     return () => cancelAnimationFrame(raf.current);
   }, [on]);
 
-  const img = item?.img && !failed.has(item.img) ? item.img : null;
+  // Projects with several screenshots cycle through them while hovered.
+  const shots = (item?.shots ?? (item?.img ? [item.img] : [])).filter((s) => !failed.has(s));
+  const [frame, setFrame] = useState(0);
+  useEffect(() => {
+    setFrame(0);
+    if (!on || shots.length < 2) return;
+    const id = window.setInterval(() => setFrame((f) => f + 1), 1300);
+    return () => window.clearInterval(id);
+  }, [on, item, shots.length]);
+  const img = shots.length ? shots[frame % shots.length] : null;
   return (
     <div ref={ref} className={`mn-preview${on ? " on" : ""}`} aria-hidden="true">
       {item &&
         (img ? (
-          <img src={img} alt="" onError={() => setFailed((f) => new Set(f).add(img))} />
+          <img key={img} src={img} alt="" onError={() => setFailed((f) => new Set(f).add(img))} />
         ) : (
           <ProjectCover title={item.title} tech={item.tech} />
         ))}
@@ -273,6 +242,9 @@ const Home = () => {
       ...p,
       live: isRealUrl(p.liveLink),
       img: getRenderableImageSource(p.imagePlaceholder) || null,
+      shots: [p.imagePlaceholder, ...(p.screenshots ?? [])]
+        .map((s: string) => getRenderableImageSource(s))
+        .filter(Boolean) as string[],
       tech: techList(p.technologies).slice(0, 2).join(" / "),
     }));
     return [...rows.filter((p) => p.live), ...rows.filter((p) => !p.live)];
@@ -373,14 +345,7 @@ const Home = () => {
           <span className="line" aria-hidden="true" />
           Scroll to explore
         </a>
-        <div className="mn-stats rv" style={d(5)}>
-          {SITE_STATS.map((s) => (
-            <a className="mn-stat" key={s.href} href={s.href}>
-              <CountUp value={s.value} />
-              <span className="mn-mono">{s.label}</span>
-            </a>
-          ))}
-        </div>
+        <SiteStats style={d(5)} years={hero?.stats?.[0]?.value} />
       </section>
 
       {marquee.length > 0 && (

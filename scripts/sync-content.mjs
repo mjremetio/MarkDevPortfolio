@@ -31,7 +31,7 @@ const clone = (v) => JSON.parse(JSON.stringify(v));
 const AI_TITLES = ["AI Engineering & LLMs", "Agentic Systems", "RAG & Retrieval", "LLMOps & Cost Optimization"];
 const DDD_SKILLS = ["Domain-Driven Design (DDD)", "Clean / Hexagonal Architecture"];
 const REMOVED_PROJECTS = ["Online Ordering and Inventory Management System", "AIDEA LMS", "DTI COMPASS"];
-const ADDED_PROJECTS = ["Prompts & Builders"];
+const ADDED_PROJECTS = ["Prompts & Builders", "3D Developer Desk", "FarmForward"];
 
 /** Each patch takes the live payload and returns [newPayload, list of change notes]. */
 const PATCHES = {

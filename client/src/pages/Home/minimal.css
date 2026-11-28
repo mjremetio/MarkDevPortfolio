@@ -4,12 +4,12 @@
 body.mn-body {
   --mn-bg: #f3f2ee;
   --mn-fg: #111110;
-  --mn-muted: #6b6a66;
-  --mn-faint: #8f8d88;
+  --mn-muted: #4a4945;
+  --mn-faint: #646259;
   --mn-line: #dcdad4;
   --mn-hover: #e9e7e1;
   --mn-accent: #e5480f;
-  --mn-accent-text: #b8380a;
+  --mn-accent-text: #a83208;
   --mn-grain: 0.05;
   background: var(--mn-bg);
   color: var(--mn-fg);
@@ -17,8 +17,8 @@ body.mn-body {
 html.dark body.mn-body {
   --mn-bg: #0b0b0a;
   --mn-fg: #ecebe7;
-  --mn-muted: #9a9892;
-  --mn-faint: #6f6d68;
+  --mn-muted: #bab8b1;
+  --mn-faint: #94928b;
   --mn-line: #25241f;
   --mn-hover: #161613;
   --mn-accent: #ff6a2b;
@@ -321,6 +321,24 @@ html.dark body.mn-body {
 .mn-stat:hover b {
   color: var(--mn-accent);
 }
+.mn-stat {
+  animation: mn-stat-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.mn-stat > span .mn-live {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: var(--mn-accent);
+  vertical-align: middle;
+}
+@keyframes mn-stat-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
 .mn-stat + .mn-stat {
   padding-left: 24px;
   border-left: 1px solid var(--mn-line);
@@ -332,7 +350,7 @@ html.dark body.mn-body {
   letter-spacing: -0.04em;
   line-height: 1;
 }
-.mn-stat span {
+.mn-stat > span {
   display: block;
   margin-top: 10px;
   color: var(--mn-muted);
@@ -516,7 +534,7 @@ a.mn-proj:hover .go {
   transform: translate(3px, -3px);
 }
 .mn-index:hover li:not(:hover) .mn-proj {
-  opacity: 0.45;
+  opacity: 0.7;
 }
 @media (max-width: 820px) {
   .mn-proj {
@@ -550,6 +568,12 @@ a.mn-proj:hover .go {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: mn-shot-in 0.35s ease both;
+}
+@keyframes mn-shot-in {
+  from {
+    opacity: 0.4;
+  }
 }
 @media (hover: none), (max-width: 820px) {
   .mn-preview {
@@ -1044,7 +1068,7 @@ a.mn-proj:hover .go {
   border-color: var(--mn-fg);
 }
 .mn-copy.done {
-  color: #16a34a;
+  color: #15803d;
   border-color: #16a34a;
 }
 .mn-colophon {
@@ -1084,6 +1108,7 @@ a.mn-proj:hover .go {
     transition: none;
   }
   .mn-marquee-track,
+  .mn-stat,
   .mn-scroll .line::after {
     animation: none;
   }

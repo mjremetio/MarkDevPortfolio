@@ -39,6 +39,8 @@ export const MENUS: MenuDef[] = [
       {
         items: [
           { label: "Coding prompts", href: "/prompts#coding", hint: "Agents, RAG, everyday engineering" },
+          { label: "UI/UX prompts", href: "/prompts#uiux", hint: "Audits, a11y, design systems" },
+          { label: "Motion library", href: "/prompts#motion", hint: "Live animations + prompts" },
           { label: "Video builder", href: "/prompts#video-builder", hint: "A prompt for a code-rendered edit" },
           { label: "Banner builder", href: "/prompts#banner-builder", hint: "Banners, thumbnails and posts" },
           { label: "Resume builder", href: "/prompts#resume-builder", hint: "Resume, CV or portfolio site" },
