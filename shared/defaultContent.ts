@@ -12,17 +12,10 @@ export const defaultContent: DefaultContentMap = {
       "I build beautiful, functional websites and web applications with modern technologies.",
     ctaButtons: [
       { text: "View Projects", link: "#projects", primary: true, icon: "eye" },
-      {
-        text: "Download Resume",
-        link: "#",
-        primary: false,
-        icon: "file-text",
-        downloadAction: true,
-      },
     ],
     stats: [
-      { value: "5+", label: "Years Experience", icon: "calendar" },
-      { value: "50+", label: "Projects Completed", icon: "check-circle" },
+      { value: "7+", label: "Years Experience", icon: "calendar" },
+      { value: "30+", label: "Projects Completed", icon: "check-circle" },
       { value: "30+", label: "Happy Clients", icon: "users" },
     ],
     badges: [
@@ -34,14 +27,14 @@ export const defaultContent: DefaultContentMap = {
         darkTextColor: "dark:text-green-300",
       },
     ],
-    profilePicture: "",
+    profilePicture: "/api/uploads/2",
   },
   about: {
     title: "Versatile Full-Stack Web Developer & Designer",
     subtitle: "About Me",
     description: [
-      "Detail-oriented Web Developer with nearly 5 years of hands-on experience specializing in both Front-End and Back-End development, including UI/UX design and server management. Proven track record in deploying live applications and driving their market presence, demonstrating a keen understanding of the complete development lifecycle.",
-      "I'm passionate about creating clean, efficient code and intuitive user experiences. My expertise spans from crafting visually appealing interfaces to implementing robust back-end systems and managing server infrastructure.",
+      "Full-stack and AI engineer with 7+ years of experience shipping web apps, iOS apps and AI products. I model software around the business with Domain-Driven Design and clean, test-driven architecture, and I build AI that holds up in production: tool-using agents, MCP integrations, RAG over real documents, and LLM pipelines tuned for quality and cost.",
+      "Day to day I work AI-first. I plan with spec-driven workflows and agent skills, build and review alongside Claude Code, and keep the fundamentals that make that safe: bounded contexts and a shared ubiquitous language, tests and evals, observability, and servers I understand end to end. I still sweat the details people actually see.",
     ],
     profilePicture: "",
     imageAlt: "Mark Remetio profile picture",
@@ -79,7 +72,7 @@ export const defaultContent: DefaultContentMap = {
   },
   skills: {
     title: "Technical Skills",
-    subtitle: "A comprehensive set of skills accumulated over 5+ years",
+    subtitle: "A comprehensive set of skills accumulated over 7+ years",
     description:
       "I have a broad range of technical skills across multiple technologies and frameworks.",
     categories: [
@@ -178,11 +171,6 @@ export const defaultContent: DefaultContentMap = {
             percentage: 80,
             colorClass: "text-blue-600 dark:text-blue-400",
           },
-          {
-            name: "CRM Systems",
-            percentage: 85,
-            colorClass: "text-blue-600 dark:text-blue-400",
-          },
         ],
       },
     ],
@@ -267,7 +255,7 @@ export const defaultContent: DefaultContentMap = {
       {
         title: "Marketing Workflow Automation",
         description:
-          "Custom workflow automation for marketing and CRM processes using Zapier and custom API integrations.",
+          "Custom workflow automation for marketing processes using Zapier and custom API integrations.",
         imagePlaceholder: "Workflow Automation",
         technologies: ["Node.js", "Zapier", "Salesforce", "REST APIs"],
         githubLink: "https://github.com/",
@@ -351,9 +339,7 @@ export const defaultContent: DefaultContentMap = {
         url: "https://www.linkedin.com/in/mark-joseph-remetio-11b58a18a/",
         icon: "FaLinkedin",
       },
-      { name: "GitHub", url: "https://github.com", icon: "FaGithub" },
-      { name: "Twitter", url: "https://twitter.com", icon: "FaTwitter" },
-      { name: "Dribbble", url: "https://dribbble.com", icon: "FaDribbble" },
+      { name: "GitHub", url: "https://github.com/mjremetio", icon: "FaGithub" },
     ],
     availableFor: [
       {

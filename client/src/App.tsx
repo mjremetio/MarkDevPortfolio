@@ -1,54 +1,57 @@
+import { lazy, Suspense } from "react";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { Route, Switch } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
-import { Route, Switch } from "wouter";
-import Home from "@/pages/Home";
-import AdminLogin from "@/pages/AdminLogin";
-import AdminDashboard from "@/pages/AdminDashboard";
-import NotFound from "@/pages/not-found";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import ScrollProgressBar from "@/components/ScrollProgressBar";
-import InteractiveBackground from "@/components/InteractiveBackground";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { AccessibilityProvider } from "@/contexts/AccessibilityContext";
-import AccessibilityPanel from "@/components/AccessibilityPanel";
-import { ContentLoadingProvider } from "@/contexts/ContentLoadingContext";
+import Home from "@/pages/Home";
+import NotFound from "@/pages/not-found";
+
+// Everything but the homepage is split out so visitors don't download admin/three.js code.
+const AdminLogin = lazy(() => import("@/pages/AdminLogin"));
+const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
+const Learn = lazy(() => import("@/pages/Learn"));
+const Prompts = lazy(() => import("@/pages/Prompts"));
+const Desk = lazy(() => import("@/pages/Desk"));
+const Hub = lazy(() => import("@/pages/Hub"));
+const Stack = lazy(() => import("@/pages/Stack"));
 
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <AccessibilityProvider>
-          <div className="flex min-h-screen flex-col antialiased">
-            <Switch>
-              <Route path="/maglogin">
-                <AdminLogin />
-              </Route>
-              <Route path="/admin">
-                <AdminDashboard />
-              </Route>
-              <Route path="/">
-                <ContentLoadingProvider>
-                  <>
-                    <Header />
-                    <ScrollProgressBar />
-                    <InteractiveBackground />
-                    <main className="flex-1">
-                      <Home />
-                    </main>
-                    <Footer />
-                  </>
-                </ContentLoadingProvider>
-              </Route>
-              <Route>
-                <NotFound />
-              </Route>
-            </Switch>
-          </div>
-          <AccessibilityPanel />
-          <Toaster />
-        </AccessibilityProvider>
+        <Suspense fallback={<div className="route-fallback" />}>
+          <Switch>
+            <Route path="/maglogin">
+              <AdminLogin />
+            </Route>
+            <Route path="/admin">
+              <AdminDashboard />
+            </Route>
+            <Route path="/learn">
+              <Learn />
+            </Route>
+            <Route path="/prompts">
+              <Prompts />
+            </Route>
+            <Route path="/stack">
+              <Stack />
+            </Route>
+            <Route path="/hub">
+              <Hub />
+            </Route>
+            <Route path="/desk">
+              <Desk />
+            </Route>
+            <Route path="/">
+              <Home />
+            </Route>
+            <Route>
+              <NotFound />
+            </Route>
+          </Switch>
+        </Suspense>
+        <Toaster />
       </ThemeProvider>
     </QueryClientProvider>
   );

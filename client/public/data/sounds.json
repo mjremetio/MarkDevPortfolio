@@ -1,0 +1,686 @@
+[
+  {
+    "id": "whoosh-short",
+    "name": "Short whoosh",
+    "group": "Whooshes",
+    "file": "/sounds/library/whoosh-short.mp3",
+    "duration": 0.35,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "whoosh-fast",
+    "name": "Fast whoosh",
+    "group": "Whooshes",
+    "file": "/sounds/library/whoosh-fast.mp3",
+    "duration": 0.24,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "whoosh-deep",
+    "name": "Deep whoosh",
+    "group": "Whooshes",
+    "file": "/sounds/library/whoosh-deep.mp3",
+    "duration": 0.6,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "whoosh-long",
+    "name": "Long whoosh",
+    "group": "Whooshes",
+    "file": "/sounds/library/whoosh-long.mp3",
+    "duration": 1.1,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "whoosh-air",
+    "name": "Airy whoosh",
+    "group": "Whooshes",
+    "file": "/sounds/library/whoosh-air.mp3",
+    "duration": 0.5,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "whoosh-double",
+    "name": "Double whoosh",
+    "group": "Whooshes",
+    "file": "/sounds/library/whoosh-double.mp3",
+    "duration": 0.49,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "whoosh-swell",
+    "name": "Swell in",
+    "group": "Whooshes",
+    "file": "/sounds/library/whoosh-swell.mp3",
+    "duration": 0.7,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "riser-short",
+    "name": "Riser, 1 second",
+    "group": "Risers and drops",
+    "file": "/sounds/library/riser-short.mp3",
+    "duration": 1.0,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "riser-medium",
+    "name": "Riser, 2 seconds",
+    "group": "Risers and drops",
+    "file": "/sounds/library/riser-medium.mp3",
+    "duration": 2.0,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "riser-long",
+    "name": "Riser, 4 seconds",
+    "group": "Risers and drops",
+    "file": "/sounds/library/riser-long.mp3",
+    "duration": 4.0,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "riser-bass",
+    "name": "Bass riser",
+    "group": "Risers and drops",
+    "file": "/sounds/library/riser-bass.mp3",
+    "duration": 2.5,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "downer",
+    "name": "Drop (falls away)",
+    "group": "Risers and drops",
+    "file": "/sounds/library/downer.mp3",
+    "duration": 1.5,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "hit-boom",
+    "name": "Sub boom",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/hit-boom.mp3",
+    "duration": 2.1,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "hit-cinematic",
+    "name": "Cinematic hit",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/hit-cinematic.mp3",
+    "duration": 2.1,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "hit-thud",
+    "name": "Short thud",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/hit-thud.mp3",
+    "duration": 0.3,
+    "source": "Lumpong Automated",
+    "license": "CC0"
+  },
+  {
+    "id": "punch",
+    "name": "Punch",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/punch.mp3",
+    "duration": 0.65,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "soft-hit",
+    "name": "Soft hit",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/soft-hit.mp3",
+    "duration": 0.57,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "metal-hit",
+    "name": "Metal hit",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/metal-hit.mp3",
+    "duration": 0.11,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "bell-hit",
+    "name": "Bell hit",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/bell-hit.mp3",
+    "duration": 1.74,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "glass-hit",
+    "name": "Glass hit",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/glass-hit.mp3",
+    "duration": 0.24,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "wood-hit",
+    "name": "Wood hit",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/wood-hit.mp3",
+    "duration": 0.31,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "low-explosion",
+    "name": "Low explosion",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/low-explosion.mp3",
+    "duration": 2.0,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch explosion",
+    "group": "Hits and impacts",
+    "file": "/sounds/library/crunch.mp3",
+    "duration": 0.78,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "click-1",
+    "name": "Click 1",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/click-1.mp3",
+    "duration": 0.1,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "click-2",
+    "name": "Click 2",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/click-2.mp3",
+    "duration": 0.01,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "mouse-click",
+    "name": "Mouse click",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/mouse-click.mp3",
+    "duration": 0.06,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "rollover",
+    "name": "Rollover",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/rollover.mp3",
+    "duration": 0.22,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "select-1",
+    "name": "Select 1",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/select-1.mp3",
+    "duration": 0.04,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "select-2",
+    "name": "Select 2",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/select-2.mp3",
+    "duration": 0.38,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "tick",
+    "name": "Tick",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/tick.mp3",
+    "duration": 0.04,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "switch",
+    "name": "Switch",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/switch.mp3",
+    "duration": 0.61,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "toggle",
+    "name": "Toggle",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/toggle.mp3",
+    "duration": 0.14,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "drop",
+    "name": "Drop",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/drop.mp3",
+    "duration": 0.19,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "pluck",
+    "name": "Pluck",
+    "group": "Clicks and taps",
+    "file": "/sounds/library/pluck.mp3",
+    "duration": 0.1,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "confirm-1",
+    "name": "Confirm 1",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/confirm-1.mp3",
+    "duration": 0.29,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "confirm-2",
+    "name": "Confirm 2",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/confirm-2.mp3",
+    "duration": 0.32,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "question",
+    "name": "Question",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/question.mp3",
+    "duration": 0.49,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "error",
+    "name": "Error",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/error.mp3",
+    "duration": 0.1,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "bong",
+    "name": "Bong",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/bong.mp3",
+    "duration": 0.12,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "open",
+    "name": "Open",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/open.mp3",
+    "duration": 0.15,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "close",
+    "name": "Close",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/close.mp3",
+    "duration": 0.15,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "maximize",
+    "name": "Pop up",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/maximize.mp3",
+    "duration": 0.21,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "minimize",
+    "name": "Pop down",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/library/minimize.mp3",
+    "duration": 0.21,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "glitch-1",
+    "name": "Glitch 1",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/glitch-1.mp3",
+    "duration": 0.02,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "glitch-2",
+    "name": "Glitch 2",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/glitch-2.mp3",
+    "duration": 0.01,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "power-up",
+    "name": "Power up",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/power-up.mp3",
+    "duration": 1.15,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "phaser-up",
+    "name": "Phaser up",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/phaser-up.mp3",
+    "duration": 0.54,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "phaser-down",
+    "name": "Phaser down",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/phaser-down.mp3",
+    "duration": 0.47,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "zap",
+    "name": "Zap",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/zap.mp3",
+    "duration": 1.02,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "three-tone",
+    "name": "Three tone",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/three-tone.mp3",
+    "duration": 0.85,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "force-field",
+    "name": "Force field",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/force-field.mp3",
+    "duration": 0.95,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "door-open",
+    "name": "Sci-fi door open",
+    "group": "Glitch and digital",
+    "file": "/sounds/library/door-open.mp3",
+    "duration": 0.53,
+    "source": "Kenney",
+    "license": "CC0"
+  },
+  {
+    "id": "swipe",
+    "name": "Swipe",
+    "group": "Whooshes",
+    "file": "/sounds/generated/swipe.mp3",
+    "duration": 0.32,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "page-turn",
+    "name": "Page turn",
+    "group": "Whooshes",
+    "file": "/sounds/generated/page-turn.mp3",
+    "duration": 0.55,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "tension-drone",
+    "name": "Tension drone, 3 seconds",
+    "group": "Risers and drops",
+    "file": "/sounds/generated/tension-drone.mp3",
+    "duration": 3.0,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "reverse-swell",
+    "name": "Reverse cymbal swell",
+    "group": "Risers and drops",
+    "file": "/sounds/generated/reverse-swell.mp3",
+    "duration": 2.2,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "magic-reveal",
+    "name": "Magic reveal",
+    "group": "Risers and drops",
+    "file": "/sounds/generated/magic-reveal.mp3",
+    "duration": 3.3,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "tape-stop",
+    "name": "Tape stop",
+    "group": "Risers and drops",
+    "file": "/sounds/generated/tape-stop.mp3",
+    "duration": 1.1,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "heartbeat",
+    "name": "Heartbeat thump",
+    "group": "Hits and impacts",
+    "file": "/sounds/generated/heartbeat.mp3",
+    "duration": 1.9,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "braam",
+    "name": "Braam (cinematic low)",
+    "group": "Hits and impacts",
+    "file": "/sounds/generated/braam.mp3",
+    "duration": 3.4,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "soft-blip",
+    "name": "Soft blip",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/soft-blip.mp3",
+    "duration": 0.09,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "typewriter-key",
+    "name": "Typewriter key",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/typewriter-key.mp3",
+    "duration": 0.12,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "keyboard-clack",
+    "name": "Keyboard clack",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/keyboard-clack.mp3",
+    "duration": 0.16,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "camera-shutter",
+    "name": "Camera shutter",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/camera-shutter.mp3",
+    "duration": 0.4,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "bubble-pop",
+    "name": "Bubble pop",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/bubble-pop.mp3",
+    "duration": 0.1,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "success-chime",
+    "name": "Success chime",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/success-chime.mp3",
+    "duration": 1.8,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "notification-ding",
+    "name": "Notification ding",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/notification-ding.mp3",
+    "duration": 1.6,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "error-buzz",
+    "name": "Error buzz",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/error-buzz.mp3",
+    "duration": 0.42,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "soft-bell",
+    "name": "Soft bell",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/soft-bell.mp3",
+    "duration": 3.0,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "coin",
+    "name": "Coin",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/coin.mp3",
+    "duration": 0.45,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "sparkle",
+    "name": "Sparkle shimmer",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/sparkle.mp3",
+    "duration": 2.0,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "level-up",
+    "name": "Level up",
+    "group": "Glitch and digital",
+    "file": "/sounds/generated/level-up.mp3",
+    "duration": 0.9,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "laser",
+    "name": "Laser",
+    "group": "Glitch and digital",
+    "file": "/sounds/generated/laser.mp3",
+    "duration": 0.35,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "radar-ping",
+    "name": "Radar ping",
+    "group": "Glitch and digital",
+    "file": "/sounds/generated/radar-ping.mp3",
+    "duration": 2.0,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "data-stream",
+    "name": "Data stream chirps",
+    "group": "Glitch and digital",
+    "file": "/sounds/generated/data-stream.mp3",
+    "duration": 1.4,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "record-scratch",
+    "name": "Record scratch",
+    "group": "Glitch and digital",
+    "file": "/sounds/generated/record-scratch.mp3",
+    "duration": 0.6,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  }
+]

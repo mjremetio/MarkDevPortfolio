@@ -1,21 +1,52 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { AlertCircle } from "lucide-react";
+import { useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import "./Home/minimal.css";
+
+const LINKS = [
+  { href: "/", label: "Homepage", note: "Work, experience and contact" },
+  { href: "/prompts", label: "Prompt library", note: "Coding & video prompts, free sounds" },
+  { href: "/learn", label: "Claude Playbook", note: "Guides, including agent skills" },
+  { href: "/desk", label: "3D desk", note: "An interactive tour of my setup" },
+];
 
 export default function NotFound() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">404 Page Not Found</h1>
-          </div>
+  usePageMeta("Page not found — Mark Remetio");
 
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
+  useEffect(() => {
+    document.body.classList.add("mn-body");
+    return () => document.body.classList.remove("mn-body");
+  }, []);
+
+  return (
+    <div className="mn ready">
+      <main className="mn-wrap nf">
+        <div className="mn-eyebrow mn-mono">
+          <span>Error 404</span>
+          <span>{typeof window !== "undefined" ? window.location.pathname : ""}</span>
+        </div>
+        <h1 className="mn-display">
+          This page took a <em>wrong turn.</em>
+        </h1>
+        <p className="mn-lede mn-muted">The link may be old or mistyped. Here's where you can go instead.</p>
+        <ul className="mn-index mn-list nf-links">
+          {LINKS.map((l, i) => (
+            <li key={l.href}>
+              <a className="mn-proj" href={l.href}>
+                <span className="mn-mono idx">{String(i + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="t">{l.label}</span>
+                  <span className="d">{l.note}</span>
+                </span>
+                <span />
+                <span className="go">
+                  <ArrowUpRight size={20} />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </main>
     </div>
   );
 }
