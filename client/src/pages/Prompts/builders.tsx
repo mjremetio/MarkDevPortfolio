@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { Check, Copy, Download, RotateCcw } from "lucide-react";
+import { Check, Copy, Download, Link2, RotateCcw } from "lucide-react";
 import "./builders.css";
 
 /**
@@ -9,6 +9,41 @@ import "./builders.css";
  */
 
 type Opt = { id: string; label: string; hint?: string };
+
+// ───────────────────────── shareable state (#tab?c=…) ─────────────────────────
+
+const toB64 = (s: string) =>
+  btoa(String.fromCharCode(...Array.from(new TextEncoder().encode(s)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const fromB64 = (s: string) =>
+  new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
+
+/** Builder state kept in the URL hash, so any setup can be shared as a link. Only
+ * fields that differ from the defaults are stored; unknown or mistyped fields are ignored. */
+function useSharedState<T extends object>(tab: string, defaults: T) {
+  const [s, setS] = useState<T>(() => {
+    const m = window.location.hash.match(/[?&]c=([\w-]+)/);
+    if (!m) return defaults;
+    try {
+      const saved = JSON.parse(fromB64(m[1])) as Record<string, unknown>;
+      const next = { ...defaults } as Record<string, unknown>;
+      for (const [k, v] of Object.entries(saved)) {
+        const d = (defaults as Record<string, unknown>)[k];
+        if (d !== undefined && Array.isArray(d) === Array.isArray(v) && typeof d === typeof v) next[k] = v;
+      }
+      return next as T;
+    } catch {
+      return defaults;
+    }
+  });
+  useEffect(() => {
+    const diff = Object.fromEntries(
+      Object.entries(s).filter(([k, v]) => JSON.stringify(v) !== JSON.stringify((defaults as Record<string, unknown>)[k])),
+    );
+    const hash = Object.keys(diff).length ? `#${tab}?c=${toB64(JSON.stringify(diff))}` : `#${tab}`;
+    if (window.location.hash !== hash) history.replaceState(null, "", hash);
+  }, [s, tab, defaults]);
+  return [s, setS] as const;
+}
 
 // ───────────────────────────── shared UI ─────────────────────────────
 
@@ -137,6 +172,22 @@ function OutputPanel({
     return () => window.clearTimeout(t);
   }, [copied]);
   const words = prompt.split(/\s+/).filter(Boolean).length;
+  const [outVisible, setOutVisible] = useState(false);
+  useEffect(() => {
+    const el = document.getElementById("bd-out");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setOutVisible(e.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  const copy = () => navigator.clipboard?.writeText(prompt).then(() => setCopied(true), () => {});
+  const [shared, setShared] = useState(false);
+  useEffect(() => {
+    if (!shared) return;
+    const t = window.setTimeout(() => setShared(false), 1600);
+    return () => window.clearTimeout(t);
+  }, [shared]);
+  const share = () => navigator.clipboard?.writeText(window.location.href).then(() => setShared(true), () => {});
   const download = () => {
     const url = URL.createObjectURL(new Blob([prompt], { type: "text/markdown" }));
     const a = Object.assign(document.createElement("a"), { href: url, download: file });
@@ -144,7 +195,8 @@ function OutputPanel({
     URL.revokeObjectURL(url);
   };
   return (
-    <aside className="bd-out" aria-label="Your prompt">
+    <>
+    <aside className="bd-out" id="bd-out" aria-label="Your prompt">
       <p className="mn-mono bd-out-k">Live demo</p>
       {preview}
       <p className="bd-out-title">{title}</p>
@@ -157,9 +209,12 @@ function OutputPanel({
       <div className="bd-actions">
         <button
           className="mn-btn primary"
-          onClick={() => navigator.clipboard?.writeText(prompt).then(() => setCopied(true), () => {})}
+          onClick={copy}
         >
           {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Copied" : "Copy prompt"}
+        </button>
+        <button className="mn-btn" onClick={share} aria-label="Copy a link to this setup" title="Copy a link to this setup">
+          {shared ? <Check size={15} /> : <Link2 size={15} />}
         </button>
         <button className="mn-btn" onClick={download} aria-label="Download as Markdown">
           <Download size={15} /> .md
@@ -170,6 +225,19 @@ function OutputPanel({
       </div>
       <p className="bd-out-foot mn-mono">Paste into {target}</p>
     </aside>
+    <div className="bd-mbar" hidden={outVisible}>
+      <span className="mn-mono">{words} words</span>
+      <a className="mn-btn" href="#bd-out" onClick={(e) => {
+        e.preventDefault();
+        document.getElementById("bd-out")?.scrollIntoView({ behavior: "smooth" });
+      }}>
+        Preview ↓
+      </a>
+      <button className="mn-btn primary" onClick={copy}>
+        {copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Copied" : "Copy"}
+      </button>
+    </div>
+    </>
   );
 }
 
@@ -273,6 +341,7 @@ const V_RULES: Opt[] = [
 ];
 
 interface VideoState {
+  preset: string;
   engine: string;
   file: string;
   type: string;
@@ -291,6 +360,7 @@ interface VideoState {
 }
 
 const V_DEFAULT: VideoState = {
+  preset: "blank",
   engine: "hyperframes",
   file: "",
   type: "voiceover",
@@ -421,8 +491,7 @@ function VideoPreview({ s }: { s: VideoState }) {
 }
 
 export function VideoBuilder() {
-  const [s, setS] = useState<VideoState>(V_DEFAULT);
-  const [preset, setPreset] = useState("blank");
+  const [s, setS] = useSharedState("video-builder", V_DEFAULT);
   const set = <K extends keyof VideoState>(k: K) => (v: VideoState[K]) => setS((p) => ({ ...p, [k]: v }));
   const prompt = useMemo(() => buildVideoPrompt(s), [s]);
   return (
@@ -432,11 +501,8 @@ export function VideoBuilder() {
           <Pick
             label="Preset"
             options={V_PRESETS}
-            value={preset}
-            onChange={(id) => {
-              setPreset(id);
-              setS({ ...V_DEFAULT, ...V_PRESETS.find((p) => p.id === id)!.set });
-            }}
+            value={s.preset}
+            onChange={(id) => setS({ ...V_DEFAULT, ...V_PRESETS.find((p) => p.id === id)!.set, preset: id })}
           />
         </Step>
         <Step n={2} title="Your video">
@@ -487,10 +553,7 @@ export function VideoBuilder() {
         preview={<VideoPreview s={s} />}
         prompt={prompt}
         file="video-prompt.md"
-        onReset={() => {
-          setS(V_DEFAULT);
-          setPreset("blank");
-        }}
+        onReset={() => setS(V_DEFAULT)}
         target="Claude Code"
       />
     </div>
@@ -665,7 +728,7 @@ function BannerPreview({ s }: { s: BannerState }) {
 }
 
 export function BannerBuilder() {
-  const [s, setS] = useState<BannerState>(B_DEFAULT);
+  const [s, setS] = useSharedState("banner-builder", B_DEFAULT);
   const set = <K extends keyof BannerState>(k: K) => (v: BannerState[K]) => setS((p) => ({ ...p, [k]: v }));
   const prompt = useMemo(() => buildBannerPrompt(s), [s]);
   return (

@@ -690,9 +690,53 @@ html.dark .hb {
     border-right: 0;
     border-bottom: 1px solid var(--mn-line);
   }
+  .hb-side {
+    gap: 14px;
+    padding: 18px 16px 14px;
+  }
+  .hb-id {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    grid-template-rows: auto auto auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    text-align: left;
+    align-items: center;
+    padding-bottom: 14px;
+  }
+  .hb-avatar {
+    grid-row: 1 / 4;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    margin: 0;
+  }
+  .hb-id h2 {
+    font-size: 18px;
+  }
+  .hb-socials {
+    margin-top: 6px;
+  }
+  .hb-socials a,
+  .hb-socials button {
+    width: 34px;
+    height: 34px;
+  }
   .hb-nav {
     flex-direction: row;
-    flex-wrap: wrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 16px;
+  }
+  .hb-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .hb-nav a {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 12px;
+    font-size: 14px;
   }
   .hb-foot {
     display: none;
@@ -807,6 +851,12 @@ html.dark .hb {
 .hb-help-panel a:hover,
 .hb-help-panel > button:hover {
   background: var(--mn-hover);
+}
+
+@media (max-width: 640px) {
+  .hb-help-bubble {
+    display: none;
+  }
 }
 
 @keyframes hb-float {

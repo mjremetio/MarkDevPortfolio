@@ -528,7 +528,7 @@ function SoundTab() {
 // ───────────────────────────── page ─────────────────────────────
 
 const readTab = (): TabId => {
-  const h = window.location.hash.slice(1);
+  const h = window.location.hash.slice(1).split("?")[0];
   return (TABS.find((t) => t.id === h)?.id ?? "coding") as TabId;
 };
 
@@ -622,7 +622,10 @@ export default function Prompts() {
               type="button"
               aria-selected={tab === t.id}
               aria-controls={`panel-${t.id}`}
-              onClick={() => select(t.id)}
+              onClick={(e) => {
+                select(t.id);
+                e.currentTarget.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+              }}
             >
               {t.label}
             </button>

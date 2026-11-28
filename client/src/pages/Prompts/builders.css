@@ -38,7 +38,7 @@
 .bd-opts {
   --cols: 4;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc((100% - (var(--cols) - 1) * 8px) / var(--cols))), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(140px, calc((100% - (var(--cols) - 1) * 8px) / var(--cols))), 1fr));
   gap: 8px;
 }
 .bd-opt {
@@ -440,9 +440,41 @@
 
 @keyframes hb-float { 50% { transform: translateY(-6px); } }
 
+.bd-mbar {
+  display: none;
+}
 @media (max-width: 960px) {
   .bd {
     grid-template-columns: 1fr;
+    padding-bottom: 72px;
+  }
+  .bd-mbar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--mn-line);
+    background: color-mix(in srgb, var(--mn-bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.45);
+  }
+  .bd-mbar[hidden] {
+    display: none;
+  }
+  .bd-mbar span {
+    flex: 1;
+    font-size: 10.5px;
+    color: var(--mn-muted);
+  }
+  .bd-mbar .mn-btn {
+    padding: 9px 14px;
   }
   .bd-out {
     position: static;
