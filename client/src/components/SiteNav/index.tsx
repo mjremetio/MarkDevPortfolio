@@ -12,7 +12,7 @@ import "./siteNav.css";
  * Buy Me a Coffee page, e.g. "https://buymeacoffee.com/yourname".
  * Every support link on the site renders only when this is set.
  */
-export const SUPPORT_URL = "";
+export const SUPPORT_URL = "https://buymeacoffee.com/ovoxdkm61b";
 
 /** Header pill linking to the support page; renders nothing until SUPPORT_URL is set. */
 export function SupportButton() {
