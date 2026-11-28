@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, RotateCcw, Sparkles } from "lucide-react";
 import "./motion.css";
+import { FavButton } from "./promptKit";
 import { type Motion, type MotionCat, MOTION_CATS, MOTIONS } from "./motionData";
 
 /**
@@ -166,7 +167,7 @@ const TARGET_RULES: Record<Target, string> = {
   gsap: "GSAP: gsap.fromTo (or a timeline for multi-step motion) inside gsap.context() / useGSAP so it cleans up on unmount. Use ScrollTrigger only if I ask for scroll-triggered.",
 };
 
-function motionPrompt(m: Motion, t: Target) {
+export function motionPrompt(m: Motion, t: Target) {
   const when = m.trigger === "hover" ? "on hover and keyboard focus" : m.trigger === "loop" ? "as a continuous loop" : "when the element appears";
   return `Add a "${m.name}" animation to [the element, e.g. the hero heading / product cards / save button] in my [React / Vue / Svelte / plain HTML] project.
 
@@ -280,7 +281,7 @@ export function MotionLibrary() {
               </div>
               <div className="sv-meta">
                 <b>{m.name}</b>
-                <span className="mn-mono">{m.cat}</span>
+                <FavButton k={`motion:${m.id}`} name={m.name} />
               </div>
               <p className="mo-use">{m.use}</p>
               <div className="sv-acts">

@@ -188,10 +188,7 @@ function HelpWidget({ email, linkedin }: { email: string; linkedin?: string }) {
 }
 
 export default function Hub() {
-  usePageMeta(
-    "Mark Remetio — Full-Stack & AI Engineer",
-    "Full-stack and AI engineer: agents, RAG, Domain-Driven Design and production web apps. Projects, services and a free prompt library.",
-  );
+  usePageMeta("hub");
   const { theme, toggleTheme } = useTheme();
   const [hero] = useContentSection<Any>("hero", getHeroContent());
   const [projectsC] = useContentSection<Any>("projects", getProjectsContent());

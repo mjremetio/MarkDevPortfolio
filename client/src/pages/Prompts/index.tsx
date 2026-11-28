@@ -5,13 +5,18 @@ import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PaletteButton } from "@/components/CommandPalette";
 import { MobileMenu, NavMenus, SupportButton } from "@/components/SiteNav";
-import { CODING_CATEGORIES, CODING_PROMPTS } from "./codingPrompts";
 import { FIX_GROUPS, FIX_PROMPTS } from "./fixPrompts";
 import { BannerBuilder, VideoBuilder } from "./builders";
 import { ResumeBuilder } from "./resumeBuilder";
 import { SvgStudio } from "./svgStudio";
-import { UIUX_CATEGORIES, UIUX_PROMPTS } from "./uiuxPrompts";
-import { MotionLibrary } from "./motionLibrary";
+import { MOTIONS } from "./motionData";
+import { MotionLibrary, motionPrompt } from "./motionLibrary";
+import { ClaudeMdBuilder } from "./claudeMdBuilder";
+import { PromptImprover } from "./promptImprover";
+import { LandingBuilder } from "./landingBuilder";
+import { ColourStudio } from "./colourStudio";
+import { LIBS, type Lib } from "./libraries";
+import { CopyButton, PromptCard, PromptOfTheDay, SavedTab, useFavs, type SavedExtra } from "./promptKit";
 import "../Home/minimal.css";
 import "./prompts.css";
 
@@ -46,16 +51,25 @@ interface Sound {
 }
 
 const TABS = [
-  { id: "coding", label: "Coding" },
-  { id: "uiux", label: "UI/UX" },
-  { id: "motion", label: "Motion" },
-  { id: "video-builder", label: "Video builder" },
-  { id: "banner-builder", label: "Banner builder" },
-  { id: "resume-builder", label: "Resume builder" },
-  { id: "svg-builder", label: "SVG studio" },
-  { id: "videos", label: "Video" },
-  { id: "fixes", label: "Fix-it" },
-  { id: "sounds", label: "Sound effects" },
+  { id: "coding", label: "Coding", group: "Libraries" },
+  { id: "uiux", label: "UI/UX", group: "Libraries" },
+  { id: "image", label: "Image", group: "Libraries" },
+  { id: "writing", label: "Writing", group: "Libraries" },
+  { id: "data", label: "Data & SQL", group: "Libraries" },
+  { id: "automation", label: "Automation", group: "Libraries" },
+  { id: "fixes", label: "Fix-it", group: "Libraries" },
+  { id: "claude-md", label: "CLAUDE.md", group: "Builders" },
+  { id: "improve", label: "Prompt improver", group: "Builders" },
+  { id: "landing-builder", label: "Landing page", group: "Builders" },
+  { id: "colours", label: "Colours & fonts", group: "Builders" },
+  { id: "video-builder", label: "Video builder", group: "Builders" },
+  { id: "banner-builder", label: "Banner builder", group: "Builders" },
+  { id: "resume-builder", label: "Resume builder", group: "Builders" },
+  { id: "svg-builder", label: "SVG studio", group: "Builders" },
+  { id: "motion", label: "Motion", group: "Media" },
+  { id: "videos", label: "Video", group: "Media" },
+  { id: "sounds", label: "Sound effects", group: "Media" },
+  { id: "saved", label: "Saved", group: "Yours" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -79,26 +93,6 @@ const matches = (q: string, ...fields: (string | undefined)[]) => {
     .split(/\s+/)
     .every((w) => hay.includes(w));
 };
-
-function CopyButton({ text, label = "Copy prompt" }: { text: string; label?: string }) {
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    if (!done) return;
-    const t = window.setTimeout(() => setDone(false), 1600);
-    return () => window.clearTimeout(t);
-  }, [done]);
-  return (
-    <button
-      type="button"
-      className={`pl-copy mn-mono${done ? " done" : ""}`}
-      onClick={() => navigator.clipboard?.writeText(text).then(() => setDone(true), () => {})}
-      aria-live="polite"
-    >
-      {done ? <Check size={13} /> : <Copy size={13} />}
-      {done ? "Copied" : label}
-    </button>
-  );
-}
 
 function Chips<T extends string>({
   options,
@@ -163,9 +157,8 @@ function SearchBox({ value, onChange, placeholder }: { value: string; onChange: 
 
 // ───────────────────────────── coding ─────────────────────────────
 
-type LibraryPrompt = { id: string; title: string; category: string; level: string; summary: string; tags: string[]; prompt: string };
-
-function LibraryTab({ prompts, categories, noun }: { prompts: LibraryPrompt[]; categories: readonly string[]; noun: string }) {
+function LibraryTab({ lib }: { lib: Lib }) {
+  const { prompts, categories, noun } = lib;
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("all");
   const list = prompts.filter(
@@ -192,25 +185,7 @@ function LibraryTab({ prompts, categories, noun }: { prompts: LibraryPrompt[]; c
       <p className="pl-count mn-mono">{list.length} prompts</p>
       <ul className="pl-code mn-list">
         {list.map((p) => (
-          <li key={p.id} id={p.id} className="pl-card">
-            <div className="pl-meta mn-mono">
-              {p.category} · {p.level}
-            </div>
-            <h3>{p.title}</h3>
-            <p className="pl-summary">{p.summary}</p>
-            <div className="pl-tags">
-              {p.tags.map((t) => (
-                <span key={t} className="mn-mono">
-                  {t}
-                </span>
-              ))}
-            </div>
-            <details className="pl-prompt">
-              <summary className="mn-mono">Read prompt</summary>
-              <pre>{p.prompt}</pre>
-            </details>
-            <CopyButton text={p.prompt} />
-          </li>
+          <PromptCard key={p.id} p={p} lib={lib} />
         ))}
       </ul>
       {list.length === 0 && <p className="pl-empty">Nothing matches that search.</p>}
@@ -403,7 +378,7 @@ function FixTab() {
                 </div>
                 <div className="pl-fix-body">
                   <p>{f.prompt}</p>
-                  <CopyButton text={f.prompt} label="Copy fix" />
+                  <CopyButton text={f.prompt} label="Copy fix" countKey={`fixes:${f.id}`} />
                 </div>
               </li>
             ))}
@@ -525,6 +500,15 @@ function SoundTab() {
 
 // ───────────────────────────── page ─────────────────────────────
 
+const MOTION_SAVED: SavedExtra[] = MOTIONS.map((m) => ({
+  key: `motion:${m.id}`,
+  name: m.name,
+  group: m.cat,
+  text: motionPrompt(m, "css"),
+  copyLabel: "Copy prompt",
+  href: "#motion",
+}));
+
 const readTab = (): TabId => {
   const h = window.location.hash.slice(1).split("?")[0];
   return (TABS.find((t) => t.id === h)?.id ?? "coding") as TabId;
@@ -533,11 +517,10 @@ const readTab = (): TabId => {
 export default function Prompts() {
   const { theme, toggleTheme } = useTheme();
   const [tab, setTab] = useState<TabId>(readTab);
+  const { favs } = useFavs();
+  const lib = LIBS.find((l) => l.id === tab);
 
-  usePageMeta(
-    "Prompt Library — Mark Remetio",
-    "Free coding prompts for agents, RAG and LLM cost optimization, 700+ credited Claude video prompts, and a CC0 sound-effects pack.",
-  );
+  usePageMeta("prompts");
 
   useEffect(() => {
     document.body.classList.add("mn-body");
@@ -548,6 +531,13 @@ export default function Prompts() {
       window.removeEventListener("hashchange", onHash);
     };
   }, []);
+
+  // Keep the active tab visible in the scrolling tab bar (deep links, the Open button).
+  useEffect(() => {
+    const el = document.getElementById(`tab-${tab}`);
+    const bar = el?.parentElement;
+    if (el && bar) bar.scrollLeft = el.offsetLeft - bar.clientWidth / 2 + el.clientWidth / 2;
+  }, [tab]);
 
   const select = (id: TabId) => {
     setTab(id);
@@ -590,13 +580,13 @@ export default function Prompts() {
           Prompts that <em>actually</em> ship.
         </h1>
         <p className="mn-lede">
-          Coding and UI/UX prompts, a live motion library, prompt builders for video, banners, resumes and SVGs with a live demo, a credited index of videos people made with
-          Claude in code, fix-it prompts for when a render looks off, and a free sound pack.
+          Coding, UI/UX, image, writing, data and automation prompts. Builders for CLAUDE.md files, landing pages, colour palettes, videos, banners, resumes and SVGs.
+          A prompt improver, a live motion library, credited Claude videos and a free sound pack. Save favourites with ♥.
         </p>
         <div className="mn-stats">
           <div className="mn-stat">
-            <b>{CODING_PROMPTS.length}</b>
-            <span className="mn-mono">Coding prompts</span>
+            <b>{LIBS.reduce((n, l) => n + l.prompts.length, 0)}</b>
+            <span className="mn-mono">Text prompts</span>
           </div>
           <div className="mn-stat">
             <b>{VIDEO_COUNT}</b>
@@ -610,8 +600,14 @@ export default function Prompts() {
       </section>
 
       <main className="mn-wrap pl-main">
+        <PromptOfTheDay />
         <div className="pl-tabs" role="tablist" aria-label="Library">
-          {TABS.map((t) => (
+          {TABS.map((t, i) => [
+            t.group !== TABS[i - 1]?.group && (
+              <span key={`g-${t.group}`} className="pl-tabgroup mn-mono" aria-hidden="true">
+                {t.group}
+              </span>
+            ),
             <button
               key={t.id}
               id={`tab-${t.id}`}
@@ -625,12 +621,17 @@ export default function Prompts() {
               }}
             >
               {t.label}
-            </button>
-          ))}
+              {t.id === "saved" && favs.length > 0 && <span className="pl-tabn">{favs.length}</span>}
+            </button>,
+          ])}
         </div>
         <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          {tab === "coding" && <LibraryTab key="coding" prompts={CODING_PROMPTS} categories={CODING_CATEGORIES} noun="coding" />}
-          {tab === "uiux" && <LibraryTab key="uiux" prompts={UIUX_PROMPTS} categories={UIUX_CATEGORIES} noun="UI/UX" />}
+          {lib && <LibraryTab key={lib.id} lib={lib} />}
+          {tab === "claude-md" && <ClaudeMdBuilder />}
+          {tab === "improve" && <PromptImprover />}
+          {tab === "landing-builder" && <LandingBuilder />}
+          {tab === "colours" && <ColourStudio />}
+          {tab === "saved" && <SavedTab extras={MOTION_SAVED} />}
           {tab === "video-builder" && <VideoBuilder />}
           {tab === "banner-builder" && <BannerBuilder />}
           {tab === "resume-builder" && <ResumeBuilder />}

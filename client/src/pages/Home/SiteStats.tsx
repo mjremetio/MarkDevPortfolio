@@ -116,6 +116,10 @@ export function SiteStats({ years, style }: { years?: string; style?: React.CSSP
       { id: "fixes", value: fmt(c.fixPrompts), label: "Fix-it prompts", href: "/prompts#fixes" },
       { id: "uiux", value: fmt(c.uiuxPrompts), label: "UI/UX prompts", href: "/prompts#uiux" },
       { id: "motions", value: fmt(c.motions), label: "Motion presets", href: "/prompts#motion" },
+      { id: "image", value: fmt(c.imagePrompts), label: "Image prompts", href: "/prompts#image" },
+      { id: "writing", value: fmt(c.writingPrompts), label: "Writing prompts", href: "/prompts#writing" },
+      { id: "data", value: fmt(c.dataPrompts), label: "Data & SQL prompts", href: "/prompts#data" },
+      { id: "automation", value: fmt(c.automationPrompts), label: "Automation prompts", href: "/prompts#automation" },
       { id: "repos", value: fmt(c.repos), label: "GitHub repos picked", href: "/learn#repos" },
       { id: "templates", value: fmt(c.svgTemplates), label: "Original SVG designs", href: "/prompts#svg-builder" },
     ];

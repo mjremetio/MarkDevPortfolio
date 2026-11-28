@@ -1,0 +1,130 @@
+/* ── CLAUDE.md builder preview ── */
+.cm-prev {
+  border: 1px solid var(--mn-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--mn-fg) 3%, var(--mn-bg));
+}
+.cm-tab {
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--mn-line);
+  font-size: 11px;
+  color: var(--mn-muted);
+}
+.cm-body {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  max-height: 220px;
+  overflow: auto;
+}
+.cm-body .h1 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.cm-body .h2 {
+  padding-left: 10px;
+  border-left: 2px solid var(--mn-accent);
+  font-size: 13px;
+  color: var(--mn-fg);
+}
+.cm-lines {
+  margin-top: 6px;
+  font-size: 10.5px;
+  color: var(--mn-muted);
+}
+.cm-cmds {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 560px) {
+  .cm-cmds {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── prompt improver score ── */
+.pi-score {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--mn-line);
+  border-radius: 10px;
+}
+.pi-bars {
+  display: grid;
+  gap: 8px;
+}
+.pi-bars > div {
+  display: grid;
+  grid-template-columns: 52px 1fr 30px;
+  align-items: center;
+  gap: 10px;
+}
+.pi-bars span {
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mn-muted);
+}
+.pi-bars i {
+  position: relative;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mn-fg) 10%, transparent);
+  overflow: hidden;
+}
+.pi-bars i::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--w);
+  border-radius: 4px;
+  background: #15803d;
+  transition: width 0.4s ease;
+}
+.pi-bars i.low::after {
+  background: var(--mn-accent);
+}
+.pi-bars b {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+.pi-score ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--mn-muted);
+}
+.pi-score li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.pi-score li svg {
+  flex-shrink: 0;
+  color: var(--mn-accent);
+}
+.pi-score li.ok {
+  color: var(--mn-fg);
+}
+.pi-score li.ok svg {
+  color: #15803d;
+}
+html.dark .pi-bars i::after,
+html.dark .pi-score li.ok svg {
+  color: #4ade80;
+}
+html.dark .pi-bars i:not(.low)::after {
+  background: #4ade80;
+}
+.pi-score p {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mn-muted);
+}

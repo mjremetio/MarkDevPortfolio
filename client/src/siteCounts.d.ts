@@ -4,6 +4,10 @@ declare const __SITE_COUNTS__: {
   fixPrompts: number;
   uiuxPrompts: number;
   motions: number;
+  imagePrompts: number;
+  writingPrompts: number;
+  dataPrompts: number;
+  automationPrompts: number;
   videoPrompts: number;
   svgTemplates: number;
   brandIcons: number;

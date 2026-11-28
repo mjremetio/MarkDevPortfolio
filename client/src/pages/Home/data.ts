@@ -12,8 +12,8 @@ export interface ExperienceItem {
 // Dates intentionally omitted to keep the timeline free of sensitive details.
 export const experiences: ExperienceItem[] = [
   {
-    title: "Web Designer and Developer",
-    company: "Reed Elsevier Shared Services Philippines (LexisNexis)",
+    title: "Senior Web Developer",
+    company: "LexisNexis | Nexis Solutions UK",
     responsibilities: [
       "Website development & management using TeamSite",
       "Built custom web apps for internal team tools using JavaScript frameworks",
