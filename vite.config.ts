@@ -3,8 +3,30 @@ import react from "@vitejs/plugin-react";
 import themePlugin from "@replit/vite-plugin-shadcn-theme-json";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+import fs from "fs";
+import { CODING_PROMPTS } from "./client/src/pages/Prompts/codingPrompts";
+import { FIX_PROMPTS } from "./client/src/pages/Prompts/fixPrompts";
+import { TEMPLATES } from "./client/src/pages/Prompts/svgTemplates";
+
+// Counts shown on the site (Home stats, Prompts header), read from the real
+// sources at build time so they never drift from the content.
+const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, rel), "utf8"));
+const catalog = readJson("client/public/data/aitmpl/meta.json").counts as Record<string, number>;
+const SITE_COUNTS = {
+  codingPrompts: CODING_PROMPTS.length,
+  fixPrompts: FIX_PROMPTS.length,
+  videoPrompts: readJson("client/public/data/video-prompts.json").videos.length as number,
+  svgTemplates: TEMPLATES.length,
+  brandIcons: readJson("client/public/data/brands.json").count as number,
+  sounds: (readJson("client/public/data/sounds.json") as unknown[]).length,
+  repos: (fs.readFileSync(path.resolve(import.meta.dirname, "client/src/pages/Learn.tsx"), "utf8").match(/\brepo: "/g) ?? []).length,
+  catalog: Object.values(catalog).reduce((a, b) => a + b, 0),
+};
 
 export default defineConfig({
+  define: {
+    __SITE_COUNTS__: JSON.stringify(SITE_COUNTS),
+  },
   plugins: [
     react(),
     runtimeErrorOverlay(),

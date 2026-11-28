@@ -854,22 +854,23 @@
     "certifications": [
       {
         "category": "AI & Machine Learning",
-        "name": "No-Code AI App Builder Certification",
-        "issuer": "Airtable",
-        "year": "2026",
-        "credentialId": "jyfqqb3hk2j8",
-        "skills": "Generative AI · Software Development"
+        "name": "AWS Certified AI Practitioner",
+        "issuer": "Amazon Web Services (AWS)",
+        "skills": "AI/ML · Generative AI on AWS"
       },
       {
         "category": "AI & Machine Learning",
-        "name": "Generative AI Certified",
+        "name": "Google AI Certified",
         "issuer": "Google",
         "skills": "Generative AI"
       },
       {
         "category": "AI & Machine Learning",
-        "name": "AI Practitioner",
-        "issuer": ""
+        "name": "No-Code AI App Builder Certification",
+        "issuer": "Airtable",
+        "year": "2026",
+        "credentialId": "jyfqqb3hk2j8",
+        "skills": "Generative AI · Software Development"
       },
       {
         "category": "Education & E-Learning",
