@@ -542,6 +542,26 @@ section {
   border-radius: 2px;
   background: linear-gradient(135deg, var(--indigo), var(--cyan));
 }
+.doc-code {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--input-bg);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.doc-links a {
+  color: var(--cyan);
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+}
+.doc-links a:hover {
+  border-bottom-color: var(--cyan);
+}
 .learn-foot {
   margin-top: 20px;
   padding-top: 22px;

@@ -3,7 +3,11 @@ import { Link } from "wouter";
 import { useTheme } from "@/hooks/useTheme";
 import { Moon, Sun, ArrowLeft, ChevronDown } from "lucide-react";
 
-type BodyBlock = string | { h: string; items: string[] };
+type BodyBlock =
+  | string
+  | { h: string; items: string[] }
+  | { code: string }
+  | { links: { label: string; href: string }[] };
 
 interface Guide {
   title: string;
@@ -282,6 +286,128 @@ const CATEGORIES: DocCategory[] = [
       },
     ],
   },
+  {
+    id: "skills",
+    label: "Agent Skills",
+    tag: "Matt Pocock's skill set",
+    blurb: "Install a battle-tested set of agent skills and run the idea-to-ship flow with them.",
+    guides: [
+      {
+        title: "What Agent Skills Are",
+        summary: "Reusable instructions your coding agent loads only when it needs them.",
+        body: [
+          "A skill is a folder with a SKILL.md file: a short name and description up top, then the instructions the agent follows. The agent only sees the description until the skill is relevant, so you can install dozens without bloating every conversation.",
+          { h: "Two ways a skill runs", items: [
+            "You call it: type /skill-name in Claude Code. Skills marked disable-model-invocation only ever run this way, which suits workflows you want to start deliberately (/grill-me, /to-spec).",
+            "The agent picks it: when your request matches the description (\"diagnose this bug\", \"set up pre-commit\"), the agent loads it on its own.",
+          ] },
+          { h: "Where they live", items: [
+            "Project skills sit in the repo (for example .claude/skills/ or .agents/skills/) and travel with the code.",
+            "Personal skills sit in your home directory and apply to every project.",
+            "Plugins bundle skills so a whole team installs and updates them in one step.",
+          ] },
+          "Why it matters: skills turn your best prompts into a repeatable process. Instead of re-typing 'interview me before you build', you type /grill-me.",
+        ],
+      },
+      {
+        title: "Install the Skill Set",
+        summary: "Two commands to get Matt Pocock's skills into your agent.",
+        body: [
+          "Matt Pocock publishes his own working skills as an open-source repo (mattpocock/skills, MIT licence). The recommended install uses the skills CLI, which copies them into your project:",
+          { code: "npx skills@latest add mattpocock/skills\n\n# later, to pull new versions\nnpx skills update" },
+          "Prefer automatic updates? Install it as a Claude Code plugin instead. It's managed and read-only, so you get fixes without touching the files:",
+          { code: "claude plugins install mattpocock-skills" },
+          { h: "First run", items: [
+            "Run /setup-matt-pocock-skills once per repo. It records which issue tracker you use (GitHub, Linear or local files), the triage label names, and where domain docs live, so the other skills know where to read and write.",
+            "Not sure which skill fits? /ask-matt is a router: describe your situation and it points you at the right skill or flow.",
+          ] },
+        ],
+      },
+      {
+        title: "The Main Flow: Idea to Shipped",
+        summary: "Interview, spec, tickets, build test-first, review, PR, retro.",
+        body: [
+          "The skills are designed to chain. Each step leaves an artifact (a spec, tickets, tests, a PR) that the next step reads, so context survives between agent sessions.",
+          { h: "The sequence", items: [
+            "/grill-me: a relentless interview that pokes holes in your plan before any code exists. /grill-with-docs does the same while writing ADRs and a GLOSSARY.md as decisions land.",
+            "/to-spec: turns the conversation into a spec and publishes it to your tracker. No new interview, just synthesis. (Older guides call this /to-prd.)",
+            "/to-tickets: breaks the spec into thin, tracer-bullet tickets, each stating what blocks it. (Formerly /to-issues.)",
+            "/implement or /implement-spec: works through the tickets, with /tdd for red-green-refactor, test-first changes.",
+            "/code-review: reviews the branch on two axes in parallel, against your repo's standards and against what the spec asked for.",
+            "/pr: writes the pull-request description.",
+            "/retro: a retrospective on the session, so the next run goes better.",
+          ] },
+          "Too big for one session? /wayfinder plans a large piece of work as a map of decision tickets and resolves them one at a time.",
+        ],
+      },
+      {
+        title: "Shaping: Think Before You Build",
+        summary: "Skills that settle an open question and feed a decision back into the flow.",
+        body: [
+          "Shaping skills don't produce features. They produce clarity, which is what the main flow consumes.",
+          { h: "When to reach for each", items: [
+            "/grill-me (or the auto-triggered grilling skill): stress-test any plan, decision or idea.",
+            "/prototype: build a throwaway version to check whether a state model or a UI actually feels right.",
+            "/research: investigate a question against primary sources and save the findings as a Markdown file in the repo.",
+            "/to-questionnaire: turn a decision you can't answer alone into questions for a stakeholder to fill in.",
+            "/teach: learn a new concept inside your own workspace, using your code as the examples.",
+          ] },
+        ],
+      },
+      {
+        title: "Engineering Upkeep",
+        summary: "Keep the codebase and backlog healthy, and generate work for the flow.",
+        body: [
+          { h: "The upkeep skills", items: [
+            "/triage: moves issues and outside PRs through triage states, categorises and verifies them, and writes agent-ready briefs.",
+            "diagnosing-bugs: a disciplined diagnosis loop for hard bugs and performance regressions. It triggers when you say \"debug this\".",
+            "/improve-codebase-architecture: scans for places a module could be made deeper, shows them in an HTML report, then grills you on the one you pick.",
+            "codebase-design: the shared vocabulary for deep modules, seams and testable interfaces that the other skills use.",
+            "domain-modeling: builds and sharpens the project's glossary and ADRs so humans and agents use the same words.",
+          ] },
+          "Pair this with your own CLAUDE.md: the skills work best in a codebase with clear modules, good names and fast tests, which is what agents navigate well.",
+        ],
+      },
+      {
+        title: "Productivity & Handoffs",
+        summary: "Human-facing skills for long sessions, unclear answers and writing for agents.",
+        body: [
+          { h: "Day-to-day helpers", items: [
+            "/handoff: compacts the conversation into a handoff document, so a fresh session can continue without the clutter.",
+            "/wait-what: when the last answer didn't land, makes the agent stop and explain it again a different way.",
+            "writing-for-agents: guidance for writing skills, AGENTS.md and CLAUDE.md that agents actually follow.",
+            "wizard: generates an interactive script that walks a person through steps only they can do, such as dashboard clicks, credentials or a one-off cutover.",
+          ] },
+        ],
+      },
+      {
+        title: "Guardrails & Setup Extras",
+        summary: "One-time setup skills that make the agent safer and the repo stricter.",
+        body: [
+          { h: "Worth running once", items: [
+            "git-guardrails-claude-code: adds Claude Code hooks that block destructive git commands (push, reset --hard, clean, branch -D) before they run.",
+            "setup-pre-commit: Husky plus lint-staged with Prettier, type checking and tests on every commit.",
+            "migrate-to-shoehorn: replaces 'as' casts in tests with @total-typescript/shoehorn for safer partial test data.",
+          ] },
+          "Rule of thumb: let the agent move fast, but put the brakes in hooks and pre-commit checks. Code enforces rules more reliably than instructions do.",
+        ],
+      },
+      {
+        title: "Sources & Further Reading",
+        summary: "The official docs, the repo and Matt's write-ups.",
+        body: [
+          "This section summarises Matt Pocock's open-source skill set in my own words. Skill names and behaviour follow the repo as of late 2026; check the official pages for the latest changes.",
+          { links: [
+            { label: "AI Skills for Real Engineers (aihero.dev)", href: "https://www.aihero.dev/skills" },
+            { label: "mattpocock/skills on GitHub (MIT)", href: "https://github.com/mattpocock/skills" },
+            { label: "5 agent skills I use every day", href: "https://www.aihero.dev/5-agent-skills-i-use-every-day" },
+            { label: "Make codebases AI agents love", href: "https://www.aihero.dev/how-to-make-codebases-ai-agents-love" },
+            { label: "Skills changelog (RSS)", href: "https://www.aihero.dev/skills/rss.xml" },
+          ] },
+        ],
+      },
+    ],
+  },
 ];
 
 const Learn = () => {
@@ -313,6 +439,24 @@ const Learn = () => {
 
   const renderBlock = (block: BodyBlock, i: number) => {
     if (typeof block === "string") return <p key={i}>{block}</p>;
+    if ("code" in block)
+      return (
+        <pre key={i} className="doc-code">
+          <code>{block.code}</code>
+        </pre>
+      );
+    if ("links" in block)
+      return (
+        <ul key={i} className="doc-links">
+          {block.links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer">
+                {l.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      );
     return (
       <div key={i}>
         <h4>{block.h}</h4>
