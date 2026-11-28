@@ -42,6 +42,7 @@ export const MENUS: MenuDef[] = [
           { label: "Video builder", href: "/prompts#video-builder", hint: "A prompt for a code-rendered edit" },
           { label: "Banner builder", href: "/prompts#banner-builder", hint: "Banners, thumbnails and posts" },
           { label: "Resume builder", href: "/prompts#resume-builder", hint: "Resume, CV or portfolio site" },
+          { label: "SVG studio", href: "/prompts#svg-builder", hint: "Icons, logos, patterns, waves" },
           { label: "Video gallery", href: "/prompts#videos", hint: "Videos people made with Claude" },
           { label: "Fix-it prompts", href: "/prompts#fixes", hint: "When a render looks off" },
           { label: "Sound effects", href: "/prompts#sounds", hint: "Free CC0 pack to download" },

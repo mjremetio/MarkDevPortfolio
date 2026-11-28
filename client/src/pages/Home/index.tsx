@@ -259,7 +259,6 @@ const Home = () => {
   }, []);
 
   const name: string = hero?.name ?? "Mark Remetio";
-  const lastName = name.trim().split(/\s+/).pop() ?? name;
   const email: string = contact?.email || "";
   const status: string = hero?.badges?.[0]?.text ?? "Available for work";
   const socials: { name: string; url: string }[] = useMemo(
@@ -688,10 +687,6 @@ const Home = () => {
             )}
             <a href="#top">Back to top ↑</a>
           </nav>
-        </div>
-        <div className="mn-wordmark" aria-hidden="true">
-          {lastName}
-          <em>.</em>
         </div>
       </footer>
 

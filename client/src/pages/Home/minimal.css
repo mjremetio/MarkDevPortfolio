@@ -821,22 +821,6 @@ a.mn-proj:hover .go {
 .mn-footer-row a:hover {
   color: var(--mn-fg);
 }
-.mn-wordmark {
-  font-size: clamp(64px, 19.5vw, 300px);
-  line-height: 0.8;
-  letter-spacing: -0.065em;
-  font-weight: 600;
-  margin: clamp(24px, 4vw, 48px) 0 0;
-  white-space: nowrap;
-  user-select: none;
-  color: var(--mn-fg);
-  transform: translateY(0.08em);
-}
-.mn-wordmark em {
-  font-weight: 400;
-  color: var(--mn-accent);
-}
-
 /* ── detailing ── */
 .mn-progress {
   position: absolute;
