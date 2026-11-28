@@ -305,6 +305,16 @@ const Home = () => {
   const preview = useRef<PreviewHandle>(null);
   useReveal(ready);
 
+  // Deep links (/#work): the browser tries to jump before content renders, so
+  // jump again once the page is shown.
+  useEffect(() => {
+    if (!ready) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50);
+    return () => window.clearTimeout(t);
+  }, [ready]);
+
   const aboutParas: string[] = about?.description ?? [];
   const label = (title: string, caption?: string) => (
     <div className="mn-side">
