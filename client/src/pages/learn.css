@@ -410,3 +410,61 @@
     transition: none;
   }
 }
+
+/* GitHub repo rows: owner/name, then what it's for */
+.lp-repos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--mn-line);
+}
+.lp-repos li {
+  border-bottom: 1px solid var(--mn-line);
+}
+.lp-repos a {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.9fr) 1.6fr 16px;
+  gap: 4px 18px;
+  align-items: baseline;
+  padding: 12px 0;
+  color: var(--mn-fg);
+}
+.lp-repo {
+  font-size: 12.5px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  transition: color 0.15s ease;
+}
+.lp-repo span {
+  color: var(--mn-faint);
+  font-weight: 400;
+}
+.lp-use {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--mn-muted);
+}
+.lp-repos svg {
+  align-self: center;
+  color: var(--mn-faint);
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+.lp-repos a:hover .lp-repo,
+.lp-repos a:hover svg {
+  color: var(--mn-accent-text);
+}
+.lp-repos a:hover svg {
+  transform: translate(2px, -2px);
+}
+@media (max-width: 640px) {
+  .lp-repos a {
+    grid-template-columns: 1fr 16px;
+  }
+  .lp-use {
+    grid-column: 1;
+  }
+  .lp-repos svg {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}

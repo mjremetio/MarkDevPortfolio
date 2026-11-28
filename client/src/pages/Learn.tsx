@@ -10,7 +10,8 @@ type BodyBlock =
   | string
   | { h: string; items: string[] }
   | { code: string }
-  | { links: { label: string; href: string }[] };
+  | { links: { label: string; href: string }[] }
+  | { repos: { repo: string; use: string }[] };
 
 interface Guide {
   title: string;
@@ -411,6 +412,99 @@ const CATEGORIES: DocCategory[] = [
       },
     ],
   },
+  {
+    id: "repos",
+    label: "GitHub Repos",
+    tag: "Useful open source",
+    blurb: "Repos worth bookmarking, grouped by job, each with what it's actually for. Star counts change; the use cases don't.",
+    guides: [
+      {
+        title: "Official Anthropic repos",
+        summary: "The source of truth: Claude Code, skills, plugins, recipes and the prompting tutorial.",
+        body: [
+          "Start here before reaching for community repos. These are maintained by Anthropic and track the product.",
+          { repos: [
+              { repo: "anthropics/claude-code", use: "Report bugs, read the changelog and find example hooks, settings and plugins." },
+              { repo: "anthropics/skills", use: "Example Agent Skills (Word, PDF, slides, spreadsheets and more) to install or copy as a template for your own." },
+              { repo: "anthropics/claude-plugins-official", use: "Browse vetted Claude Code plugins before installing random ones from the internet." },
+              { repo: "anthropics/claude-cookbooks", use: "Copy-paste recipes for tool use, RAG, prompt caching, vision and evals." },
+              { repo: "anthropics/claude-quickstarts", use: "Fork a working starter app (support agent, data analyst, computer-use demo) instead of starting from zero." },
+              { repo: "anthropics/prompt-eng-interactive-tutorial", use: "Learn prompting step by step with exercises you run yourself." },
+          ] },
+        ],
+      },
+      {
+        title: "Build agents & apps",
+        summary: "SDKs and plumbing for putting Claude inside your own product.",
+        body: [
+          "Use these when you're writing code that calls Claude, not just chatting with it.",
+          { repos: [
+              { repo: "anthropics/claude-agent-sdk-python", use: "Build your own agent in Python on the same loop Claude Code uses: tools, permissions, sessions." },
+              { repo: "anthropics/claude-agent-sdk-typescript", use: "The same Agent SDK for Node and TypeScript apps." },
+              { repo: "anthropics/anthropic-sdk-python", use: "Call the Claude API directly from a Python backend or script." },
+              { repo: "anthropics/anthropic-sdk-typescript", use: "Call the Claude API from Node, Next.js or edge functions." },
+              { repo: "anthropics/claude-code-action", use: "Let Claude review pull requests and fix issues from GitHub Actions when you mention it." },
+              { repo: "BerriAI/litellm", use: "One gateway in front of many model providers, with fallbacks, budgets and cost tracking." },
+          ] },
+        ],
+      },
+      {
+        title: "MCP servers & tooling",
+        summary: "Connect Claude to your tools, browser, docs and data.",
+        body: [
+          "MCP (Model Context Protocol) servers give Claude new tools. Check the list before writing your own.",
+          { repos: [
+              { repo: "modelcontextprotocol/servers", use: "Reference servers (filesystem, git, fetch, memory) to run as-is or learn from." },
+              { repo: "modelcontextprotocol/python-sdk", use: "Write an MCP server for your own API or database in Python." },
+              { repo: "modelcontextprotocol/typescript-sdk", use: "The same in TypeScript." },
+              { repo: "modelcontextprotocol/inspector", use: "Test and debug an MCP server before connecting it to Claude." },
+              { repo: "github/github-mcp-server", use: "Work with issues, pull requests and code search from inside Claude." },
+              { repo: "microsoft/playwright-mcp", use: "Let an agent drive a real browser: click through flows, fill forms, take screenshots." },
+              { repo: "upstash/context7", use: "Feed the agent current library docs so it stops using outdated APIs." },
+              { repo: "punkpeye/awesome-mcp-servers", use: "Find an existing server for almost any service." },
+          ] },
+        ],
+      },
+      {
+        title: "Skills, subagents & workflows",
+        summary: "Ready-made ways of working you can drop into Claude Code.",
+        body: [
+          "Skills and subagents turn one-off prompts into repeatable workflows. Read a skill before installing it: it's instructions the agent will follow.",
+          { repos: [
+              { repo: "obra/superpowers", use: "Skills for brainstorming, planning, TDD and debugging so the agent works in small, checked steps." },
+              { repo: "mattpocock/skills", use: "Engineering skills for planning, TDD and refactoring (see section 05)." },
+              { repo: "wshobson/agents", use: "A large set of subagents, commands and plugins across languages and domains." },
+              { repo: "hesreallyhim/awesome-claude-code", use: "Curated list of commands, hooks, workflows and tools for Claude Code." },
+              { repo: "Panniantong/Agent-Reach", use: "Give your agent search and read access to X, Reddit, YouTube, GitHub and more from one CLI, with no API fees. Some sites use your own login; respect their terms." },
+              { repo: "Aider-AI/aider", use: "A terminal pair programmer that works with many models; handy for comparing approaches." },
+          ] },
+        ],
+      },
+      {
+        title: "Creative: video, 3D & visuals",
+        summary: "Code-first kits for motion, video and 3D that an agent can drive.",
+        body: [
+          "These work well with Claude Code because the output is code you can review and re-render.",
+          { repos: [
+              { repo: "remotion-dev/remotion", use: "Make videos with React; an agent writes the compositions and renders MP4s. Check the licence for company use." },
+              { repo: "sloemo01/diorama", use: "A playbook and Three.js kit for detailed 3D dioramas (pixel art, toon or both) that an agent follows step by step." },
+          ] },
+        ],
+      },
+      {
+        title: "Prompting, evals & observability",
+        summary: "Know whether a prompt or agent is actually good before you ship it.",
+        body: [
+          "Write test cases once, then rerun them every time you change a prompt, model or tool.",
+          { repos: [
+              { repo: "promptfoo/promptfoo", use: "Test prompts and agents against cases, compare models and red-team before release." },
+              { repo: "langfuse/langfuse", use: "Trace agent runs in production: see each step, cost and latency, and score outputs." },
+              { repo: "dair-ai/Prompt-Engineering-Guide", use: "A reference for prompting and context-engineering techniques with papers and examples." },
+          ] },
+        ],
+      },
+    ],
+  },
 ];
 
 /** Plain text of a guide, for search. */
@@ -425,6 +519,8 @@ const guideText = (g: Guide) =>
           ? b.code
           : "links" in b
             ? b.links.map((l) => l.label).join(" ")
+            : "repos" in b
+              ? b.repos.map((r) => `${r.repo} ${r.use}`).join(" ")
             : `${b.h} ${b.items.join(" ")}`,
     ),
   ]
@@ -503,6 +599,26 @@ const Learn = () => {
               </a>
             </li>
           ))}
+        </ul>
+      );
+    if ("repos" in block)
+      return (
+        <ul key={i} className="lp-repos">
+          {block.repos.map((r) => {
+            const [owner, name] = r.repo.split("/");
+            return (
+              <li key={r.repo}>
+                <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer">
+                  <span className="mn-mono lp-repo">
+                    <span>{owner}/</span>
+                    {name}
+                  </span>
+                  <span className="lp-use">{r.use}</span>
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </a>
+              </li>
+            );
+          })}
         </ul>
       );
     return (

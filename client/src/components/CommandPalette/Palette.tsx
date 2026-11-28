@@ -8,6 +8,7 @@ import {
   Clapperboard,
   Code2,
   Copy,
+  FileText,
   Github,
   Home,
   Image,
@@ -45,6 +46,7 @@ const PAGES: { label: string; to: string; icon: Icon; hint?: string; keywords?: 
   { label: "Prompt library", to: "/prompts", icon: Sparkles, keywords: ["coding prompts"] },
   { label: "Video prompt builder", to: "/prompts#video-builder", icon: Clapperboard, keywords: ["hyperframes", "remotion"] },
   { label: "Banner prompt builder", to: "/prompts#banner-builder", icon: Image, keywords: ["chatgpt", "graphic", "poster"] },
+  { label: "Resume / CV builder", to: "/prompts#resume-builder", icon: FileText, keywords: ["cv", "portfolio", "job", "pdf"] },
   { label: "Video prompts", to: "/prompts#videos", icon: Clapperboard, hint: "703 credited" },
   { label: "Fix-it prompts", to: "/prompts#fixes", icon: Wrench },
   { label: "Sound effects", to: "/prompts#sounds", icon: Music, hint: "Free CC0 pack" },
@@ -52,6 +54,7 @@ const PAGES: { label: string; to: string; icon: Icon; hint?: string; keywords?: 
   { label: "Claude Playbook", to: "/learn", icon: BookOpen, keywords: ["guides", "learn"] },
   { label: "Playbook · Agent Skills", to: "/learn#skills", icon: BookOpen, keywords: ["matt pocock"] },
   { label: "Playbook · Go Deeper", to: "/learn#go-deeper", icon: BookOpen },
+  { label: "Playbook · GitHub repos", to: "/learn#repos", icon: Github, keywords: ["open source", "mcp", "skills", "github links"] },
   { label: "3D desk", to: "/desk", icon: Monitor, keywords: ["three.js"] },
 ];
 
