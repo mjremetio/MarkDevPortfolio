@@ -60,7 +60,7 @@ const VIDEO_CATS: Record<string, string> = {
 };
 const VIDEO_PAGE = 24;
 const VIDEO_COUNT = 703;
-const SOUND_COUNT = 76;
+const SOUND_COUNT = 106;
 
 const fetchJson = <T,>(url: string) => fetch(url).then((r) => (r.ok ? (r.json() as Promise<T>) : Promise.reject(r.status)));
 

@@ -486,6 +486,33 @@
     "license": "CC0"
   },
   {
+    "id": "air-swish",
+    "name": "Air swish",
+    "group": "Whooshes",
+    "file": "/sounds/generated/air-swish.mp3",
+    "duration": 0.26,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "transition-swoosh",
+    "name": "Transition swoosh",
+    "group": "Whooshes",
+    "file": "/sounds/generated/transition-swoosh.mp3",
+    "duration": 0.42,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "slow-sweep",
+    "name": "Slow sweep",
+    "group": "Whooshes",
+    "file": "/sounds/generated/slow-sweep.mp3",
+    "duration": 1.2,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
     "id": "tension-drone",
     "name": "Tension drone, 3 seconds",
     "group": "Risers and drops",
@@ -522,6 +549,33 @@
     "license": "CC0"
   },
   {
+    "id": "sub-drop",
+    "name": "Sub drop",
+    "group": "Risers and drops",
+    "file": "/sounds/generated/sub-drop.mp3",
+    "duration": 1.1,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "rewind",
+    "name": "Rewind",
+    "group": "Risers and drops",
+    "file": "/sounds/generated/rewind.mp3",
+    "duration": 0.9,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "noise-riser",
+    "name": "Noise riser",
+    "group": "Risers and drops",
+    "file": "/sounds/generated/noise-riser.mp3",
+    "duration": 2.0,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
     "id": "heartbeat",
     "name": "Heartbeat thump",
     "group": "Hits and impacts",
@@ -536,6 +590,33 @@
     "group": "Hits and impacts",
     "file": "/sounds/generated/braam.mp3",
     "duration": 3.4,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "impact-boom",
+    "name": "Impact boom",
+    "group": "Hits and impacts",
+    "file": "/sounds/generated/impact-boom.mp3",
+    "duration": 1.4,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "body-punch",
+    "name": "Body punch",
+    "group": "Hits and impacts",
+    "file": "/sounds/generated/body-punch.mp3",
+    "duration": 0.3,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "door-knock",
+    "name": "Door knock",
+    "group": "Hits and impacts",
+    "file": "/sounds/generated/door-knock.mp3",
+    "duration": 0.32,
     "source": "Mark Remetio (original)",
     "license": "CC0"
   },
@@ -581,6 +662,42 @@
     "group": "Clicks and taps",
     "file": "/sounds/generated/bubble-pop.mp3",
     "duration": 0.1,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "toggle-on",
+    "name": "Toggle on",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/toggle-on.mp3",
+    "duration": 0.14,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "toggle-off",
+    "name": "Toggle off",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/toggle-off.mp3",
+    "duration": 0.14,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "hover-tick",
+    "name": "Hover tick",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/hover-tick.mp3",
+    "duration": 0.02,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "soft-tap",
+    "name": "Soft tap",
+    "group": "Clicks and taps",
+    "file": "/sounds/generated/soft-tap.mp3",
+    "duration": 0.09,
     "source": "Mark Remetio (original)",
     "license": "CC0"
   },
@@ -639,6 +756,42 @@
     "license": "CC0"
   },
   {
+    "id": "message-in",
+    "name": "Message in",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/message-in.mp3",
+    "duration": 0.6,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "message-sent",
+    "name": "Message sent",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/message-sent.mp3",
+    "duration": 0.38,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "alert-warning",
+    "name": "Alert warning",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/alert-warning.mp3",
+    "duration": 0.4,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "reminder-bell",
+    "name": "Reminder bell",
+    "group": "Pop-ups and notifications",
+    "file": "/sounds/generated/reminder-bell.mp3",
+    "duration": 1.4,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
     "id": "level-up",
     "name": "Level up",
     "group": "Glitch and digital",
@@ -680,6 +833,123 @@
     "group": "Glitch and digital",
     "file": "/sounds/generated/record-scratch.mp3",
     "duration": 0.6,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "glitch-burst",
+    "name": "Glitch burst",
+    "group": "Glitch and digital",
+    "file": "/sounds/generated/glitch-burst.mp3",
+    "duration": 0.42,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "scanner-sweep",
+    "name": "Scanner sweep",
+    "group": "Glitch and digital",
+    "file": "/sounds/generated/scanner-sweep.mp3",
+    "duration": 0.9,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "electric-zap",
+    "name": "Electric zap",
+    "group": "Glitch and digital",
+    "file": "/sounds/generated/electric-zap.mp3",
+    "duration": 0.28,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "jump",
+    "name": "Jump",
+    "group": "Game and arcade",
+    "file": "/sounds/generated/jump.mp3",
+    "duration": 0.2,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "gem-collect",
+    "name": "Gem collect",
+    "group": "Game and arcade",
+    "file": "/sounds/generated/gem-collect.mp3",
+    "duration": 0.34,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "game-over",
+    "name": "Game over",
+    "group": "Game and arcade",
+    "file": "/sounds/generated/game-over.mp3",
+    "duration": 1.04,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "hit-hurt",
+    "name": "Hit / hurt",
+    "group": "Game and arcade",
+    "file": "/sounds/generated/hit-hurt.mp3",
+    "duration": 0.22,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "power-up-8bit",
+    "name": "8-bit power-up",
+    "group": "Game and arcade",
+    "file": "/sounds/generated/power-up-8bit.mp3",
+    "duration": 0.55,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "success-arpeggio",
+    "name": "Success arpeggio",
+    "group": "Musical stingers",
+    "file": "/sounds/generated/success-arpeggio.mp3",
+    "duration": 1.19,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "fail-descend",
+    "name": "Fail descend",
+    "group": "Musical stingers",
+    "file": "/sounds/generated/fail-descend.mp3",
+    "duration": 1.33,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "drumroll",
+    "name": "Drumroll + crash",
+    "group": "Musical stingers",
+    "file": "/sounds/generated/drumroll.mp3",
+    "duration": 2.2,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "countdown-beep",
+    "name": "Countdown 3-2-1",
+    "group": "Musical stingers",
+    "file": "/sounds/generated/countdown-beep.mp3",
+    "duration": 3.32,
+    "source": "Mark Remetio (original)",
+    "license": "CC0"
+  },
+  {
+    "id": "clock-tick",
+    "name": "Clock tick-tock",
+    "group": "Musical stingers",
+    "file": "/sounds/generated/clock-tick.mp3",
+    "duration": 1.55,
     "source": "Mark Remetio (original)",
     "license": "CC0"
   }
