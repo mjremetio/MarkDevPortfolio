@@ -155,6 +155,14 @@ html.dark .lp {
   gap: 8px;
   margin-left: auto;
 }
+.lp-top-nav {
+  margin-left: auto;
+}
+@media (min-width: 981px) {
+  .lp-top-nav + .lp-top-tools {
+    margin-left: 0;
+  }
+}
 
 /* ── banner ── */
 .lp-banner {

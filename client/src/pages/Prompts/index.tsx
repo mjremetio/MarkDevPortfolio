@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Copy, Download, Moon, Pause, Play, Search, Shuffle
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PaletteButton } from "@/components/CommandPalette";
+import { MobileMenu, NavMenus, SupportButton } from "@/components/SiteNav";
 import { CODING_CATEGORIES, CODING_PROMPTS } from "./codingPrompts";
 import { FIX_GROUPS, FIX_PROMPTS } from "./fixPrompts";
 import { BannerBuilder, VideoBuilder } from "./builders";
@@ -60,7 +61,7 @@ const VIDEO_CATS: Record<string, string> = {
 };
 const VIDEO_PAGE = 24;
 const VIDEO_COUNT = 703;
-const SOUND_COUNT = 76;
+const SOUND_COUNT = 106;
 
 const fetchJson = <T,>(url: string) => fetch(url).then((r) => (r.ok ? (r.json() as Promise<T>) : Promise.reject(r.status)));
 
@@ -346,11 +347,7 @@ function VideoTab() {
         <a href="https://github.com/yihui-dev/awesome-opus5-5-videos" target="_blank" rel="noopener noreferrer">
           awesome-opus5-5-videos
         </a>{" "}
-        (MIT). For more, including remake prompts, see the{" "}
-        <a href="https://lumpongautomated.com/opus-video-library/library" target="_blank" rel="noopener noreferrer">
-          Lumpong Automated video library
-        </a>
-        .
+        (MIT).
       </p>
     </>
   );
@@ -406,13 +403,7 @@ function FixTab() {
         </section>
       ))}
       {groups.length === 0 && <p className="pl-empty">No fixes match that search.</p>}
-      <p className="pl-credit">
-        Problem list inspired by the{" "}
-        <a href="https://lumpongautomated.com/opus-video-library/fixes" target="_blank" rel="noopener noreferrer">
-          Lumpong Automated fix-it prompts
-        </a>
-        ; the prompts here are written for this site and free to copy.
-      </p>
+      <p className="pl-credit">The prompts here are written for this site and free to copy.</p>
     </>
   );
 }
@@ -565,13 +556,10 @@ export default function Prompts() {
           </a>
           <nav className="mn-nav" aria-label="Primary">
             <a href="/">Home</a>
-            <a href="/prompts" className="on" aria-current="page">
-              Prompts
-            </a>
-            <a href="/stack">Tools</a>
-            <a href="/learn">Playbook</a>
+            <NavMenus current="prompts" />
           </nav>
           <div className="mn-tools">
+            <SupportButton />
             <PaletteButton />
             <button
               className="mn-icon"
@@ -580,6 +568,7 @@ export default function Prompts() {
             >
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
+            <MobileMenu />
           </div>
         </div>
       </header>

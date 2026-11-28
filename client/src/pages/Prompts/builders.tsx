@@ -407,6 +407,48 @@ const V_PRESETS: (Opt & { set: Partial<VideoState> })[] = [
     hint: "Paper collage, serif, charts",
     set: { type: "voiceover", format: "16x9", caption: "serif", look: "paper", trans: ["fade", "iris"], motion: ["chart", "counter", "keyword"], pace: "story", music: "bed" },
   },
+  {
+    id: "product",
+    label: "Product demo",
+    hint: "Real UI, zooms, ticks",
+    set: { type: "product", format: "16x9", caption: "pills", look: "light", trans: ["zoom", "push"], motion: ["zoom", "check", "name"], sound: "subtle", music: "bed", pace: "natural" },
+  },
+  {
+    id: "talking",
+    label: "Talking-head reel",
+    hint: "Your face, bold captions",
+    set: { type: "talking", format: "9x16", caption: "karaoke", pos: "middle", look: "dark", trans: ["cut", "zoom"], motion: ["keyword", "name"], sound: "subtle", music: "none", pace: "fast" },
+  },
+  {
+    id: "tutorial",
+    label: "Step-by-step tutorial",
+    hint: "Screen recording, numbered steps",
+    set: { type: "screen", format: "16x9", caption: "subtitle", look: "light", trans: ["push"], motion: ["steps", "zoom", "check"], sound: "subtle", music: "bed", pace: "natural" },
+  },
+  {
+    id: "data",
+    label: "Data story",
+    hint: "Charts, counters, flows",
+    set: { type: "voiceover", format: "16x9", caption: "type", look: "dark", trans: ["camera", "fade"], motion: ["chart", "counter", "flow"], sound: "subtle", music: "bed", pace: "story" },
+  },
+  {
+    id: "teaser",
+    label: "Launch teaser",
+    hint: "Brand colours, both formats",
+    set: { type: "product", format: "both", caption: "type", look: "brand", trans: ["whip", "iris"], motion: ["keyword", "counter"], sound: "full", music: "beat", pace: "fast" },
+  },
+  {
+    id: "ad",
+    label: "15-second ad",
+    hint: "Square, hook, offer, CTA",
+    set: { type: "voiceover", format: "1x1", caption: "pills", look: "neon", trans: ["whip"], motion: ["keyword", "check", "counter"], sound: "full", music: "beat", pace: "fast" },
+  },
+  {
+    id: "news",
+    label: "AI news recap",
+    hint: "Chat windows, quick hits",
+    set: { type: "voiceover", format: "9x16", caption: "pop", pos: "upper", look: "dark", trans: ["push", "zoom"], motion: ["chat", "keyword", "name"], sound: "full", music: "beat", pace: "fast" },
+  },
 ];
 
 const LOOK_TEXT: Record<string, string> = {
@@ -578,6 +620,14 @@ const B_DIRECTION: (Opt & { set: Partial<BannerState>; sample: string })[] = [
   { id: "minimal", label: "Quiet minimal", hint: "Lots of air, one accent", set: { comp: "center", palette: "mono", type: "serif", photo: "studio", texture: "none" }, sample: "Less, but better." },
   { id: "event", label: "Event poster", hint: "Big date, loud type", set: { comp: "type", palette: "vibrant", type: "condensed", photo: "dramatic", texture: "grain" }, sample: "LIVE 05.26" },
   { id: "personal", label: "Personal brand", hint: "Portrait + headline", set: { comp: "right", palette: "warm", type: "rounded", photo: "golden", texture: "none" }, sample: "Hi, I'm Mark." },
+  { id: "sale", label: "Flash sale", hint: "Huge number, urgent", set: { goal: "offer", comp: "type", palette: "vibrant", type: "condensed", photo: "studio", texture: "none" }, sample: "50% OFF" },
+  { id: "saas", label: "SaaS feature", hint: "Product UI, soft gradient", set: { goal: "launch", comp: "left", palette: "cool", type: "grotesk", photo: "render", texture: "none" }, sample: "Ship faster with AI" },
+  { id: "webinar", label: "Webinar / talk", hint: "Speaker, title, date", set: { goal: "event", comp: "right", palette: "dark", type: "grotesk", photo: "dramatic", texture: "grain" }, sample: "Live: Agents 101" },
+  { id: "hiring", label: "We're hiring", hint: "Warm, human, clear role", set: { goal: "hire", comp: "center", palette: "warm", type: "rounded", photo: "golden", texture: "none" }, sample: "We're hiring." },
+  { id: "clicky", label: "Thumbnail punch", hint: "Face, 3 words, contrast", set: { goal: "teach", comp: "split", palette: "vibrant", type: "condensed", photo: "dramatic", texture: "none" }, sample: "I TRIED IT" },
+  { id: "brutalist", label: "Brutalist", hint: "Raw grid, mono, loud", set: { comp: "grid", palette: "mono", type: "mono", photo: "flatlay", texture: "paper" }, sample: "NO FILTER." },
+  { id: "luxury", label: "Luxury", hint: "Dark, serif, restraint", set: { goal: "brand", comp: "center", palette: "dark", type: "serif", photo: "dramatic", texture: "grain" }, sample: "Crafted to last" },
+  { id: "lifestyle", label: "Food & lifestyle", hint: "Flat lay, warm, paper", set: { goal: "brand", comp: "split", palette: "warm", type: "serif", photo: "flatlay", texture: "paper" }, sample: "Fresh every morning" },
 ];
 const B_FORMAT: (Opt & { hint: string; r: string })[] = [
   { id: "landscape", label: "Landscape banner", hint: "1600 × 900", r: "16 / 9" },
