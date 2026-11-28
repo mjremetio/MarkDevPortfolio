@@ -1,0 +1,58 @@
+.pc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 7% 8%;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(120% 90% at 85% 10%, hsl(calc(var(--pc-h) + 40) 75% 62% / 0.85), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, hsl(var(--pc-h) 60% 30%), transparent 70%),
+    hsl(var(--pc-h) 35% 14%);
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+  container-type: inline-size;
+}
+.pc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, #000, transparent 75%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%);
+  pointer-events: none;
+}
+.pc-mark {
+  position: absolute;
+  top: 6%;
+  right: 6%;
+  font-size: clamp(28px, 22cqi, 96px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: rgba(255, 255, 255, 0.16);
+}
+.pc-title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(14px, 7cqi, 30px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.pc-tech {
+  position: relative;
+  z-index: 1;
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: clamp(9px, 3.4cqi, 12px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}

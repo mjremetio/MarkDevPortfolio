@@ -27,7 +27,9 @@ import {
 } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { PaletteButton } from "@/components/CommandPalette";
 import { useContentSection } from "@/hooks/useContentSection";
+import ProjectCover from "@/components/ProjectCover";
 import { getRenderableImageSource } from "@/utils/imagePath";
 import { getContactContent, getHeroContent, getProjectsContent } from "@/utils/contentLoader";
 import { DEFAULT_CREDENTIALS, experiences, SERVICES } from "../Home/data";
@@ -216,23 +218,33 @@ export default function Hub() {
     | string
     | undefined;
 
-  // Projects with screenshots, live ones first, for the rotating preview.
+  // Rotating preview: projects with screenshots first (live ones leading), then
+  // the rest as typographic covers.
   const shots = useMemo(() => {
-    const all = ((projectsC?.projects ?? []) as Any[])
-      .map((p) => ({ title: p.title as string, img: getRenderableImageSource(p.imagePlaceholder), url: p.liveLink }))
-      .filter((p) => p.img);
-    return [...all.filter((p) => isRealUrl(p.url)), ...all.filter((p) => !isRealUrl(p.url))].slice(0, 6);
+    const all = ((projectsC?.projects ?? []) as Any[]).map((p) => ({
+      title: p.title as string,
+      img: getRenderableImageSource(p.imagePlaceholder),
+      url: p.liveLink as string | undefined,
+      tech: (Array.isArray(p.technologies) ? p.technologies : String(p.technologies ?? "").split(","))
+        .map((t: string) => t.trim())
+        .filter(Boolean)
+        .slice(0, 3)
+        .join(" · "),
+    }));
+    // Static screenshots first (legacy /api/uploads paths may 404), live sites before others.
+    const rank = (p: (typeof all)[number]) =>
+      (p.img && !p.img.startsWith("/api/") ? 0 : 2) + (isRealUrl(p.url) ? 0 : 1);
+    const unique = all.filter((p, i) => all.findIndex((q) => q.title === p.title) === i);
+    return unique.sort((a, b) => rank(a) - rank(b)).slice(0, 8);
   }, [projectsC]);
   const projectCount = (projectsC?.projects ?? []).length;
-  const projectTitles: string[] = ((projectsC?.projects ?? []) as Any[]).slice(0, 5).map((p) => p.title);
   const [shot, setShot] = useState(0);
   const [broken, setBroken] = useState<Set<string>>(() => new Set());
-  const visibleShots = shots.filter((s) => !broken.has(s.img!));
   useEffect(() => {
-    if (visibleShots.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => setShot((i) => (i + 1) % visibleShots.length), 3200);
+    if (shots.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => setShot((i) => (i + 1) % shots.length), 3200);
     return () => window.clearInterval(t);
-  }, [visibleShots.length]);
+  }, [shots.length]);
 
   const awards: Any[] = creds?.achievements ?? [];
   const certs: Any[] = creds?.certifications ?? [];
@@ -303,6 +315,7 @@ export default function Hub() {
               </button>
             </div>
           </div>
+          <PaletteButton className="hb-search" />
           <nav className="hb-nav" aria-label="Primary">
             {nav.map(({ href, label, icon: Icon, on }) => (
               <a key={label} href={href} className={on ? "on" : undefined} aria-current={on ? "page" : undefined}>
@@ -378,38 +391,35 @@ export default function Hub() {
                   <p>Web apps, LMS platforms, AI tools and iOS apps, all in production.</p>
                 </div>
               </div>
-              {visibleShots.length === 0 && (
-                <ol className="hb-proj-list">
-                  {projectTitles.map((t, i) => (
-                    <li key={t}>
-                      <span className="mn-mono">{String(i + 1).padStart(2, "0")}</span>
-                      {t}
-                    </li>
-                  ))}
-                </ol>
-              )}
-              <div className="hb-shots" hidden={visibleShots.length === 0}>
-                {visibleShots.map((s, i) => (
+              <div className="hb-shots">
+                {shots.map((s, i) => (
                   <a
-                    key={s.img}
+                    key={s.title}
                     href={isRealUrl(s.url) ? s.url : "/#work"}
                     target={isRealUrl(s.url) ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className={`hb-shot${i === shot % Math.max(1, visibleShots.length) ? " on" : ""}`}
-                    tabIndex={i === shot % Math.max(1, visibleShots.length) ? 0 : -1}
+                    className={`hb-shot${i === shot % shots.length ? " on" : ""}`}
+                    tabIndex={i === shot % shots.length ? 0 : -1}
+                    aria-label={s.title}
                   >
                     <span className="hb-browser" aria-hidden="true">
                       <i />
                       <i />
                       <i />
                     </span>
-                    <img
-                      src={s.img!}
-                      alt={s.title}
-                      loading="lazy"
-                      onError={() => setBroken((b) => new Set(b).add(s.img!))}
-                    />
-                    <span className="hb-shot-title">{s.title}</span>
+                    {s.img && !broken.has(s.img) ? (
+                      <>
+                        <img
+                          src={s.img}
+                          alt=""
+                          loading="lazy"
+                          onError={() => setBroken((b) => new Set(b).add(s.img!))}
+                        />
+                        <span className="hb-shot-title">{s.title}</span>
+                      </>
+                    ) : (
+                      <ProjectCover title={s.title} tech={s.tech} />
+                    )}
                   </a>
                 ))}
               </div>

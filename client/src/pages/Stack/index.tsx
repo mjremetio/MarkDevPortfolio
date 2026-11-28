@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
+import { PaletteButton } from "@/components/CommandPalette";
 import { PRINCIPLES, STACK } from "./data";
 import "../Home/minimal.css";
 import "./stack.css";
@@ -38,6 +39,7 @@ export default function Stack() {
             <a href="/learn">Playbook</a>
           </nav>
           <div className="mn-tools">
+            <PaletteButton />
             <button
               className="mn-icon"
               onClick={toggleTheme}
