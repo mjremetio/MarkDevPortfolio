@@ -22,14 +22,30 @@
   gap: 8px;
   margin-bottom: 12px;
 }
-.rb-tools .mn-btn,
-.rb-print-btn {
+.rb-tools .mn-btn {
   background: none;
   color: var(--mn-fg);
   cursor: pointer;
 }
 .rb-print-btn {
-  justify-content: center;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(17, 17, 16, 0.82);
+  color: #fff;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.rb-print-btn:hover {
+  background: var(--mn-accent);
 }
 
 /* repeatable entries */
@@ -89,49 +105,54 @@
   grid-template-columns: 1.2fr 1.2fr 0.6fr;
 }
 
-/* preview frame */
+/* preview frame: the page scaled to fit, centred */
 .rb-preview {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
 }
-.rb-badge {
-  position: absolute;
-  z-index: 2;
-  top: 8px;
-  left: 8px;
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: var(--mn-fg);
-  color: var(--mn-bg);
-  font-size: 9.5px;
+.rb-fit {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 .rb-frame {
   position: relative;
-  width: 100%;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid var(--mn-line);
   background: #fff;
-  flex-shrink: 0;
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35);
 }
 .rb-scale {
   position: absolute;
   top: 0;
   left: 0;
+  overflow: hidden;
   transform-origin: 0 0;
+}
+.rb-page {
+  min-height: 100%;
+}
+.rb-page > .rd {
+  min-height: inherit;
 }
 .rb-break {
   position: absolute;
-  left: 0;
-  right: 0;
-  border-top: 1px dashed #b9b6ae;
-  font-size: 9px;
-  color: #8f8d88;
-  text-align: right;
-  padding-right: 6px;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(17, 17, 16, 0.75);
+  color: #fff;
+  font-size: 9.5px;
 }
-/* the panel's preview can be tall; let the panel scroll */
-.rb .bd-out {
-  overflow-y: auto;
+.rb-badge {
+  margin: 0;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--mn-faint);
 }
 
 /* ── the document ── */
@@ -140,7 +161,7 @@
   --rd-muted: #5f5d58;
   --rd-line: #dedbd4;
   box-sizing: border-box;
-  min-height: inherit;
+  min-height: 100%;
   padding: 56px 60px;
   background: #fff;
   color: var(--rd-ink);

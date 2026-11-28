@@ -459,35 +459,59 @@ function Site({ s, p }: { s: ResumeState; p: Profile }) {
   );
 }
 
-/** Renders a fixed-size page and scales it to the panel width. */
-function Scaled({ w, h, children, clip }: { w: number; h: number; children: ReactNode; clip?: boolean }) {
+/**
+ * Renders a fixed-size page and scales it to fit the panel: as wide as the panel
+ * allows, but only as tall as the space the rest of the sticky panel leaves, so
+ * the prompt keeps ~150px. Only the first page is shown; a tag says when the
+ * content runs onto a second one.
+ */
+function fitHeight(el: HTMLElement) {
+  const panel = el.closest(".bd-out") as HTMLElement | null;
+  if (!panel) return 460;
+  const cs = getComputedStyle(panel);
+  const max = Number.parseFloat(cs.maxHeight);
+  if (!Number.isFinite(max)) return 460; // stacked mobile layout: no height cap
+  const kids = Array.from(panel.children) as HTMLElement[];
+  const others = kids
+    .filter((k) => !k.contains(el) && !k.classList.contains("bd-prompt"))
+    .reduce((n, k) => n + k.offsetHeight, 0);
+  const chrome = Number.parseFloat(cs.paddingTop) + Number.parseFloat(cs.paddingBottom) + (Number.parseFloat(cs.rowGap) || 0) * (kids.length - 1);
+  return Math.min(460, Math.max(150, max - chrome - others - 150 - 24));
+}
+
+function Scaled({ w, h, children, corner }: { w: number; h: number; children: ReactNode; corner?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.5);
-  const [height, setHeight] = useState(h);
+  const [scale, setScale] = useState(0.4);
+  const [over, setOver] = useState(false);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const measure = () => {
-      setScale(el.clientWidth / w);
-      if (!clip && inner.current) setHeight(Math.max(h, inner.current.scrollHeight));
+      setScale(Math.min(el.clientWidth / w, fitHeight(el) / h));
+      if (inner.current) setOver(inner.current.scrollHeight > h + 4);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     if (inner.current) ro.observe(inner.current);
-    return () => ro.disconnect();
-  }, [w, h, clip]);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [w, h]);
   return (
-    <div ref={ref} className="rb-frame" style={{ height: (clip ? h : height) * scale }}>
-      <div ref={inner} className="rb-scale" style={{ width: w, minHeight: h, height: clip ? h : undefined, transform: `scale(${scale})` }}>
-        {children}
+    <div ref={ref} className="rb-fit">
+      <div className="rb-frame" style={{ width: w * scale, height: h * scale }}>
+        <div className="rb-scale" style={{ width: w, height: h, transform: `scale(${scale})` }}>
+          <div ref={inner} className="rb-page">
+            {children}
+          </div>
+        </div>
+        {over && <span className="rb-break mn-mono">continues on page 2</span>}
+        {corner}
       </div>
-      {!clip && height > h + 4 && (
-        <span className="rb-break mn-mono" style={{ top: h * scale }}>
-          page 2
-        </span>
-      )}
     </div>
   );
 }
@@ -683,24 +707,25 @@ export function ResumeBuilder() {
         }
         preview={
           <div className="rb-preview">
-            {sample && <span className="rb-badge mn-mono">Sample · add your details in step 3</span>}
             {portfolio ? (
-              <Scaled w={1100} h={700} clip>
+              <Scaled w={1100} h={700}>
                 <Site s={s} p={shown} />
               </Scaled>
             ) : (
-              <Scaled w={paper.w} h={paper.h}>
+              <Scaled
+                w={paper.w}
+                h={paper.h}
+                corner={
+                  <button type="button" className="rb-print-btn mn-mono" onClick={printDoc} title="Print or save as PDF">
+                    <Printer size={13} /> PDF
+                  </button>
+                }
+              >
                 {doc}
               </Scaled>
             )}
+            {sample && <p className="rb-badge mn-mono">Sample data · add your details in step 3</p>}
           </div>
-        }
-        extra={
-          !portfolio && (
-            <button type="button" className="mn-btn rb-print-btn" onClick={printDoc}>
-              <Printer size={15} /> Print / save as PDF
-            </button>
-          )
         }
         prompt={prompt}
         file={portfolio ? "portfolio-prompt.md" : `${s.kind}-prompt.md`}
