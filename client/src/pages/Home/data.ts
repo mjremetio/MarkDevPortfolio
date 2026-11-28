@@ -15,9 +15,10 @@ export const experiences: ExperienceItem[] = [
     title: "Web Designer and Developer",
     company: "Reed Elsevier Shared Services Philippines (LexisNexis)",
     responsibilities: [
-      "Website development & management using WordPress and TeamSite",
+      "Website development & management using TeamSite",
+      "Built custom web apps for internal team tools using JavaScript frameworks",
       "Integrated Salesforce and various APIs for marketing automation",
-      "Managed Google Ads campaigns and analyzed performance via Google Analytics",
+      "Analyzed website performance via Google Analytics",
       "Built automated marketing workflows using Zapier",
     ],
   },
