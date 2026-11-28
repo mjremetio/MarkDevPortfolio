@@ -30,6 +30,7 @@ const local = JSON.parse(fs.readFileSync(new URL("data/content.json", root), "ut
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const AI_TITLES = ["AI Engineering & LLMs", "Agentic Systems", "RAG & Retrieval", "LLMOps & Cost Optimization"];
 const DDD_SKILLS = ["Domain-Driven Design (DDD)", "Clean / Hexagonal Architecture"];
+const REMOVED_PROJECTS = ["Online Ordering and Inventory Management System", "AIDEA LMS", "DTI COMPASS"];
 
 /** Each patch takes the live payload and returns [newPayload, list of change notes]. */
 const PATCHES = {
@@ -66,6 +67,13 @@ const PATCHES = {
     }
     next.categories = cats;
     return [next, notes];
+  },
+  projects(live) {
+    const next = clone(live);
+    const list = next.projects ?? [];
+    const gone = list.filter((p) => REMOVED_PROJECTS.includes(p.title)).map((p) => p.title);
+    next.projects = list.filter((p) => !REMOVED_PROJECTS.includes(p.title));
+    return [next, gone.map((t) => `remove project: ${t}`)];
   },
   contact(live) {
     const next = clone(live);

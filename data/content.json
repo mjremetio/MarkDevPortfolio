@@ -550,22 +550,6 @@
         "imagePlaceholder": "/api/uploads/37"
       },
       {
-        "title": "Online Ordering and Inventory Management System",
-        "liveLink": "#",
-        "githubLink": "https://github.com/",
-        "description": "A comprehensive capstone project for Claytonecille General Merchandising that showcases an eCommerce platform combined with an inventory management system.",
-        "technologies": [
-          "PHP OOP",
-          "JavaScript",
-          "MySQL",
-          "Bootstrap",
-          "HTML",
-          "CSS",
-          "RDBMS"
-        ],
-        "imagePlaceholder": "/api/uploads/5"
-      },
-      {
         "title": "Marketing Analytics Dashboard",
         "liveLink": "#",
         "githubLink": "https://github.com/",
@@ -625,30 +609,6 @@
           "MySQL / MariaDB"
         ],
         "imagePlaceholder": "/api/uploads/7"
-      },
-      {
-        "title": "AIDEA LMS",
-        "liveLink": "",
-        "githubLink": "",
-        "description": "Learning Management System for AIDEA",
-        "technologies": [
-          "Moodle",
-          "PHP"
-        ],
-        "imagePlaceholder": "/api/uploads/6"
-      },
-      {
-        "title": "DTI COMPASS",
-        "liveLink": "",
-        "githubLink": "",
-        "description": "A competency assessment platform that integrated in DTI LMS",
-        "technologies": [
-          "Laravel",
-          "PHP",
-          "MySQL",
-          "Vue"
-        ],
-        "imagePlaceholder": "/api/uploads/8"
       },
       {
         "title": "AI Writer Pro",

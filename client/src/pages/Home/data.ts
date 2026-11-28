@@ -92,7 +92,7 @@ export const SERVICES: Service[] = [
   {
     title: "LMS & E-Learning",
     description:
-      "Learning Management Systems built and customised on Moodle — deployed for DepEd Region 4A, GSPTS, AIDEA and DTI.",
+      "Learning Management Systems built and customised on Moodle — deployed for DepEd Region 4A and GSPTS.",
     tags: ["Moodle", "PHP", "MySQL"],
   },
   {
