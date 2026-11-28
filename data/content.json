@@ -186,28 +186,122 @@
         ]
       },
       {
-        "icon": "fas fa-robot",
-        "title": "AI & Automation",
+        "icon": "fas fa-brain",
+        "title": "AI Engineering & LLMs",
         "skills": [
           {
-            "name": "LLM Integration (OpenAI, Claude)",
-            "percentage": 88
-          },
-          {
-            "name": "Prompt Engineering",
-            "percentage": 88
-          },
-          {
-            "name": "AI-Assisted Development",
+            "name": "LLM Integration (Claude, OpenAI, Gemini)",
             "percentage": 90
           },
           {
-            "name": "n8n / Zapier Workflows",
+            "name": "Prompt & Context Engineering",
+            "percentage": 90
+          },
+          {
+            "name": "Tool Calling & Structured Outputs",
+            "percentage": 88
+          },
+          {
+            "name": "Evals & LLM-as-Judge Testing",
+            "percentage": 80
+          },
+          {
+            "name": "Streaming & Real-time AI UX",
             "percentage": 85
           },
           {
-            "name": "Chatbots & NLP Features",
+            "name": "Local Models (Ollama, vLLM)",
+            "percentage": 75
+          }
+        ]
+      },
+      {
+        "icon": "fas fa-robot",
+        "title": "Agentic Systems",
+        "skills": [
+          {
+            "name": "Agent Development (Claude Agent SDK, OpenAI Agents SDK)",
+            "percentage": 85
+          },
+          {
+            "name": "Multi-Agent Orchestration (LangGraph, CrewAI)",
             "percentage": 80
+          },
+          {
+            "name": "MCP Servers & Tool Design",
+            "percentage": 85
+          },
+          {
+            "name": "Browser & Computer-Use Agents",
+            "percentage": 78
+          },
+          {
+            "name": "Guardrails & Human-in-the-Loop",
+            "percentage": 80
+          },
+          {
+            "name": "n8n / Zapier / Make Agent Workflows",
+            "percentage": 88
+          }
+        ]
+      },
+      {
+        "icon": "fas fa-magnifying-glass",
+        "title": "RAG & Retrieval",
+        "skills": [
+          {
+            "name": "RAG Pipelines (LlamaIndex, LangChain)",
+            "percentage": 85
+          },
+          {
+            "name": "Vector DBs (pgvector, Pinecone, Qdrant, Chroma)",
+            "percentage": 82
+          },
+          {
+            "name": "Embeddings & Hybrid Search (BM25 + Vector)",
+            "percentage": 80
+          },
+          {
+            "name": "Reranking & Query Rewriting",
+            "percentage": 78
+          },
+          {
+            "name": "Chunking & Document Parsing (PDF, OCR)",
+            "percentage": 82
+          },
+          {
+            "name": "GraphRAG & Knowledge Graphs",
+            "percentage": 70
+          }
+        ]
+      },
+      {
+        "icon": "fas fa-gauge-high",
+        "title": "LLMOps & Cost Optimization",
+        "skills": [
+          {
+            "name": "Prompt Caching & Batch APIs",
+            "percentage": 85
+          },
+          {
+            "name": "Model Routing & Cascades",
+            "percentage": 82
+          },
+          {
+            "name": "Token Budgeting & Context Compaction",
+            "percentage": 85
+          },
+          {
+            "name": "Semantic Caching (Redis)",
+            "percentage": 78
+          },
+          {
+            "name": "Observability (Langfuse, LangSmith, Helicone)",
+            "percentage": 80
+          },
+          {
+            "name": "Retries, Fallbacks & Rate-Limit Handling",
+            "percentage": 85
           }
         ]
       },
@@ -336,7 +430,7 @@
             "percentage": 88
           },
           {
-            "name": "Salesforce & CRM",
+            "name": "Salesforce",
             "percentage": 82
           },
           {
@@ -675,19 +769,9 @@
         "name": "LinkedIn"
       },
       {
-        "url": "https://github.com",
+        "url": "https://github.com/mjremetio",
         "icon": "FaGithub",
         "name": "GitHub"
-      },
-      {
-        "url": "https://twitter.com",
-        "icon": "FaTwitter",
-        "name": "Twitter"
-      },
-      {
-        "url": "https://dribbble.com",
-        "icon": "FaDribbble",
-        "name": "Dribbble"
       }
     ],
     "availableFor": [

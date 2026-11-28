@@ -171,11 +171,6 @@ export const defaultContent: DefaultContentMap = {
             percentage: 80,
             colorClass: "text-blue-600 dark:text-blue-400",
           },
-          {
-            name: "CRM Systems",
-            percentage: 85,
-            colorClass: "text-blue-600 dark:text-blue-400",
-          },
         ],
       },
     ],
@@ -260,7 +255,7 @@ export const defaultContent: DefaultContentMap = {
       {
         title: "Marketing Workflow Automation",
         description:
-          "Custom workflow automation for marketing and CRM processes using Zapier and custom API integrations.",
+          "Custom workflow automation for marketing processes using Zapier and custom API integrations.",
         imagePlaceholder: "Workflow Automation",
         technologies: ["Node.js", "Zapier", "Salesforce", "REST APIs"],
         githubLink: "https://github.com/",
@@ -344,9 +339,7 @@ export const defaultContent: DefaultContentMap = {
         url: "https://www.linkedin.com/in/mark-joseph-remetio-11b58a18a/",
         icon: "FaLinkedin",
       },
-      { name: "GitHub", url: "https://github.com", icon: "FaGithub" },
-      { name: "Twitter", url: "https://twitter.com", icon: "FaTwitter" },
-      { name: "Dribbble", url: "https://dribbble.com", icon: "FaDribbble" },
+      { name: "GitHub", url: "https://github.com/mjremetio", icon: "FaGithub" },
     ],
     availableFor: [
       {

@@ -1,0 +1,533 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { ArrowUpRight, Check, Copy, Download, Moon, Pause, Play, Search, Sun } from "lucide-react";
+import { useTheme } from "@/hooks/useTheme";
+import { CODING_CATEGORIES, CODING_PROMPTS } from "./codingPrompts";
+import "../Home/minimal.css";
+import "./prompts.css";
+
+/**
+ * Prompt library: original coding prompts, a credited index of the MIT-licensed
+ * awesome-opus5-5-videos collection, and a CC0 sound-effects pack. The video
+ * and sound data are static JSON in /public/data, fetched only when their tab opens.
+ */
+
+interface VideoPrompt {
+  id: string;
+  title: string;
+  author: string;
+  authorUrl: string | null;
+  postUrl: string | null;
+  category: string;
+  tags: string[];
+  prompt: string;
+  partial: boolean;
+  poster: string | null;
+  remakeUrl: string | null;
+  added?: string;
+}
+interface Sound {
+  id: string;
+  name: string;
+  group: string;
+  file: string;
+  duration: number;
+  source: string;
+  license: string;
+}
+
+const TABS = [
+  { id: "coding", label: "Coding" },
+  { id: "videos", label: "Video" },
+  { id: "sounds", label: "Sound effects" },
+] as const;
+type TabId = (typeof TABS)[number]["id"];
+
+const VIDEO_CATS: Record<string, string> = {
+  motion: "Motion graphics",
+  "3d": "3D scenes",
+  explainer: "Explainers",
+  interactive: "Games & interactive",
+};
+const VIDEO_PAGE = 24;
+const VIDEO_COUNT = 703;
+const SOUND_COUNT = 76;
+
+const fetchJson = <T,>(url: string) => fetch(url).then((r) => (r.ok ? (r.json() as Promise<T>) : Promise.reject(r.status)));
+
+const matches = (q: string, ...fields: (string | undefined)[]) => {
+  if (!q) return true;
+  const hay = fields.join(" ").toLowerCase();
+  return q
+    .toLowerCase()
+    .split(/\s+/)
+    .every((w) => hay.includes(w));
+};
+
+function CopyButton({ text, label = "Copy prompt" }: { text: string; label?: string }) {
+  const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!done) return;
+    const t = window.setTimeout(() => setDone(false), 1600);
+    return () => window.clearTimeout(t);
+  }, [done]);
+  return (
+    <button
+      type="button"
+      className={`pl-copy mn-mono${done ? " done" : ""}`}
+      onClick={() => navigator.clipboard?.writeText(text).then(() => setDone(true), () => {})}
+      aria-live="polite"
+    >
+      {done ? <Check size={13} /> : <Copy size={13} />}
+      {done ? "Copied" : label}
+    </button>
+  );
+}
+
+function Chips<T extends string>({
+  options,
+  value,
+  onChange,
+  label,
+}: {
+  options: { value: T; label: string; count?: number }[];
+  value: T;
+  onChange: (v: T) => void;
+  label: string;
+}) {
+  return (
+    <div className="pl-chips" role="group" aria-label={label}>
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          className="pl-chip mn-mono"
+          aria-pressed={value === o.value}
+          onClick={() => onChange(o.value)}
+        >
+          {o.label}
+          {o.count !== undefined && <span>{o.count}</span>}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function SearchBox({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
+  return (
+    <label className="pl-search">
+      <Search size={16} aria-hidden="true" />
+      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+    </label>
+  );
+}
+
+// ───────────────────────────── coding ─────────────────────────────
+
+function CodingTab() {
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState<string>("all");
+  const list = CODING_PROMPTS.filter(
+    (p) => (cat === "all" || p.category === cat) && matches(q, p.title, p.summary, p.prompt, p.tags.join(" ")),
+  );
+  return (
+    <>
+      <div className="pl-toolbar">
+        <SearchBox value={q} onChange={setQ} placeholder="Search coding prompts" />
+        <Chips
+          label="Category"
+          value={cat}
+          onChange={setCat}
+          options={[
+            { value: "all", label: "All", count: CODING_PROMPTS.length },
+            ...CODING_CATEGORIES.map((c) => ({
+              value: c,
+              label: c,
+              count: CODING_PROMPTS.filter((p) => p.category === c).length,
+            })),
+          ]}
+        />
+      </div>
+      <p className="pl-count mn-mono">{list.length} prompts</p>
+      <ul className="pl-code mn-list">
+        {list.map((p) => (
+          <li key={p.id} className="pl-card">
+            <div className="pl-meta mn-mono">
+              {p.category} · {p.level}
+            </div>
+            <h3>{p.title}</h3>
+            <p className="pl-summary">{p.summary}</p>
+            <div className="pl-tags">
+              {p.tags.map((t) => (
+                <span key={t} className="mn-mono">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <details className="pl-prompt">
+              <summary className="mn-mono">Read prompt</summary>
+              <pre>{p.prompt}</pre>
+            </details>
+            <CopyButton text={p.prompt} />
+          </li>
+        ))}
+      </ul>
+      {list.length === 0 && <p className="pl-empty">Nothing matches that search.</p>}
+    </>
+  );
+}
+
+// ───────────────────────────── videos ─────────────────────────────
+
+function VideoTab() {
+  const { data, isError, isLoading } = useQuery({
+    queryKey: ["/data/video-prompts.json"],
+    queryFn: () => fetchJson<{ videos: VideoPrompt[] }>("/data/video-prompts.json"),
+  });
+  const videos = useMemo(() => data?.videos ?? [], [data]);
+  const [q, setQ] = useState("");
+  const [cat, setCat] = useState("all");
+  const [sort, setSort] = useState<"new" | "short" | "long">("new");
+  const [shown, setShown] = useState(VIDEO_PAGE);
+  useEffect(() => setShown(VIDEO_PAGE), [q, cat, sort]);
+
+  const list = useMemo(() => {
+    const out = videos.filter(
+      (v) => (cat === "all" || v.category === cat) && matches(q, v.title, v.author, v.prompt, v.tags.join(" ")),
+    );
+    if (sort !== "new") out.sort((a, b) => (sort === "short" ? 1 : -1) * (a.prompt.length - b.prompt.length));
+    return out;
+  }, [videos, q, cat, sort]);
+
+  if (isLoading) return <p className="pl-empty mn-mono">Loading {VIDEO_COUNT} video prompts…</p>;
+  if (isError) return <p className="pl-empty">Couldn't load the video library. Try refreshing.</p>;
+
+  return (
+    <>
+      <div className="pl-toolbar">
+        <SearchBox value={q} onChange={setQ} placeholder="Search prompts, titles or creators" />
+        <Chips
+          label="Category"
+          value={cat}
+          onChange={setCat}
+          options={[
+            { value: "all", label: "All", count: videos.length },
+            ...Object.entries(VIDEO_CATS).map(([value, label]) => ({
+              value,
+              label,
+              count: videos.filter((v) => v.category === value).length,
+            })),
+          ]}
+        />
+        <Chips
+          label="Sort"
+          value={sort}
+          onChange={setSort}
+          options={[
+            { value: "new", label: "Newest" },
+            { value: "short", label: "Shortest prompt" },
+            { value: "long", label: "Longest prompt" },
+          ]}
+        />
+      </div>
+      <p className="pl-count mn-mono">{list.length} videos</p>
+      <ul className="pl-videos mn-list">
+        {list.slice(0, shown).map((v) => (
+          <li key={v.id} className="pl-card pl-video">
+            <a
+              className="pl-poster"
+              href={v.postUrl ?? v.remakeUrl ?? undefined}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Watch “${v.title}” by @${v.author}`}
+            >
+              {v.poster ? <img src={v.poster} alt="" loading="lazy" decoding="async" /> : <span />}
+              <Play size={22} aria-hidden="true" />
+            </a>
+            <div className="pl-meta mn-mono">
+              {VIDEO_CATS[v.category] ?? v.category}
+              {v.tags.length > 0 && ` · ${v.tags.slice(0, 2).join(", ")}`}
+            </div>
+            <h3>{v.title}</h3>
+            <p className="pl-by">
+              by{" "}
+              {v.authorUrl ? (
+                <a href={v.authorUrl} target="_blank" rel="noopener noreferrer">
+                  @{v.author}
+                </a>
+              ) : (
+                `@${v.author}`
+              )}
+              {v.partial && <span className="pl-flag mn-mono">Partial prompt</span>}
+            </p>
+            <details className="pl-prompt">
+              <summary className="mn-mono">Read prompt</summary>
+              <pre>{v.prompt}</pre>
+            </details>
+            <div className="pl-actions">
+              <CopyButton text={v.prompt} />
+              {v.postUrl && (
+                <a className="pl-link mn-mono" href={v.postUrl} target="_blank" rel="noopener noreferrer">
+                  Original <ArrowUpRight size={13} />
+                </a>
+              )}
+              {v.remakeUrl && (
+                <a className="pl-link mn-mono" href={v.remakeUrl} target="_blank" rel="noopener noreferrer">
+                  Remake <ArrowUpRight size={13} />
+                </a>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+      {list.length === 0 && <p className="pl-empty">Nothing matches that search.</p>}
+      {shown < list.length && (
+        <button className="mn-btn pl-more" onClick={() => setShown((n) => n + VIDEO_PAGE)}>
+          Show more ({list.length - shown} left)
+        </button>
+      )}
+      <p className="pl-credit">
+        Videos and prompts belong to their creators; each card links to the original post. Index compiled from{" "}
+        <a href="https://github.com/yihui-dev/awesome-opus5-5-videos" target="_blank" rel="noopener noreferrer">
+          awesome-opus5-5-videos
+        </a>{" "}
+        (MIT). For more, including remake prompts, see the{" "}
+        <a href="https://lumpongautomated.com/opus-video-library/library" target="_blank" rel="noopener noreferrer">
+          Lumpong Automated video library
+        </a>
+        .
+      </p>
+    </>
+  );
+}
+
+// ───────────────────────────── sounds ─────────────────────────────
+
+function SoundTab() {
+  const { data: sounds = [], isError, isLoading } = useQuery({
+    queryKey: ["/data/sounds.json"],
+    queryFn: () => fetchJson<Sound[]>("/data/sounds.json"),
+  });
+  const [q, setQ] = useState("");
+  const [src, setSrc] = useState<"all" | "library" | "original">("all");
+  const [playing, setPlaying] = useState<string | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => () => audio.current?.pause(), []);
+
+  const toggle = (s: Sound) => {
+    if (!audio.current) {
+      audio.current = new Audio();
+      audio.current.onended = () => setPlaying(null);
+    }
+    const a = audio.current;
+    if (playing === s.id) {
+      a.pause();
+      setPlaying(null);
+      return;
+    }
+    a.src = s.file;
+    a.currentTime = 0;
+    a.play().then(() => setPlaying(s.id), () => setPlaying(null));
+  };
+
+  const isOriginal = (s: Sound) => s.source.includes("original");
+  const groups = useMemo(() => {
+    const out = new Map<string, Sound[]>();
+    for (const s of sounds) {
+      if (src === "library" && isOriginal(s)) continue;
+      if (src === "original" && !isOriginal(s)) continue;
+      if (!matches(q, s.name, s.group, s.id)) continue;
+      out.set(s.group, [...(out.get(s.group) ?? []), s]);
+    }
+    return Array.from(out);
+  }, [sounds, q, src]);
+
+  if (isLoading) return <p className="pl-empty mn-mono">Loading sounds…</p>;
+  if (isError) return <p className="pl-empty">Couldn't load the sound list. Try refreshing.</p>;
+
+  const originals = sounds.filter(isOriginal).length;
+  return (
+    <>
+      <div className="pl-toolbar">
+        <SearchBox value={q} onChange={setQ} placeholder="Search sounds (whoosh, click, chime…)" />
+        <Chips
+          label="Source"
+          value={src}
+          onChange={setSrc}
+          options={[
+            { value: "all", label: "All", count: sounds.length },
+            { value: "library", label: "CC0 pack", count: sounds.length - originals },
+            { value: "original", label: "Made here", count: originals },
+          ]}
+        />
+        <a className="mn-btn primary pl-zip" href="/sounds/mark-remetio-sfx.zip" download>
+          <Download size={15} /> Download all ({sounds.length})
+        </a>
+      </div>
+      <p className="pl-tip">
+        Drop a file in your video folder and tell Claude where it goes, e.g.{" "}
+        <code>Play whoosh-short.mp3 on every scene change, a little quieter than the voice.</code>
+      </p>
+      {groups.map(([group, items]) => (
+        <section key={group} className="pl-group">
+          <h3 className="mn-mono">
+            {group} <span>{items.length}</span>
+          </h3>
+          <ul className="pl-sounds mn-list">
+            {items.map((s) => (
+              <li key={s.id} className={playing === s.id ? "on" : undefined}>
+                <button
+                  type="button"
+                  className="pl-play"
+                  onClick={() => toggle(s)}
+                  aria-label={`${playing === s.id ? "Stop" : "Play"} ${s.name}`}
+                >
+                  {playing === s.id ? <Pause size={14} /> : <Play size={14} />}
+                </button>
+                <span className="n">{s.name}</span>
+                <span className="mn-mono src">{isOriginal(s) ? "Original" : s.source}</span>
+                <span className="mn-mono dur">{s.duration.toFixed(2)} s</span>
+                <a className="pl-dl" href={s.file} download aria-label={`Download ${s.name}`}>
+                  <Download size={15} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {groups.length === 0 && <p className="pl-empty">No sounds match that search.</p>}
+      <p className="pl-credit">
+        Every sound here is public domain (CC0): use it in any project, no credit needed. The pack comes from{" "}
+        <a href="https://lumpongautomated.com/opus-video-library/sounds" target="_blank" rel="noopener noreferrer">
+          Lumpong Automated
+        </a>{" "}
+        and{" "}
+        <a href="https://kenney.nl/assets" target="_blank" rel="noopener noreferrer">
+          Kenney
+        </a>
+        ; the “Original” sounds were synthesised for this site.
+      </p>
+    </>
+  );
+}
+
+// ───────────────────────────── page ─────────────────────────────
+
+const readTab = (): TabId => {
+  const h = window.location.hash.slice(1);
+  return (TABS.find((t) => t.id === h)?.id ?? "coding") as TabId;
+};
+
+export default function Prompts() {
+  const { theme, toggleTheme } = useTheme();
+  const [tab, setTab] = useState<TabId>(readTab);
+
+  useEffect(() => {
+    document.body.classList.add("mn-body");
+    document.title = "Prompt Library — Mark Remetio";
+    const onHash = () => setTab(readTab());
+    window.addEventListener("hashchange", onHash);
+    return () => {
+      document.body.classList.remove("mn-body");
+      window.removeEventListener("hashchange", onHash);
+    };
+  }, []);
+
+  const select = (id: TabId) => {
+    setTab(id);
+    history.replaceState(null, "", `#${id}`);
+  };
+
+  return (
+    <div className="mn ready pl">
+      <header className="mn-header scrolled">
+        <div className="mn-wrap">
+          <a className="mn-brand" href="/">
+            <i aria-hidden="true" />
+            Mark Remetio
+          </a>
+          <nav className="mn-nav" aria-label="Primary">
+            <a href="/">Home</a>
+            <a href="/prompts" className="on" aria-current="page">
+              Prompts
+            </a>
+            <a href="/learn">Playbook</a>
+            <a href="/desk">Desk</a>
+          </nav>
+          <div className="mn-tools">
+            <button
+              className="mn-icon"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <section className="mn-wrap pl-hero">
+        <div className="mn-eyebrow mn-mono">
+          <span>Prompt library</span>
+          <span>Free to copy</span>
+        </div>
+        <h1 className="mn-display">
+          Prompts that <em>actually</em> ship.
+        </h1>
+        <p className="mn-lede">
+          Coding prompts I use for agents, RAG and everyday engineering, a credited index of videos people made with
+          Claude in code, and a free sound pack for them.
+        </p>
+        <div className="mn-stats">
+          <div className="mn-stat">
+            <b>{CODING_PROMPTS.length}</b>
+            <span className="mn-mono">Coding prompts</span>
+          </div>
+          <div className="mn-stat">
+            <b>{VIDEO_COUNT}</b>
+            <span className="mn-mono">Video prompts</span>
+          </div>
+          <div className="mn-stat">
+            <b>{SOUND_COUNT}</b>
+            <span className="mn-mono">Sound effects</span>
+          </div>
+        </div>
+      </section>
+
+      <main className="mn-wrap pl-main">
+        <div className="pl-tabs" role="tablist" aria-label="Library">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              id={`tab-${t.id}`}
+              role="tab"
+              type="button"
+              aria-selected={tab === t.id}
+              aria-controls={`panel-${t.id}`}
+              onClick={() => select(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
+          {tab === "coding" && <CodingTab />}
+          {tab === "videos" && <VideoTab />}
+          {tab === "sounds" && <SoundTab />}
+        </div>
+      </main>
+
+      <footer className="mn-wrap mn-footer">
+        <div className="mn-footer-row mn-mono">
+          <span>© {new Date().getFullYear()} Mark Remetio</span>
+          <nav aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/learn">Playbook</a>
+            <a href="/desk">3D desk</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  );
+}
