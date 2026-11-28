@@ -4,6 +4,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useContentSection as useSection } from "@/hooks/useContentSection";
 import { getRenderableImageSource } from "@/utils/imagePath";
 import { PaletteButton } from "@/components/CommandPalette";
+import ProjectCover from "@/components/ProjectCover";
 import {
   getAboutContent,
   getContactContent,
@@ -64,11 +65,18 @@ function Clock({ timeZone, prefix }: { timeZone: string; prefix?: string }) {
 }
 
 /** Fade elements with `.rv` in as they scroll into view. */
-function useReveal(deps: unknown[]) {
+/**
+ * Fades `.rv` elements in as they scroll into view. Also watches for `.rv`
+ * elements added later (CMS content that arrives after the page is shown,
+ * "show more" toggles), which would otherwise stay invisible.
+ */
+function useReveal(active: boolean) {
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>(".mn .rv:not(.in)"));
+    const root = document.querySelector<HTMLElement>(".mn");
+    if (!active || !root) return;
+    const pending = () => root.querySelectorAll<HTMLElement>(".rv:not(.in)");
     if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("in"));
+      pending().forEach((el) => el.classList.add("in"));
       return;
     }
     const io = new IntersectionObserver(
@@ -81,10 +89,19 @@ function useReveal(deps: unknown[]) {
         }),
       { rootMargin: "0px 0px -8% 0px" },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, deps);
+    const scan = () => pending().forEach((el) => io.observe(el)); // observing twice is a no-op
+    scan();
+    let raf = 0;
+    const mo = new MutationObserver(() => {
+      if (!raf) raf = requestAnimationFrame(() => ((raf = 0), scan()));
+    });
+    mo.observe(root, { childList: true, subtree: true });
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [active]);
 }
 
 /** "30+" → counts 0 → 30 once visible, keeping the prefix/suffix. Writes the DOM directly. */
@@ -155,7 +172,8 @@ function MoreToggle({ open, onToggle, label }: { open: boolean; onToggle: () => 
   );
 }
 
-type PreviewHandle = { show: (src: string | null) => void };
+type PreviewItem = { img: string | null; title: string; tech: string };
+type PreviewHandle = { show: (item: PreviewItem | null) => void };
 
 /**
  * Floating image that trails the cursor over the project index. Owns its own
@@ -164,46 +182,54 @@ type PreviewHandle = { show: (src: string | null) => void };
  */
 const CursorPreview = forwardRef<PreviewHandle>(function CursorPreview(_, handle) {
   const ref = useRef<HTMLDivElement>(null);
-  const [src, setSrc] = useState<string | null>(null);
-  const failed = useRef(new Set<string>());
+  const [item, setItem] = useState<PreviewItem | null>(null);
+  const [failed, setFailed] = useState<Set<string>>(() => new Set());
   const pos = useRef({ x: 0, y: 0 });
-  const target = useRef({ x: 0, y: 0 });
+  const target = useRef({ x: -1, y: -1 });
   const raf = useRef(0);
 
-  useImperativeHandle(handle, () => ({ show: (s) => setSrc(s && !failed.current.has(s) ? s : null) }), []);
+  useImperativeHandle(handle, () => ({ show: setItem }), []);
 
+  const enabled = useMemo(() => window.matchMedia("(hover: hover) and (min-width: 821px)").matches, []);
+  // Track the pointer from mount, so the card appears at the cursor instead of
+  // sliding in from the top-left corner.
   useEffect(() => {
-    if (!src || !window.matchMedia("(hover: hover) and (min-width: 821px)").matches) return;
-    const tick = () => {
-      const p = pos.current;
-      p.x += (target.current.x - p.x) * 0.16;
-      p.y += (target.current.y - p.y) * 0.16;
-      if (ref.current) ref.current.style.translate = `${p.x + 24}px ${p.y - 90}px`;
-      raf.current = requestAnimationFrame(tick);
-    };
+    if (!enabled) return;
     const onMove = (e: PointerEvent) => {
       target.current = { x: e.clientX, y: e.clientY };
     };
     window.addEventListener("pointermove", onMove, { passive: true });
-    raf.current = requestAnimationFrame(tick);
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf.current);
-    };
-  }, [src]);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, [enabled]);
 
+  const on = !!item && enabled;
+  useEffect(() => {
+    if (!on) return;
+    pos.current = { ...target.current };
+    const place = () => {
+      if (ref.current) ref.current.style.translate = `${pos.current.x + 24}px ${pos.current.y - 90}px`;
+    };
+    place();
+    const tick = () => {
+      const p = pos.current;
+      p.x += (target.current.x - p.x) * 0.16;
+      p.y += (target.current.y - p.y) * 0.16;
+      place();
+      raf.current = requestAnimationFrame(tick);
+    };
+    raf.current = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf.current);
+  }, [on]);
+
+  const img = item?.img && !failed.has(item.img) ? item.img : null;
   return (
-    <div ref={ref} className={`mn-preview${src ? " on" : ""}`} aria-hidden="true">
-      {src && (
-        <img
-          src={src}
-          alt=""
-          onError={() => {
-            failed.current.add(src);
-            setSrc(null);
-          }}
-        />
-      )}
+    <div ref={ref} className={`mn-preview${on ? " on" : ""}`} aria-hidden="true">
+      {item &&
+        (img ? (
+          <img src={img} alt="" onError={() => setFailed((f) => new Set(f).add(img))} />
+        ) : (
+          <ProjectCover title={item.title} tech={item.tech} />
+        ))}
     </div>
   );
 });
@@ -277,7 +303,7 @@ const Home = () => {
   const avatar = [cmsAvatar, "/mark-remetio.jpg"].filter(Boolean)[avatarStep] as string | undefined;
 
   const preview = useRef<PreviewHandle>(null);
-  useReveal([ready, allProjects, allCreds]);
+  useReveal(ready);
 
   const aboutParas: string[] = about?.description ?? [];
   const label = (title: string, caption?: string) => (
@@ -381,7 +407,7 @@ const Home = () => {
                   </>
                 );
                 return (
-                  <li key={`${p.title}-${i}`} className="rv" onPointerEnter={() => preview.current?.show(p.img)}>
+                  <li key={`${p.title}-${i}`} className="rv" onPointerEnter={() => preview.current?.show(p)}>
                     {p.live ? (
                       <a className="mn-proj" href={p.liveLink} target="_blank" rel="noopener noreferrer">
                         {inner}

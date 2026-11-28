@@ -202,7 +202,7 @@ export const defaultContent: DefaultContentMap = {
         description:
           "A Clearance Management System designed to efficiently monitor student clearance statuses and manage remarks, ensuring a streamlined and organized process.",
         imagePlaceholder:
-          "https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80",
+          "/api/uploads/4",
         technologies: [
           "PHP",
           "MySQL",
@@ -221,7 +221,7 @@ export const defaultContent: DefaultContentMap = {
         description:
           "A comprehensive capstone project for Claytonecille General Merchandising that showcases an eCommerce platform combined with an inventory management system.",
         imagePlaceholder:
-          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+          "/api/uploads/5",
         technologies: [
           "PHP OOP",
           "JavaScript",
@@ -240,15 +240,6 @@ export const defaultContent: DefaultContentMap = {
           "Real-time marketing performance dashboard with Salesforce and Google Analytics integration.",
         imagePlaceholder: "Marketing Dashboard",
         technologies: ["React", "Node.js", "Salesforce API", "D3.js"],
-        githubLink: "https://github.com/",
-        liveLink: "#",
-      },
-      {
-        title: "Clearance Management System",
-        description:
-          "Automated clearance processing system for educational institutions with approval workflows.",
-        imagePlaceholder: "Clearance System",
-        technologies: ["PHP", "jQuery", "MySQL", "Bootstrap"],
         githubLink: "https://github.com/",
         liveLink: "#",
       },

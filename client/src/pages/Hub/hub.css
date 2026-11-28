@@ -566,6 +566,10 @@ html.dark .hb {
   border-radius: 50%;
   background: var(--mn-line);
 }
+.hb-shot .pc {
+  flex: 1;
+  height: auto;
+}
 .hb-shot img {
   flex: 1;
   min-height: 0;
@@ -879,27 +883,6 @@ html.dark .hb {
   }
 }
 
-.hb-proj-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.hb-proj-list li {
-  display: flex;
-  gap: 12px;
-  padding: 8px 0;
-  border-top: 1px solid var(--mn-line);
-  font-size: 14px;
-  font-weight: 500;
-}
-.hb-proj-list .mn-mono {
-  color: var(--mn-faint);
-  font-size: 10.5px;
-  padding-top: 3px;
-}
-.hb-shots[hidden] {
-  display: none;
-}
 
 .hb-search.cp-trigger {
   width: 100%;
