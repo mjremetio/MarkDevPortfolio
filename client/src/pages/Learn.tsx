@@ -21,11 +21,12 @@ import {
   Wand2,
   Wrench,
   type LucideIcon,
+  Coffee,
 } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PaletteButton } from "@/components/CommandPalette";
-import { NavMenus } from "@/components/SiteNav";
+import { NavMenus, SUPPORT_URL, SupportButton } from "@/components/SiteNav";
 import { CC_TYPES, CatalogView, TrendingView, useCatalogMeta } from "./learnCatalog";
 import "./Home/minimal.css";
 import "./learn.css";
@@ -906,6 +907,12 @@ const Learn = () => {
             <Home size={17} aria-hidden="true" />
             <span>Portfolio</span>
           </a>
+          {SUPPORT_URL && (
+            <a className="lp-side-link" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
+              <Coffee size={17} aria-hidden="true" />
+              <span>Buy me a coffee</span>
+            </a>
+          )}
         </nav>
       </aside>
 
@@ -933,6 +940,7 @@ const Learn = () => {
             <NavMenus current="playbook" />
           </nav>
           <div className="lp-top-tools">
+            <SupportButton />
             <PaletteButton />
             <button
               className="mn-icon"

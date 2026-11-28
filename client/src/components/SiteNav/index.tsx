@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Coffee, Menu, X } from "lucide-react";
 import "./siteNav.css";
 
 /**
@@ -7,6 +7,23 @@ import "./siteNav.css";
  * Desktop shows them as hover/focus dropdowns inside `.mn-nav`; below the
  * nav breakpoint `MobileMenu` lists the same links in a sheet.
  */
+
+/**
+ * Buy Me a Coffee page, e.g. "https://buymeacoffee.com/yourname".
+ * Every support link on the site renders only when this is set.
+ */
+export const SUPPORT_URL = "";
+
+/** Header pill linking to the support page; renders nothing until SUPPORT_URL is set. */
+export function SupportButton() {
+  if (!SUPPORT_URL) return null;
+  return (
+    <a className="mn-support" href={SUPPORT_URL} target="_blank" rel="noopener noreferrer" title="Buy me a coffee">
+      <Coffee size={15} aria-hidden="true" />
+      <span>Support</span>
+    </a>
+  );
+}
 
 type Item = { label: string; href: string; hint?: string };
 type Column = { title?: string; items: Item[] };
@@ -185,6 +202,13 @@ export function MobileMenu({ sections }: { sections?: { href: string; label: str
               </div>
             </div>
           ))}
+          {SUPPORT_URL && (
+            <div className="mn-mm-group">
+              <a href={SUPPORT_URL} className="top" target="_blank" rel="noopener noreferrer">
+                Buy me a coffee
+              </a>
+            </div>
+          )}
         </nav>
       )}
     </div>

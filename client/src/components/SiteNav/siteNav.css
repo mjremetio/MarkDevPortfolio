@@ -158,3 +158,40 @@
     transition: none;
   }
 }
+
+/* ── support pill ── */
+.mn-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  margin-right: 4px;
+  border: 1px solid var(--mn-line);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--mn-fg);
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.mn-support:hover {
+  border-color: var(--mn-accent);
+  background: var(--mn-hover);
+}
+.mn-support svg {
+  color: var(--mn-accent);
+}
+@media (max-width: 1560px) {
+  .mn-support span {
+    display: none;
+  }
+  .mn-support {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+.mn-tools .cp-trigger {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

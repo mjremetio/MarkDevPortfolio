@@ -3,7 +3,7 @@ import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PaletteButton } from "@/components/CommandPalette";
-import { MobileMenu, NavMenus } from "@/components/SiteNav";
+import { MobileMenu, NavMenus, SupportButton } from "@/components/SiteNav";
 import { PRINCIPLES, STACK } from "./data";
 import "../Home/minimal.css";
 import "./stack.css";
@@ -36,6 +36,7 @@ export default function Stack() {
             <NavMenus current="tools" />
           </nav>
           <div className="mn-tools">
+            <SupportButton />
             <PaletteButton />
             <button
               className="mn-icon"

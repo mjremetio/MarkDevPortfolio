@@ -4,7 +4,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useContentSection as useSection } from "@/hooks/useContentSection";
 import { getRenderableImageSource } from "@/utils/imagePath";
 import { PaletteButton } from "@/components/CommandPalette";
-import { MobileMenu, NavMenus } from "@/components/SiteNav";
+import { MobileMenu, NavMenus, SUPPORT_URL, SupportButton } from "@/components/SiteNav";
 import ProjectCover from "@/components/ProjectCover";
 import {
   getAboutContent,
@@ -681,6 +681,11 @@ const Home = () => {
             <a href="/prompts">Prompts</a>
             <a href="/stack">Tools</a>
             <a href="/learn">Playbook</a>
+            {SUPPORT_URL && (
+              <a href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
+                Buy me a coffee
+              </a>
+            )}
             <a href="#top">Back to top ↑</a>
           </nav>
         </div>
@@ -769,6 +774,7 @@ function Header({ name, ready }: { name: string; ready: boolean }) {
           <NavMenus />
         </nav>
         <div className="mn-tools">
+          <SupportButton />
           <PaletteButton />
           <span className="mn-clock mn-mono" title="Local time in Manila">
             <Clock timeZone="Asia/Manila" prefix="PH " />
