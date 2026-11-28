@@ -380,3 +380,10 @@ export const DEFAULT_CREDENTIALS: CredentialsContent = {
     },
   ],
 };
+
+/** Hero stats: what the site itself offers, each linking to its section. */
+export const SITE_STATS = [
+  { value: "40", label: "Coding prompts", href: "/prompts#coding" },
+  { value: "3,500+", label: "SVG & brand icons", href: "/prompts#svg-builder" },
+  { value: "106", label: "Free sound effects", href: "/prompts#sounds" },
+];

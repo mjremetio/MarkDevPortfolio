@@ -13,7 +13,7 @@ import {
   getProjectsContent,
   getSkillsContent,
 } from "@/utils/contentLoader";
-import { DEFAULT_CREDENTIALS, experiences, RESOURCE_TABS, SERVICES, STEPS } from "./data";
+import { DEFAULT_CREDENTIALS, experiences, RESOURCE_TABS, SERVICES, SITE_STATS, STEPS } from "./data";
 import "./minimal.css";
 
 /**
@@ -110,11 +110,13 @@ function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
-    const m = /^(\D*)(\d+(?:\.\d+)?)(.*)$/.exec(value);
+    const m = /^(\D*)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(value);
     if (!el || !m || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window))
       return;
-    const target = parseFloat(m[2]);
+    const target = parseFloat(m[2].replace(/,/g, ""));
     const decimals = (m[2].split(".")[1] ?? "").length;
+    const grouped = m[2].includes(",");
+    const fmt = (v: number) => (grouped ? Math.round(v).toLocaleString("en-US") : v.toFixed(decimals));
     el.textContent = `${m[1]}0${m[3]}`;
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
@@ -123,7 +125,7 @@ function CountUp({ value }: { value: string }) {
       const t0 = performance.now();
       const step = (t: number) => {
         const k = Math.min(1, (t - t0) / 1400);
-        el.textContent = `${m[1]}${(target * (1 - Math.pow(1 - k, 4))).toFixed(decimals)}${m[3]}`;
+        el.textContent = `${m[1]}${fmt(target * (1 - Math.pow(1 - k, 4)))}${m[3]}`;
         if (k < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
@@ -371,16 +373,14 @@ const Home = () => {
           <span className="line" aria-hidden="true" />
           Scroll to explore
         </a>
-        {!!hero?.stats?.length && (
-          <div className="mn-stats rv" style={d(5)}>
-            {hero.stats.slice(0, 3).map((s: Any, i: number) => (
-              <div className="mn-stat" key={i}>
-                <CountUp value={String(s.value)} />
-                <span className="mn-mono">{s.label}</span>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="mn-stats rv" style={d(5)}>
+          {SITE_STATS.map((s) => (
+            <a className="mn-stat" key={s.href} href={s.href}>
+              <CountUp value={s.value} />
+              <span className="mn-mono">{s.label}</span>
+            </a>
+          ))}
+        </div>
       </section>
 
       {marquee.length > 0 && (

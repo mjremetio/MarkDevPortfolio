@@ -315,6 +315,11 @@ html.dark body.mn-body {
 }
 .mn-stat {
   padding: 20px 0 0;
+  color: inherit;
+  transition: color 0.15s ease;
+}
+.mn-stat:hover b {
+  color: var(--mn-accent);
 }
 .mn-stat + .mn-stat {
   padding-left: 24px;
