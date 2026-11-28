@@ -566,15 +566,15 @@ const B_TARGET: Opt[] = [
   { id: "image", label: "Image model", hint: "ChatGPT, Gemini or similar generates it" },
   { id: "code", label: "Claude codes it", hint: "HTML/SVG you can edit and export" },
 ];
-const B_DIRECTION: (Opt & { set: Partial<BannerState> })[] = [
-  { id: "launch", label: "Product launch", hint: "Hero product, bold type", set: { comp: "left", palette: "dark", type: "grotesk", photo: "studio", texture: "none" } },
-  { id: "editorial", label: "Editorial story", hint: "Magazine layout, serif", set: { comp: "grid", palette: "warm", type: "serif", photo: "golden", texture: "grain" } },
-  { id: "swiss", label: "Swiss grid", hint: "Precise, minimal, data", set: { comp: "grid", palette: "mono", type: "grotesk", photo: "render", texture: "none" } },
-  { id: "glass", label: "Glass tech", hint: "Frosted panels, glow", set: { comp: "center", palette: "cool", type: "grotesk", photo: "render", texture: "glass" } },
-  { id: "arcade", label: "Retro arcade", hint: "8-bit, neon, chunky", set: { comp: "type", palette: "vibrant", type: "mono", photo: "render", texture: "halftone" } },
-  { id: "minimal", label: "Quiet minimal", hint: "Lots of air, one accent", set: { comp: "center", palette: "mono", type: "serif", photo: "studio", texture: "none" } },
-  { id: "event", label: "Event poster", hint: "Big date, loud type", set: { comp: "type", palette: "vibrant", type: "condensed", photo: "dramatic", texture: "grain" } },
-  { id: "personal", label: "Personal brand", hint: "Portrait + headline", set: { comp: "right", palette: "warm", type: "rounded", photo: "golden", texture: "none" } },
+const B_DIRECTION: (Opt & { set: Partial<BannerState>; sample: string })[] = [
+  { id: "launch", label: "Product launch", hint: "Hero product, bold type", set: { comp: "left", palette: "dark", type: "grotesk", photo: "studio", texture: "none" }, sample: "Meet the new standard." },
+  { id: "editorial", label: "Editorial story", hint: "Magazine layout, serif", set: { comp: "grid", palette: "warm", type: "serif", photo: "golden", texture: "grain" }, sample: "The quiet revolution" },
+  { id: "swiss", label: "Swiss grid", hint: "Precise, minimal, data", set: { comp: "grid", palette: "mono", type: "grotesk", photo: "render", texture: "none" }, sample: "Data, made clear." },
+  { id: "glass", label: "Glass tech", hint: "Frosted panels, glow", set: { comp: "center", palette: "cool", type: "grotesk", photo: "render", texture: "glass" }, sample: "Built for what's next" },
+  { id: "arcade", label: "Retro arcade", hint: "8-bit, neon, chunky", set: { comp: "type", palette: "vibrant", type: "mono", photo: "render", texture: "halftone" }, sample: "LEVEL UP" },
+  { id: "minimal", label: "Quiet minimal", hint: "Lots of air, one accent", set: { comp: "center", palette: "mono", type: "serif", photo: "studio", texture: "none" }, sample: "Less, but better." },
+  { id: "event", label: "Event poster", hint: "Big date, loud type", set: { comp: "type", palette: "vibrant", type: "condensed", photo: "dramatic", texture: "grain" }, sample: "LIVE 05.26" },
+  { id: "personal", label: "Personal brand", hint: "Portrait + headline", set: { comp: "right", palette: "warm", type: "rounded", photo: "golden", texture: "none" }, sample: "Hi, I'm Mark." },
 ];
 const B_FORMAT: (Opt & { hint: string; r: string })[] = [
   { id: "landscape", label: "Landscape banner", hint: "1600 × 900", r: "16 / 9" },
@@ -706,13 +706,13 @@ ${bullets([
 ])}${s.notes.trim() ? `\n\n## Notes\n${s.notes.trim()}` : ""}`;
 }
 
-function BannerPreview({ s }: { s: BannerState }) {
-  const fmt = B_FORMAT.find((f) => f.id === s.format)!;
+function BannerPreview({ s, mini }: { s: BannerState; mini?: boolean }) {
+  const fmt = mini ? { r: "16 / 9" } : B_FORMAT.find((f) => f.id === s.format)!;
   const style = s.palette === "brand" && /#[0-9a-f]{3,6}/i.test(s.brand) ? { ["--b-accent" as string]: s.brand.match(/#[0-9a-f]{3,6}/i)![0] } : undefined;
   return (
     <div
-      className={`bd-stage b pal-${s.palette} ty-${s.type} co-${s.comp} tx-${s.texture}`}
-      style={{ ...stageSize(fmt.r, 260), ...style }}
+      className={`bd-stage b pal-${s.palette} ty-${s.type} co-${s.comp} tx-${s.texture}${mini ? " mini" : ""}`}
+      style={mini ? { aspectRatio: fmt.r, width: "100%", ...style } : { ...stageSize(fmt.r, 260), ...style }}
       aria-hidden="true"
     >
       <div className="bd-b-copy">
@@ -738,12 +738,22 @@ export function BannerBuilder() {
           <Pick label="Target" options={B_TARGET} value={s.target} onChange={set("target")} cols={2} />
         </Step>
         <Step n={2} title="Pick a direction" hint="Each direction sets the art-direction steps below.">
-          <Pick
-            label="Direction"
-            options={B_DIRECTION}
-            value={s.direction}
-            onChange={(id) => setS((p) => ({ ...p, direction: id, ...B_DIRECTION.find((d) => d.id === id)!.set }))}
-          />
+          <div className="bd-dirs" role="radiogroup" aria-label="Direction">
+            {B_DIRECTION.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                role="radio"
+                aria-checked={s.direction === d.id}
+                className="bd-opt bd-dir"
+                onClick={() => setS((p) => ({ ...p, direction: d.id, ...d.set }))}
+              >
+                <BannerPreview mini s={{ ...s, ...d.set, headline: s.headline || d.sample }} />
+                <b>{d.label}</b>
+                <span>{d.hint}</span>
+              </button>
+            ))}
+          </div>
         </Step>
         <Step n={3} title="What are we designing?">
           <div className="bd-row">

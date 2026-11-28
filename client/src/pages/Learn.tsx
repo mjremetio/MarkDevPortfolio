@@ -1,8 +1,10 @@
-import { useEffect, useState } from "react";
-import { Link } from "wouter";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, Moon, Plus, Search, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { Moon, Sun, ArrowLeft, ChevronDown } from "lucide-react";
+import { PaletteButton } from "@/components/CommandPalette";
+import "./Home/minimal.css";
+import "./learn.css";
 
 type BodyBlock =
   | string
@@ -411,18 +413,42 @@ const CATEGORIES: DocCategory[] = [
   },
 ];
 
+/** Plain text of a guide, for search. */
+const guideText = (g: Guide) =>
+  [
+    g.title,
+    g.summary,
+    ...g.body.map((b) =>
+      typeof b === "string"
+        ? b
+        : "code" in b
+          ? b.code
+          : "links" in b
+            ? b.links.map((l) => l.label).join(" ")
+            : `${b.h} ${b.items.join(" ")}`,
+    ),
+  ]
+    .join(" ")
+    .toLowerCase();
+
 const Learn = () => {
   const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState(CATEGORIES[0].id);
   const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [query, setQuery] = useState("");
   usePageMeta(
     "Claude Playbook — Mark Remetio",
     "Practical guides for getting real work done with Claude: prompting, projects, skills, Claude Code and agent skills.",
   );
 
   useEffect(() => {
+    document.body.classList.add("mn-body");
+    return () => document.body.classList.remove("mn-body");
+  }, []);
+
+  useEffect(() => {
     const onScroll = () => {
-      const pos = window.scrollY + 160;
+      const pos = window.scrollY + 180;
       let current = CATEGORIES[0].id;
       for (const c of CATEGORIES) {
         const el = document.getElementById(c.id);
@@ -438,7 +464,7 @@ const Learn = () => {
   const jump = (id: string, smooth = true) => {
     const el = document.getElementById(id);
     if (!el) return;
-    window.scrollTo({ top: el.offsetTop - 110, behavior: smooth ? "smooth" : "auto" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: smooth ? "smooth" : "auto" });
     history.replaceState(null, "", `#${id}`);
   };
 
@@ -450,30 +476,38 @@ const Learn = () => {
   }, []);
 
   const totalGuides = CATEGORIES.reduce((n, c) => n + c.guides.length, 0);
+  const q = query.trim().toLowerCase();
+  const index = useMemo(() => CATEGORIES.map((c) => c.guides.map(guideText)), []);
+  const matches = (ci: number, gi: number) => !q || q.split(/\s+/).every((w) => index[ci][gi].includes(w));
+  const shown = CATEGORIES.map((c, ci) => c.guides.map((_, gi) => matches(ci, gi)));
+  const hits = shown.flat().filter(Boolean).length;
+  const allOpen = CATEGORIES.every((c) => c.guides.every((_, gi) => open[`${c.id}-${gi}`]));
+  const setAll = (v: boolean) =>
+    setOpen(Object.fromEntries(CATEGORIES.flatMap((c) => c.guides.map((_, gi) => [`${c.id}-${gi}`, v]))));
 
   const renderBlock = (block: BodyBlock, i: number) => {
     if (typeof block === "string") return <p key={i}>{block}</p>;
     if ("code" in block)
       return (
-        <pre key={i} className="doc-code">
+        <pre key={i} className="lp-code">
           <code>{block.code}</code>
         </pre>
       );
     if ("links" in block)
       return (
-        <ul key={i} className="doc-links">
+        <ul key={i} className="lp-links">
           {block.links.map((l) => (
             <li key={l.href}>
               <a href={l.href} target="_blank" rel="noopener noreferrer">
-                {l.label} ↗
+                {l.label} <ArrowUpRight size={14} />
               </a>
             </li>
           ))}
         </ul>
       );
     return (
-      <div key={i}>
-        <h4>{block.h}</h4>
+      <div key={i} className="lp-list">
+        <h4 className="mn-mono">{block.h}</h4>
         <ul>
           {block.items.map((it, j) => (
             <li key={j}>{it}</li>
@@ -484,99 +518,164 @@ const Learn = () => {
   };
 
   return (
-    <div className="learn-page">
-      <header className="learn-topbar">
-        <Link href="/" className="learn-brand">
-          <span className="b">&lt;</span>MarkRemetio<span className="b">/&gt;</span>
-        </Link>
-        <div className="learn-topbar-actions">
-          <button className="nav-icon-btn" onClick={toggleTheme} aria-label="Toggle theme">
-            {theme === "light" ? <Moon className="h-[17px] w-[17px]" /> : <Sun className="h-[17px] w-[17px]" />}
-          </button>
-          <Link href="/" className="learn-back">
-            <ArrowLeft className="h-4 w-4" /> Back to portfolio
-          </Link>
+    <div className="mn ready lp">
+      <header className="mn-header scrolled">
+        <div className="mn-wrap">
+          <a className="mn-brand" href="/">
+            <i aria-hidden="true" />
+            Mark Remetio
+          </a>
+          <nav className="mn-nav" aria-label="Primary">
+            <a href="/">Home</a>
+            <a href="/prompts">Prompts</a>
+            <a href="/stack">Tools</a>
+            <a href="/learn" className="on" aria-current="page">
+              Playbook
+            </a>
+          </nav>
+          <div className="mn-tools">
+            <PaletteButton />
+            <button
+              className="mn-icon"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
+          </div>
         </div>
       </header>
 
-      <div className="learn-wrap">
-        <div className="learn-hero">
-          <div className="eyebrow">// docs / learn-claude.md</div>
-          <h1>
-            The <span className="grad">Claude</span> Playbook
-          </h1>
-          <p>
-            My own working reference for getting genuinely good with Claude — from
-            first principles to pro workflows. {totalGuides} short guides,
-            organized so you can jump straight to what you need.
-          </p>
+      <section className="mn-wrap lp-hero">
+        <div className="mn-eyebrow mn-mono">
+          <span>Claude Playbook</span>
+          <span>Free · written in my own words</span>
         </div>
+        <h1 className="mn-display">
+          The Claude <em>Playbook</em>.
+        </h1>
+        <p className="mn-lede">
+          My working reference for getting genuinely good with Claude, from first principles to agent skills.
+          Short guides, organised so you can jump straight to what you need.
+        </p>
+        <div className="mn-stats">
+          <div className="mn-stat">
+            <b>{totalGuides}</b>
+            <span className="mn-mono">Guides</span>
+          </div>
+          <div className="mn-stat">
+            <b>{CATEGORIES.length}</b>
+            <span className="mn-mono">Sections</span>
+          </div>
+          <div className="mn-stat">
+            <b>0</b>
+            <span className="mn-mono">Sign-ups needed</span>
+          </div>
+        </div>
+      </section>
 
-        <div className="learn-layout">
-          <aside className="learn-side">
-            <nav aria-label="Sections">
-              {CATEGORIES.map((c, i) => (
-                <button
-                  key={c.id}
-                  className={`learn-side-link ${active === c.id ? "active" : ""}`}
-                  onClick={() => jump(c.id)}
-                >
-                  <span className="ls-no">{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    {c.label}
-                    <em>{c.tag}</em>
-                  </span>
-                  {c.time && <span className="ls-time">{c.time}</span>}
-                </button>
-              ))}
-            </nav>
-          </aside>
-
-          <main className="learn-content">
+      <div className="mn-wrap lp-layout">
+        <aside className="lp-side">
+          <p className="mn-mono lp-side-k">Contents</p>
+          <nav aria-label="Sections">
             {CATEGORIES.map((c, i) => (
-              <section className="learn-cat" id={c.id} key={c.id}>
-                <div className="learn-cat-head">
-                  <div className="learn-cat-no">{String(i + 1).padStart(2, "0")}</div>
-                  <div>
-                    <h2>
-                      {c.label} <span className="learn-cat-tag">· {c.tag}</span>
-                    </h2>
-                    <p>{c.blurb}</p>
-                  </div>
-                  {c.time && <span className="learn-time-badge">{c.time}</span>}
-                </div>
-                <div className="learn-guides">
+              <button
+                key={c.id}
+                className={`lp-side-link${active === c.id ? " on" : ""}`}
+                aria-current={active === c.id ? "true" : undefined}
+                onClick={() => jump(c.id)}
+              >
+                <span className="mn-mono">{String(i + 1).padStart(2, "0")}</span>
+                <span className="t">
+                  {c.label}
+                  <em>{c.tag}</em>
+                </span>
+                {c.time && <span className="mn-mono time">{c.time}</span>}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        <main className="lp-main">
+          <div className="lp-tools">
+            <label className="lp-search">
+              <Search size={16} aria-hidden="true" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search the guides…"
+                aria-label="Search the guides"
+              />
+            </label>
+            <button className="mn-btn" onClick={() => setAll(!allOpen)}>
+              {allOpen ? "Collapse all" : "Expand all"}
+            </button>
+          </div>
+          {q && (
+            <p className="mn-mono lp-count" role="status">
+              {hits} {hits === 1 ? "guide" : "guides"} match “{query.trim()}”
+            </p>
+          )}
+
+          {CATEGORIES.map((c, i) => {
+            if (!shown[i].some(Boolean)) return null;
+            return (
+              <section className="lp-cat" id={c.id} key={c.id} aria-labelledby={`${c.id}-h`}>
+                <header className="lp-cat-head">
+                  <span className="mn-mono lp-no">({String(i + 1).padStart(2, "0")})</span>
+                  <h2 id={`${c.id}-h`}>
+                    {c.label} <em>{c.tag}</em>
+                  </h2>
+                  <p>{c.blurb}</p>
+                  {c.time && <span className="mn-mono lp-time">{c.time}</span>}
+                </header>
+                <ul className="lp-guides">
                   {c.guides.map((g, gi) => {
+                    if (!shown[i][gi]) return null;
                     const key = `${c.id}-${gi}`;
-                    const isOpen = !!open[key];
+                    const isOpen = !!open[key] || (!!q && hits <= 3);
                     return (
-                      <div className={`doc-card ${isOpen ? "open" : ""}`} key={key}>
+                      <li className={`lp-guide${isOpen ? " open" : ""}`} key={key}>
                         <button
-                          className="doc-toggle"
+                          className="lp-toggle"
                           aria-expanded={isOpen}
-                          onClick={() => setOpen((o) => ({ ...o, [key]: !o[key] }))}
+                          aria-controls={`${key}-body`}
+                          onClick={() => setOpen((o) => ({ ...o, [key]: !isOpen }))}
                         >
-                          <div className="doc-toggle-text">
-                            <h3>{g.title}</h3>
-                            <p>{g.summary}</p>
-                          </div>
-                          <ChevronDown className="doc-chev h-5 w-5" />
+                          <span className="mn-mono lp-gno">{String(gi + 1).padStart(2, "0")}</span>
+                          <span className="lp-gt">
+                            <b>{g.title}</b>
+                            <span>{g.summary}</span>
+                          </span>
+                          <Plus className="lp-plus" size={18} aria-hidden="true" />
                         </button>
-                        {isOpen && <div className="doc-body">{g.body.map(renderBlock)}</div>}
-                      </div>
+                        {isOpen && (
+                          <div className="lp-body" id={`${key}-body`}>
+                            {g.body.map(renderBlock)}
+                          </div>
+                        )}
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               </section>
-            ))}
-
-            <div className="learn-foot">
-              Personal notes on getting the most out of Claude — written in my own
-              words for quick reference.
-            </div>
-          </main>
-        </div>
+            );
+          })}
+          {q && hits === 0 && <p className="lp-empty">No guides match that search. Try “projects”, “skills” or “prompt”.</p>}
+        </main>
       </div>
+
+      <footer className="mn-wrap mn-footer">
+        <div className="mn-footer-row mn-mono">
+          <span>© {new Date().getFullYear()} Mark Remetio · Personal notes, not affiliated with Anthropic</span>
+          <nav aria-label="Footer">
+            <a href="/">Home</a>
+            <a href="/prompts">Prompts</a>
+            <a href="/stack">Tools</a>
+          </nav>
+        </div>
+      </footer>
     </div>
   );
 };
