@@ -1,0 +1,305 @@
+/* ── Motion library ── */
+.mo-bar {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.mo-bar .pl-chip span {
+  opacity: 0.6;
+  margin-left: 4px;
+}
+.mo-target {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.mo-target > span {
+  margin-right: 4px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--mn-muted);
+}
+.mo-target button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--mn-line);
+  border-radius: 999px;
+  background: none;
+  color: var(--mn-fg);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.mo-target button[aria-checked="true"] {
+  background: var(--mn-fg);
+  border-color: var(--mn-fg);
+  color: var(--mn-bg);
+}
+
+.mo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.mo-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  border: 1px solid var(--mn-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.mo-card:hover {
+  border-color: color-mix(in srgb, var(--mn-fg) 35%, transparent);
+}
+.mo-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 150px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--mn-fg) 4%, transparent);
+  color: var(--mn-fg);
+}
+.mo-hint {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mn-muted);
+}
+.mo-replay {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--mn-line);
+  border-radius: 8px;
+  background: var(--mn-bg);
+  color: var(--mn-fg);
+  cursor: pointer;
+}
+.mo-use {
+  margin: 2px 12px 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mn-muted);
+}
+
+/* demo pieces */
+.mo-d-box {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--mn-accent);
+}
+.mo-d-list {
+  display: grid;
+  gap: 7px;
+  width: 150px;
+}
+.mo-d-list span {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--mn-accent);
+}
+.mo-d-list span:nth-child(even) {
+  width: 70%;
+  background: color-mix(in srgb, var(--mn-fg) 25%, transparent);
+}
+.mo-d-btn {
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mn-fg);
+  color: var(--mn-bg);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.mo-d-btn.outline {
+  border: 1.5px solid var(--mn-accent);
+  color: var(--mn-fg);
+}
+.mo-d-link {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--mn-fg);
+}
+.mo-d-card,
+.mo-d-skel {
+  display: grid;
+  gap: 8px;
+  width: 150px;
+  padding: 12px;
+  border: 1px solid var(--mn-line);
+  border-radius: 12px;
+  background: var(--mn-bg);
+}
+.mo-d-card i,
+.mo-d-skel i {
+  display: block;
+  height: 46px;
+}
+.mo-d-card b,
+.mo-d-card span,
+.mo-d-skel b,
+.mo-d-skel span {
+  display: block;
+  height: 8px;
+}
+.mo-d-card span,
+.mo-d-skel span {
+  width: 60%;
+}
+.mo-d-card i {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--mn-accent) 35%, transparent);
+}
+.mo-d-card b,
+.mo-d-card span {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mn-fg) 22%, transparent);
+}
+.mo-d-bar {
+  width: 70%;
+}
+.mo-d-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--mn-fg);
+  color: var(--mn-bg);
+  font-size: 13.5px;
+}
+.mo-d-badgewrap {
+  position: relative;
+}
+.mo-d-cart {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--mn-line);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.mo-d-badge {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--mn-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.mo-d-text {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.mo-d-text.big {
+  font-size: 34px;
+}
+.mo-d-text.mo-typewriter {
+  font-size: 16px;
+  font-weight: 500;
+}
+.mo-d-marquee {
+  width: 100%;
+  font-size: 15px;
+  font-weight: 500;
+}
+.mo-d-screen {
+  position: relative;
+  width: 190px;
+  height: 116px;
+  overflow: hidden;
+  border: 1px solid var(--mn-line);
+  border-radius: 10px;
+  background: var(--mn-bg);
+}
+.mo-d-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+.mo-d-modal,
+.mo-d-drawer {
+  position: absolute;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 12px;
+  background: var(--mn-bg);
+}
+.mo-d-modal {
+  left: 30px;
+  right: 30px;
+  top: 22px;
+  bottom: 22px;
+  border-radius: 10px;
+}
+.mo-d-drawer {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 92px;
+  border-left: 1px solid var(--mn-line);
+  box-shadow: -10px 0 24px -14px rgba(0, 0, 0, 0.4);
+}
+.mo-d-modal b,
+.mo-d-drawer b {
+  height: 9px;
+  width: 70%;
+  border-radius: 4px;
+  background: var(--mn-fg);
+}
+.mo-d-modal span,
+.mo-d-drawer span {
+  height: 6px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--mn-fg) 22%, transparent);
+}
+.mo-d-modal i {
+  height: 16px;
+  width: 50%;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: var(--mn-accent);
+}
+.mo-d-acc {
+  align-self: start;
+  margin-top: 14px;
+  width: 210px;
+  border: 1px solid var(--mn-line);
+  border-radius: 10px;
+  background: var(--mn-bg);
+  font-size: 13px;
+}
+.mo-d-acc-head {
+  padding: 10px 12px;
+  font-weight: 500;
+}
+.mo-d-acc p {
+  margin: 0;
+  padding: 0 12px 10px;
+  font-size: 12px;
+  color: var(--mn-muted);
+  line-height: 1.4;
+}
+html.dark .mo-shimmer > * {
+  background-image: linear-gradient(90deg, #1f1e1b 25%, #2b2a26 50%, #1f1e1b 75%);
+}

@@ -62,6 +62,16 @@ export const experiences: ExperienceItem[] = [
       "Created and implemented a Clearance Management System",
     ],
   },
+  {
+    title: "Programmer",
+    company: "FDCADCAM.com Software Services",
+    responsibilities: [
+      "Programmed CAD projects for a software house specialising in CAD/CAM",
+      "Wrote software in the FreeBASIC language",
+      "Built tools for designing and generating gears",
+      "Worked on cutting-edge CAD technology",
+    ],
+  },
 ];
 
 export interface Service {

@@ -48,6 +48,8 @@ const PAGES: { label: string; to: string; icon: Icon; hint?: string; keywords?: 
   { label: "Video prompt builder", to: "/prompts#video-builder", icon: Clapperboard, keywords: ["hyperframes", "remotion"] },
   { label: "Banner prompt builder", to: "/prompts#banner-builder", icon: Image, keywords: ["chatgpt", "graphic", "poster"] },
   { label: "Resume / CV builder", to: "/prompts#resume-builder", icon: FileText, keywords: ["cv", "portfolio", "job", "pdf"] },
+  { label: "UI/UX prompts", to: "/prompts#uiux", icon: Layers, keywords: ["design", "ux", "ui", "accessibility", "a11y", "audit", "figma"] },
+  { label: "Motion library", to: "/prompts#motion", icon: Sparkles, keywords: ["animation", "css", "framer", "gsap", "transition", "keyframes"] },
   { label: "SVG studio", to: "/prompts#svg-builder", icon: Shapes, keywords: ["svg", "icon", "logo", "pattern", "wave", "blob", "vector"] },
   { label: "Video prompts", to: "/prompts#videos", icon: Clapperboard, hint: "703 credited" },
   { label: "Fix-it prompts", to: "/prompts#fixes", icon: Wrench },

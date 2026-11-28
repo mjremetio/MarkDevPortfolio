@@ -102,7 +102,7 @@ function useVisits() {
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 
-export function SiteStats({ projects, years, style }: { projects: number; years?: string; style?: React.CSSProperties }) {
+export function SiteStats({ years, style }: { years?: string; style?: React.CSSProperties }) {
   const visitors = useVisits();
   const c = __SITE_COUNTS__;
 
@@ -114,14 +114,16 @@ export function SiteStats({ projects, years, style }: { projects: number; years?
       { id: "videos", value: fmt(c.videoPrompts), label: "Video prompts", href: "/prompts#videos" },
       { id: "catalog", value: fmt(c.catalog), label: "Claude Code add-ons", href: "/learn#cc/skills" },
       { id: "fixes", value: fmt(c.fixPrompts), label: "Fix-it prompts", href: "/prompts#fixes" },
+      { id: "uiux", value: fmt(c.uiuxPrompts), label: "UI/UX prompts", href: "/prompts#uiux" },
+      { id: "motions", value: fmt(c.motions), label: "Motion presets", href: "/prompts#motion" },
       { id: "repos", value: fmt(c.repos), label: "GitHub repos picked", href: "/learn#repos" },
       { id: "templates", value: fmt(c.svgTemplates), label: "Original SVG designs", href: "/prompts#svg-builder" },
     ];
-    if (projects > 0) list.splice(3, 0, { id: "projects", value: fmt(projects), label: "Projects shipped", href: "#work" });
+    list.splice(3, 0, { id: "projects", value: "100+", label: "Projects shipped", href: "#work" });
     if (years) list.splice(5, 0, { id: "years", value: years, label: "Years shipping", href: "#bio" });
     if (visitors) list.unshift({ id: "visitors", value: fmt(visitors), label: "Site visitors" });
     return list;
-  }, [c, projects, years, visitors]);
+  }, [c, years, visitors]);
 
   // Indices into the pool for each slot, and where the next swap comes from.
   const [shown, setShown] = useState<string[]>(() => pool.slice(0, SLOTS).map((s) => s.id));

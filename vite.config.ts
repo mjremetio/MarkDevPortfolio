@@ -7,6 +7,8 @@ import fs from "fs";
 import { CODING_PROMPTS } from "./client/src/pages/Prompts/codingPrompts";
 import { FIX_PROMPTS } from "./client/src/pages/Prompts/fixPrompts";
 import { TEMPLATES } from "./client/src/pages/Prompts/svgTemplates";
+import { UIUX_PROMPTS } from "./client/src/pages/Prompts/uiuxPrompts";
+import { MOTIONS } from "./client/src/pages/Prompts/motionData";
 
 // Counts shown on the site (Home stats, Prompts header), read from the real
 // sources at build time so they never drift from the content.
@@ -15,6 +17,8 @@ const catalog = readJson("client/public/data/aitmpl/meta.json").counts as Record
 const SITE_COUNTS = {
   codingPrompts: CODING_PROMPTS.length,
   fixPrompts: FIX_PROMPTS.length,
+  uiuxPrompts: UIUX_PROMPTS.length,
+  motions: MOTIONS.length,
   videoPrompts: readJson("client/public/data/video-prompts.json").videos.length as number,
   svgTemplates: TEMPLATES.length,
   brandIcons: readJson("client/public/data/brands.json").count as number,

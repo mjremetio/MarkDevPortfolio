@@ -135,7 +135,7 @@ function MoreToggle({ open, onToggle, label }: { open: boolean; onToggle: () => 
   );
 }
 
-type PreviewItem = { img: string | null; title: string; tech: string };
+type PreviewItem = { img: string | null; shots?: string[]; title: string; tech: string };
 type PreviewHandle = { show: (item: PreviewItem | null) => void };
 
 /**
@@ -184,12 +184,21 @@ const CursorPreview = forwardRef<PreviewHandle>(function CursorPreview(_, handle
     return () => cancelAnimationFrame(raf.current);
   }, [on]);
 
-  const img = item?.img && !failed.has(item.img) ? item.img : null;
+  // Projects with several screenshots cycle through them while hovered.
+  const shots = (item?.shots ?? (item?.img ? [item.img] : [])).filter((s) => !failed.has(s));
+  const [frame, setFrame] = useState(0);
+  useEffect(() => {
+    setFrame(0);
+    if (!on || shots.length < 2) return;
+    const id = window.setInterval(() => setFrame((f) => f + 1), 1300);
+    return () => window.clearInterval(id);
+  }, [on, item, shots.length]);
+  const img = shots.length ? shots[frame % shots.length] : null;
   return (
     <div ref={ref} className={`mn-preview${on ? " on" : ""}`} aria-hidden="true">
       {item &&
         (img ? (
-          <img src={img} alt="" onError={() => setFailed((f) => new Set(f).add(img))} />
+          <img key={img} src={img} alt="" onError={() => setFailed((f) => new Set(f).add(img))} />
         ) : (
           <ProjectCover title={item.title} tech={item.tech} />
         ))}
@@ -233,6 +242,9 @@ const Home = () => {
       ...p,
       live: isRealUrl(p.liveLink),
       img: getRenderableImageSource(p.imagePlaceholder) || null,
+      shots: [p.imagePlaceholder, ...(p.screenshots ?? [])]
+        .map((s: string) => getRenderableImageSource(s))
+        .filter(Boolean) as string[],
       tech: techList(p.technologies).slice(0, 2).join(" / "),
     }));
     return [...rows.filter((p) => p.live), ...rows.filter((p) => !p.live)];
@@ -333,7 +345,7 @@ const Home = () => {
           <span className="line" aria-hidden="true" />
           Scroll to explore
         </a>
-        <SiteStats style={d(5)} projects={projects.length} years={hero?.stats?.[0]?.value} />
+        <SiteStats style={d(5)} years={hero?.stats?.[0]?.value} />
       </section>
 
       {marquee.length > 0 && (

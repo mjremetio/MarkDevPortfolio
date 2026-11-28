@@ -524,6 +524,22 @@
         "imagePlaceholder": "/media/prompts.jpg"
       },
       {
+        "title": "3D Developer Desk",
+        "liveLink": "https://www.markremetio.com/desk",
+        "description": "An interactive 3D version of this portfolio built with Three.js: a desk you can look around, a curved monitor running a small desktop OS with the portfolio, a terminal, 8 mini-games, a typing test and a focus timer, plus RGB themes, lo-fi music, a keyboard ASMR simulator and 18 achievements.",
+        "technologies": [
+          "Three.js",
+          "TypeScript",
+          "React",
+          "WebGL"
+        ],
+        "imagePlaceholder": "/media/desk-1.jpg",
+        "screenshots": [
+          "/media/desk-2.jpg",
+          "/media/desk-3.jpg"
+        ]
+      },
+      {
         "title": "Karen & Daniel — Wedding Invitation",
         "liveLink": "https://karendaniel.online/",
         "description": "An elegant digital wedding invitation with an animated hero, live countdown to the big day, online RSVP, entourage and gallery pages, travel details, FAQs, and ambient background music.",
@@ -560,6 +576,18 @@
           "Vercel"
         ],
         "imagePlaceholder": "/api/uploads/37"
+      },
+      {
+        "title": "FarmForward",
+        "description": "A farm cooperative management platform: farmer and buyer records with CSV import, crop arrivals, daily crop prices tracked against base prices, sale slips, cash receipts and disbursements, a financial overview, role-based permissions, and a REST API for the mobile app.",
+        "technologies": [
+          "Laravel",
+          "Filament",
+          "PHP",
+          "REST API"
+        ],
+        "imagePlaceholder": "FarmForward",
+        "liveLink": "#"
       },
       {
         "title": "Marketing Analytics Dashboard",

@@ -2,6 +2,8 @@
 declare const __SITE_COUNTS__: {
   codingPrompts: number;
   fixPrompts: number;
+  uiuxPrompts: number;
+  motions: number;
   videoPrompts: number;
   svgTemplates: number;
   brandIcons: number;

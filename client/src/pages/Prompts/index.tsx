@@ -10,6 +10,8 @@ import { FIX_GROUPS, FIX_PROMPTS } from "./fixPrompts";
 import { BannerBuilder, VideoBuilder } from "./builders";
 import { ResumeBuilder } from "./resumeBuilder";
 import { SvgStudio } from "./svgStudio";
+import { UIUX_CATEGORIES, UIUX_PROMPTS } from "./uiuxPrompts";
+import { MotionLibrary } from "./motionLibrary";
 import "../Home/minimal.css";
 import "./prompts.css";
 
@@ -45,6 +47,8 @@ interface Sound {
 
 const TABS = [
   { id: "coding", label: "Coding" },
+  { id: "uiux", label: "UI/UX" },
+  { id: "motion", label: "Motion" },
   { id: "video-builder", label: "Video builder" },
   { id: "banner-builder", label: "Banner builder" },
   { id: "resume-builder", label: "Resume builder" },
@@ -159,26 +163,28 @@ function SearchBox({ value, onChange, placeholder }: { value: string; onChange: 
 
 // ───────────────────────────── coding ─────────────────────────────
 
-function CodingTab() {
+type LibraryPrompt = { id: string; title: string; category: string; level: string; summary: string; tags: string[]; prompt: string };
+
+function LibraryTab({ prompts, categories, noun }: { prompts: LibraryPrompt[]; categories: readonly string[]; noun: string }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState<string>("all");
-  const list = CODING_PROMPTS.filter(
+  const list = prompts.filter(
     (p) => (cat === "all" || p.category === cat) && matches(q, p.title, p.summary, p.prompt, p.tags.join(" ")),
   );
   return (
     <>
       <div className="pl-toolbar">
-        <SearchBox value={q} onChange={setQ} placeholder="Search coding prompts" />
+        <SearchBox value={q} onChange={setQ} placeholder={`Search ${noun} prompts`} />
         <Chips
           label="Category"
           value={cat}
           onChange={setCat}
           options={[
-            { value: "all", label: "All", count: CODING_PROMPTS.length },
-            ...CODING_CATEGORIES.map((c) => ({
+            { value: "all", label: "All", count: prompts.length },
+            ...categories.map((c) => ({
               value: c,
               label: c,
-              count: CODING_PROMPTS.filter((p) => p.category === c).length,
+              count: prompts.filter((p) => p.category === c).length,
             })),
           ]}
         />
@@ -584,7 +590,7 @@ export default function Prompts() {
           Prompts that <em>actually</em> ship.
         </h1>
         <p className="mn-lede">
-          Coding prompts I use for agents, RAG and everyday engineering, prompt builders for video, banners, resumes and SVGs with a live demo, a credited index of videos people made with
+          Coding and UI/UX prompts, a live motion library, prompt builders for video, banners, resumes and SVGs with a live demo, a credited index of videos people made with
           Claude in code, fix-it prompts for when a render looks off, and a free sound pack.
         </p>
         <div className="mn-stats">
@@ -623,11 +629,13 @@ export default function Prompts() {
           ))}
         </div>
         <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
-          {tab === "coding" && <CodingTab />}
+          {tab === "coding" && <LibraryTab key="coding" prompts={CODING_PROMPTS} categories={CODING_CATEGORIES} noun="coding" />}
+          {tab === "uiux" && <LibraryTab key="uiux" prompts={UIUX_PROMPTS} categories={UIUX_CATEGORIES} noun="UI/UX" />}
           {tab === "video-builder" && <VideoBuilder />}
           {tab === "banner-builder" && <BannerBuilder />}
           {tab === "resume-builder" && <ResumeBuilder />}
           {tab === "svg-builder" && <SvgStudio />}
+          {tab === "motion" && <MotionLibrary />}
           {tab === "videos" && <VideoTab />}
           {tab === "fixes" && <FixTab />}
           {tab === "sounds" && <SoundTab />}
