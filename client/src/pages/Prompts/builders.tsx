@@ -8,7 +8,7 @@ import "./builders.css";
  * wording are original to this site.
  */
 
-type Opt = { id: string; label: string; hint?: string };
+export type Opt = { id: string; label: string; hint?: string };
 
 // ───────────────────────── shareable state (#tab?c=…) ─────────────────────────
 
@@ -19,7 +19,7 @@ const fromB64 = (s: string) =>
 
 /** Builder state kept in the URL hash, so any setup can be shared as a link. Only
  * fields that differ from the defaults are stored; unknown or mistyped fields are ignored. */
-function useSharedState<T extends object>(tab: string, defaults: T) {
+export function useSharedState<T extends object>(tab: string, defaults: T) {
   const [s, setS] = useState<T>(() => {
     const m = window.location.hash.match(/[?&]c=([\w-]+)/);
     if (!m) return defaults;
@@ -47,7 +47,7 @@ function useSharedState<T extends object>(tab: string, defaults: T) {
 
 // ───────────────────────────── shared UI ─────────────────────────────
 
-function Step({ n, title, hint, children }: { n: number; title: string; hint?: string; children: ReactNode }) {
+export function Step({ n, title, hint, children }: { n: number; title: string; hint?: string; children: ReactNode }) {
   return (
     <section className="bd-step">
       <h3>
@@ -59,7 +59,7 @@ function Step({ n, title, hint, children }: { n: number; title: string; hint?: s
   );
 }
 
-function Pick({
+export function Pick({
   options,
   value,
   onChange,
@@ -91,7 +91,7 @@ function Pick({
   );
 }
 
-function Multi({
+export function Multi({
   options,
   value,
   onChange,
@@ -123,7 +123,7 @@ function Multi({
   );
 }
 
-function Field({
+export function Field({
   label,
   value,
   onChange,
@@ -148,7 +148,7 @@ function Field({
   );
 }
 
-function OutputPanel({
+export function OutputPanel({
   title,
   summary,
   preview,
@@ -156,10 +156,12 @@ function OutputPanel({
   file,
   onReset,
   target,
+  extra,
 }: {
   title: string;
   summary: string;
   preview: ReactNode;
+  extra?: ReactNode;
   prompt: string;
   file: string;
   onReset: () => void;
@@ -199,6 +201,7 @@ function OutputPanel({
     <aside className="bd-out" id="bd-out" aria-label="Your prompt">
       <p className="mn-mono bd-out-k">Live demo</p>
       {preview}
+      {extra}
       <p className="bd-out-title">{title}</p>
       <p className="bd-out-sum">{summary}</p>
       <div className="bd-out-meta mn-mono">
@@ -241,9 +244,9 @@ function OutputPanel({
   );
 }
 
-const pick = (list: Opt[], id: string) => list.find((o) => o.id === id);
+export const pick = (list: Opt[], id: string) => list.find((o) => o.id === id);
 const labels = (list: Opt[], ids: string[]) => ids.map((id) => pick(list, id)?.label).filter(Boolean) as string[];
-const bullets = (lines: (string | false | undefined)[]) =>
+export const bullets = (lines: (string | false | undefined)[]) =>
   lines
     .filter(Boolean)
     .map((l) => `- ${l}`)

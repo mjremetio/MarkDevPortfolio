@@ -255,7 +255,7 @@ export default function Hub() {
     { href: "/#work", label: "Projects", icon: Boxes },
     { href: "/prompts", label: "Prompt library", icon: Sparkles },
     { href: "/stack", label: "My stack", icon: Wrench },
-    { href: "/learn", label: "Claude Playbook", icon: BookOpen },
+    { href: "/learn", label: "Playbook", icon: BookOpen },
     { href: "/desk", label: "3D desk", icon: Monitor },
     { href: "/", label: "Full portfolio", icon: Layers },
   ];

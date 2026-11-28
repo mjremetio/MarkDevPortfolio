@@ -17,6 +17,12 @@ const Desk = lazy(() => import("@/pages/Desk"));
 const Hub = lazy(() => import("@/pages/Hub"));
 const Stack = lazy(() => import("@/pages/Stack"));
 
+/** /trending is the Playbook's trending view. */
+function TrendingRedirect() {
+  window.history.replaceState(null, "", "/learn#trending");
+  return <Learn />;
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -31,6 +37,9 @@ function App() {
             </Route>
             <Route path="/learn">
               <Learn />
+            </Route>
+            <Route path="/trending">
+              <TrendingRedirect />
             </Route>
             <Route path="/prompts">
               <Prompts />

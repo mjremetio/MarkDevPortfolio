@@ -6,7 +6,7 @@ import "./Home/minimal.css";
 const LINKS = [
   { href: "/", label: "Homepage", note: "Work, experience and contact" },
   { href: "/prompts", label: "Prompt library", note: "Coding & video prompts, free sounds" },
-  { href: "/learn", label: "Claude Playbook", note: "Guides, including agent skills" },
+  { href: "/learn", label: "Playbook", note: "AI guides, agent skills and GitHub repos" },
   { href: "/desk", label: "3D desk", note: "An interactive tour of my setup" },
 ];
 
