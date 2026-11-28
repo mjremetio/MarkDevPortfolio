@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /maglogin
 
-Sitemap: https://markremetio.vercel.app/sitemap.xml
+Sitemap: https://www.markremetio.com/sitemap.xml

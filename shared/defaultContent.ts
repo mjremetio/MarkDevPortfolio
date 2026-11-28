@@ -217,24 +217,6 @@ export const defaultContent: DefaultContentMap = {
         liveLink: "#",
       },
       {
-        title: "Online Ordering and Inventory Management System",
-        description:
-          "A comprehensive capstone project for Claytonecille General Merchandising that showcases an eCommerce platform combined with an inventory management system.",
-        imagePlaceholder:
-          "/api/uploads/5",
-        technologies: [
-          "PHP OOP",
-          "JavaScript",
-          "MySQL",
-          "Bootstrap",
-          "HTML",
-          "CSS",
-          "RDBMS",
-        ],
-        githubLink: "https://github.com/",
-        liveLink: "#",
-      },
-      {
         title: "Marketing Analytics Dashboard",
         description:
           "Real-time marketing performance dashboard with Salesforce and Google Analytics integration.",

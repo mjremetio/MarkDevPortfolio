@@ -208,7 +208,6 @@ export default function Hub() {
 
   const name: string = hero?.name ?? "Mark Remetio";
   const email: string = contact?.email || "";
-  const status: string = hero?.badges?.[0]?.text ?? "Available for work";
   const socials: { name: string; url: string }[] = (contact?.socialLinks ?? []).filter((s: Any) => isRealUrl(s.url));
   const linkedin = socials.find((s) => /linkedin/i.test(s.url))?.url;
   const github = socials.find((s) => /github/i.test(s.url))?.url;
@@ -354,9 +353,6 @@ export default function Hub() {
           <div className="hb-bento">
             {/* profile */}
             <article className="hb-card hb-profile">
-              <span className="hb-pill mn-mono">
-                <i className="dot" /> {status}
-              </span>
               {avatar && <img className="hb-portrait" src={avatar} alt="" />}
               <p className="mn-mono hb-hi">Hi, I'm</p>
               <h3>{name}</h3>

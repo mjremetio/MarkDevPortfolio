@@ -92,7 +92,7 @@ export const SERVICES: Service[] = [
   {
     title: "LMS & E-Learning",
     description:
-      "Learning Management Systems built and customised on Moodle — deployed for DepEd Region 4A, GSPTS, AIDEA and DTI.",
+      "Learning Management Systems built and customised on Moodle — deployed for DepEd Region 4A and GSPTS.",
     tags: ["Moodle", "PHP", "MySQL"],
   },
   {
@@ -380,3 +380,10 @@ export const DEFAULT_CREDENTIALS: CredentialsContent = {
     },
   ],
 };
+
+/** Hero stats: what the site itself offers, each linking to its section. */
+export const SITE_STATS = [
+  { value: "40", label: "Coding prompts", href: "/prompts#coding" },
+  { value: "3,500+", label: "SVG & brand icons", href: "/prompts#svg-builder" },
+  { value: "106", label: "Free sound effects", href: "/prompts#sounds" },
+];

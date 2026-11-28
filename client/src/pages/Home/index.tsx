@@ -13,7 +13,7 @@ import {
   getProjectsContent,
   getSkillsContent,
 } from "@/utils/contentLoader";
-import { DEFAULT_CREDENTIALS, experiences, RESOURCE_TABS, SERVICES, STEPS } from "./data";
+import { DEFAULT_CREDENTIALS, experiences, RESOURCE_TABS, SERVICES, SITE_STATS, STEPS } from "./data";
 import "./minimal.css";
 
 /**
@@ -110,11 +110,13 @@ function CountUp({ value }: { value: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
-    const m = /^(\D*)(\d+(?:\.\d+)?)(.*)$/.exec(value);
+    const m = /^(\D*)(\d[\d,]*(?:\.\d+)?)(.*)$/.exec(value);
     if (!el || !m || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window))
       return;
-    const target = parseFloat(m[2]);
+    const target = parseFloat(m[2].replace(/,/g, ""));
     const decimals = (m[2].split(".")[1] ?? "").length;
+    const grouped = m[2].includes(",");
+    const fmt = (v: number) => (grouped ? Math.round(v).toLocaleString("en-US") : v.toFixed(decimals));
     el.textContent = `${m[1]}0${m[3]}`;
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
@@ -123,7 +125,7 @@ function CountUp({ value }: { value: string }) {
       const t0 = performance.now();
       const step = (t: number) => {
         const k = Math.min(1, (t - t0) / 1400);
-        el.textContent = `${m[1]}${(target * (1 - Math.pow(1 - k, 4))).toFixed(decimals)}${m[3]}`;
+        el.textContent = `${m[1]}${fmt(target * (1 - Math.pow(1 - k, 4)))}${m[3]}`;
         if (k < 1) raf = requestAnimationFrame(step);
       };
       raf = requestAnimationFrame(step);
@@ -259,9 +261,7 @@ const Home = () => {
   }, []);
 
   const name: string = hero?.name ?? "Mark Remetio";
-  const lastName = name.trim().split(/\s+/).pop() ?? name;
   const email: string = contact?.email || "";
-  const status: string = hero?.badges?.[0]?.text ?? "Available for work";
   const socials: { name: string; url: string }[] = useMemo(
     () => (contact?.socialLinks ?? []).filter((s: Any) => isRealUrl(s.url)),
     [contact],
@@ -334,7 +334,6 @@ const Home = () => {
       {/* ── intro ── */}
       <section className="mn-wrap mn-hero" id="top">
         <div className="mn-eyebrow mn-mono rv">
-          <span className="mn-status">{status}</span>
           <span>{hero?.title ?? "Full-Stack Developer"}</span>
           <span>Based in the Philippines</span>
         </div>
@@ -374,16 +373,14 @@ const Home = () => {
           <span className="line" aria-hidden="true" />
           Scroll to explore
         </a>
-        {!!hero?.stats?.length && (
-          <div className="mn-stats rv" style={d(5)}>
-            {hero.stats.slice(0, 3).map((s: Any, i: number) => (
-              <div className="mn-stat" key={i}>
-                <CountUp value={String(s.value)} />
-                <span className="mn-mono">{s.label}</span>
-              </div>
-            ))}
-          </div>
-        )}
+        <div className="mn-stats rv" style={d(5)}>
+          {SITE_STATS.map((s) => (
+            <a className="mn-stat" key={s.href} href={s.href}>
+              <CountUp value={s.value} />
+              <span className="mn-mono">{s.label}</span>
+            </a>
+          ))}
+        </div>
       </section>
 
       {marquee.length > 0 && (
@@ -458,10 +455,6 @@ const Home = () => {
               <div>
                 <dt className="mn-mono">Experience</dt>
                 <dd>{hero?.stats?.[0]?.value ?? "7+"} years shipping</dd>
-              </div>
-              <div>
-                <dt className="mn-mono">Status</dt>
-                <dd>{status}</dd>
               </div>
             </dl>
           </div>
@@ -643,7 +636,6 @@ const Home = () => {
       {/* ── contact ── */}
       <section className="mn-wrap mn-contact" id="say-hi">
         <div className="mn-eyebrow mn-mono rv">
-          <span className="mn-status">{status}</span>
           <span>Freelance · Full-time · Consulting</span>
         </div>
         <h2 className="mn-display rv">
@@ -688,10 +680,6 @@ const Home = () => {
             )}
             <a href="#top">Back to top ↑</a>
           </nav>
-        </div>
-        <div className="mn-wordmark" aria-hidden="true">
-          {lastName}
-          <em>.</em>
         </div>
       </footer>
 
