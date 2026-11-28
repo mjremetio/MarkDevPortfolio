@@ -9,6 +9,10 @@ import { FIX_PROMPTS } from "./client/src/pages/Prompts/fixPrompts";
 import { TEMPLATES } from "./client/src/pages/Prompts/svgTemplates";
 import { UIUX_PROMPTS } from "./client/src/pages/Prompts/uiuxPrompts";
 import { MOTIONS } from "./client/src/pages/Prompts/motionData";
+import { IMAGE_PROMPTS } from "./client/src/pages/Prompts/imagePrompts";
+import { WRITING_PROMPTS } from "./client/src/pages/Prompts/writingPrompts";
+import { DATA_PROMPTS } from "./client/src/pages/Prompts/dataPrompts";
+import { AUTOMATION_PROMPTS } from "./client/src/pages/Prompts/automationPrompts";
 
 // Counts shown on the site (Home stats, Prompts header), read from the real
 // sources at build time so they never drift from the content.
@@ -19,6 +23,10 @@ const SITE_COUNTS = {
   fixPrompts: FIX_PROMPTS.length,
   uiuxPrompts: UIUX_PROMPTS.length,
   motions: MOTIONS.length,
+  imagePrompts: IMAGE_PROMPTS.length,
+  writingPrompts: WRITING_PROMPTS.length,
+  dataPrompts: DATA_PROMPTS.length,
+  automationPrompts: AUTOMATION_PROMPTS.length,
   videoPrompts: readJson("client/public/data/video-prompts.json").videos.length as number,
   svgTemplates: TEMPLATES.length,
   brandIcons: readJson("client/public/data/brands.json").count as number,
