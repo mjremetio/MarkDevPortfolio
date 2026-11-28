@@ -512,15 +512,11 @@ function SoundTab() {
       ))}
       {groups.length === 0 && <p className="pl-empty">No sounds match that search.</p>}
       <p className="pl-credit">
-        Every sound here is public domain (CC0): use it in any project, no credit needed. The pack comes from{" "}
-        <a href="https://lumpongautomated.com/opus-video-library/sounds" target="_blank" rel="noopener noreferrer">
-          Lumpong Automated
-        </a>{" "}
-        and{" "}
+        Every sound here is public domain (CC0): use it in any project, no credit needed. Many come from{" "}
         <a href="https://kenney.nl/assets" target="_blank" rel="noopener noreferrer">
           Kenney
         </a>
-        ; the “Original” sounds were synthesised for this site.
+        &apos;s CC0 packs; the “Original” sounds were synthesised for this site.
       </p>
     </>
   );

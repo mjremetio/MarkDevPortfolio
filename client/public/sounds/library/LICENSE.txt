@@ -1,4 +1,4 @@
-Free sound effects from the Opus Video Library by Lumpong Automated
+Free sound effects pack
 
 Every file in this pack is public domain (Creative Commons Zero, CC0):
 https://creativecommons.org/publicdomain/zero/1.0/
@@ -7,7 +7,8 @@ Use them in any video, personal or commercial. No credit needed, no sign-up.
 
 Where they come from
 - Whooshes, risers, the drop, the sub boom, the cinematic hit and the short
-  thud were made by Lumpong Automated and are released as CC0.
+  thud come from a third-party library released as CC0.
 - All other sounds are picked from Kenney's CC0 packs (www.kenney.nl):
   Interface Sounds, UI Audio, Impact Sounds, Digital Audio, Sci-Fi Sounds.
   Crediting Kenney is welcome but not required.
+- The sounds in generated/ were synthesised for this site and are also CC0.
