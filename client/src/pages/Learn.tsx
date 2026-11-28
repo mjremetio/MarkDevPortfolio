@@ -1,8 +1,31 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Moon, Plus, Search, Sun } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Check,
+  Compass,
+  Github,
+  Home,
+  Layers,
+  LayoutGrid,
+  Link2,
+  List,
+  Moon,
+  Rocket,
+  Search,
+  Sparkles,
+  Sun,
+  TrendingUp,
+  Wand2,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PaletteButton } from "@/components/CommandPalette";
+import { CC_TYPES, CatalogView, TrendingView, useCatalogMeta } from "./learnCatalog";
 import "./Home/minimal.css";
 import "./learn.css";
 
@@ -521,65 +544,105 @@ const guideText = (g: Guide) =>
             ? b.links.map((l) => l.label).join(" ")
             : "repos" in b
               ? b.repos.map((r) => `${r.repo} ${r.use}`).join(" ")
-            : `${b.h} ${b.items.join(" ")}`,
+              : `${b.h} ${b.items.join(" ")}`,
     ),
   ]
     .join(" ")
     .toLowerCase();
 
+const ICONS: Record<string, LucideIcon> = {
+  basics: Compass,
+  "head-start": Rocket,
+  "go-deeper": Layers,
+  extras: Sparkles,
+  skills: Wand2,
+  repos: Github,
+};
+const slug = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/** Every guide flattened, with its section and a stable slug for the URL. */
+const ALL = CATEGORIES.flatMap((c, ci) =>
+  c.guides.map((g, gi) => {
+    const text = guideText(g);
+    const repos = g.body.reduce((n, b) => n + (typeof b === "object" && "repos" in b ? b.repos.length : 0), 0);
+    return {
+      key: `${c.id}/${slug(g.title)}`,
+      cat: c,
+      ci,
+      gi,
+      g,
+      text,
+      repos,
+      mins: Math.max(1, Math.round(text.split(/\s+/).length / 200)),
+    };
+  }),
+);
+type Entry = (typeof ALL)[number];
+
+/**
+ * #repos filters to a section, #repos/mcp-servers-tooling opens a guide,
+ * #cc/skills lists a catalog type, #cc/skills/development/x opens one, #trending.
+ */
+function readHash() {
+  const h = decodeURIComponent(window.location.hash.slice(1));
+  if (h === "trending") return { cat: "", open: "", cc: "", item: "", trending: true };
+  const m = h.match(/^cc\/([a-z]+)(?:\/(.+))?$/);
+  if (m && CC_TYPES.some((t) => t.id === m[1])) return { cat: "", open: "", cc: m[1], item: m[2] ?? "", trending: false };
+  const entry = ALL.find((e) => e.key === h);
+  if (entry) return { cat: entry.cat.id, open: entry.key, cc: "", item: "", trending: false };
+  return { cat: CATEGORIES.some((c) => c.id === h) ? h : "all", open: "", cc: "", item: "", trending: false };
+}
+
 const Learn = () => {
   const { theme, toggleTheme } = useTheme();
-  const [active, setActive] = useState(CATEGORIES[0].id);
-  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [{ cat, open, cc, item, trending }, setRoute] = useState(readHash);
+  const meta = useCatalogMeta();
   const [query, setQuery] = useState("");
+  const [layout, setLayout] = useState<"grid" | "list">("grid");
+  const [sort, setSort] = useState<"order" | "az" | "short">("order");
+  const [copied, setCopied] = useState(false);
   usePageMeta(
-    "Claude Playbook — Mark Remetio",
-    "Practical guides for getting real work done with Claude: prompting, projects, skills, Claude Code and agent skills.",
+    "Playbook — Mark Remetio",
+    "Practical guides and resources for AI-assisted work: prompting, Claude workflows, agent skills and categorised GitHub repos with use cases.",
   );
 
   useEffect(() => {
     document.body.classList.add("mn-body");
     return () => document.body.classList.remove("mn-body");
   }, []);
-
   useEffect(() => {
-    const onScroll = () => {
-      const pos = window.scrollY + 180;
-      let current = CATEGORIES[0].id;
-      for (const c of CATEGORIES) {
-        const el = document.getElementById(c.id);
-        if (el && pos >= el.offsetTop) current = c.id;
-      }
-      setActive(current);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    const onHash = () => setRoute(readHash());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
   }, []);
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 1600);
+    return () => window.clearTimeout(t);
+  }, [copied]);
 
-  const jump = (id: string, smooth = true) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: smooth ? "smooth" : "auto" });
-    history.replaceState(null, "", `#${id}`);
+  const go = (hash: string) => {
+    history.pushState(null, "", hash ? `#${hash}` : window.location.pathname);
+    setRoute(readHash());
+    window.scrollTo({ top: 0 });
   };
 
-  // Deep links such as /learn#skills land on that section.
-  useEffect(() => {
-    const id = window.location.hash.slice(1);
-    if (CATEGORIES.some((c) => c.id === id)) requestAnimationFrame(() => jump(id, false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const totalGuides = CATEGORIES.reduce((n, c) => n + c.guides.length, 0);
   const q = query.trim().toLowerCase();
-  const index = useMemo(() => CATEGORIES.map((c) => c.guides.map(guideText)), []);
-  const matches = (ci: number, gi: number) => !q || q.split(/\s+/).every((w) => index[ci][gi].includes(w));
-  const shown = CATEGORIES.map((c, ci) => c.guides.map((_, gi) => matches(ci, gi)));
-  const hits = shown.flat().filter(Boolean).length;
-  const allOpen = CATEGORIES.every((c) => c.guides.every((_, gi) => open[`${c.id}-${gi}`]));
-  const setAll = (v: boolean) =>
-    setOpen(Object.fromEntries(CATEGORIES.flatMap((c) => c.guides.map((_, gi) => [`${c.id}-${gi}`, v]))));
+  const shown = useMemo(() => {
+    const words = q.split(/\s+/).filter(Boolean);
+    const list = ALL.filter((e) => (cat === "all" || e.cat.id === cat) && words.every((w) => e.text.includes(w)));
+    if (sort === "az") return [...list].sort((a, b) => a.g.title.localeCompare(b.g.title));
+    if (sort === "short") return [...list].sort((a, b) => a.mins - b.mins);
+    return list;
+  }, [q, cat, sort]);
+
+  const entry = ALL.find((e) => e.key === open);
+  const current = CATEGORIES.find((c) => c.id === cat);
+  const CurIcon = current ? ICONS[current.id] ?? BookOpen : BookOpen;
 
   const renderBlock = (block: BodyBlock, i: number) => {
     if (typeof block === "string") return <p key={i}>{block}</p>;
@@ -609,11 +672,16 @@ const Learn = () => {
             return (
               <li key={r.repo}>
                 <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer">
-                  <span className="mn-mono lp-repo">
-                    <span>{owner}/</span>
-                    {name}
+                  <span className="lp-repo-ic" aria-hidden="true">
+                    <Github size={16} />
                   </span>
-                  <span className="lp-use">{r.use}</span>
+                  <span className="lp-repo-t">
+                    <span className="mn-mono lp-repo">
+                      <span>{owner}/</span>
+                      {name}
+                    </span>
+                    <span className="lp-use">{r.use}</span>
+                  </span>
                   <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
               </li>
@@ -633,23 +701,180 @@ const Learn = () => {
     );
   };
 
+  const Chips = ({ e }: { e: Entry }) => (
+    <span className="lp-chips">
+      <span className="lp-chip mn-mono">{slug(e.cat.label)}</span>
+      <span className="lp-chip lp-chip-meta mn-mono">{e.repos ? `${e.repos} repos` : `${e.mins} min read`}</span>
+    </span>
+  );
+
+  const detail = entry && (() => {
+    const Icon = ICONS[entry.cat.id] ?? BookOpen;
+    const idx = ALL.indexOf(entry);
+    const prev = ALL[idx - 1];
+    const next = ALL[idx + 1];
+    return (
+      <article className="lp-detail">
+        <nav className="lp-crumbs mn-mono" aria-label="Breadcrumb">
+          <button onClick={() => go("")}>playbook</button>
+          <span>/</span>
+          <button onClick={() => go(entry.cat.id)}>{slug(entry.cat.label)}</button>
+          <span>/</span>
+          <b>{entry.g.title}</b>
+        </nav>
+        <div className="lp-detail-grid">
+          <div className="lp-detail-main">
+            <header className="lp-detail-head">
+              <span className="lp-tile" aria-hidden="true">
+                <Icon size={22} />
+              </span>
+              <div>
+                <h1>{entry.g.title}</h1>
+                <p>{entry.g.summary}</p>
+              </div>
+            </header>
+            <div className="lp-body">{entry.g.body.map(renderBlock)}</div>
+            <div className="lp-pager">
+              {prev ? (
+                <button onClick={() => go(prev.key)}>
+                  <span className="mn-mono">
+                    <ArrowLeft size={13} /> Previous
+                  </span>
+                  <b>{prev.g.title}</b>
+                </button>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <button className="next" onClick={() => go(next.key)}>
+                  <span className="mn-mono">
+                    Next <ArrowRight size={13} />
+                  </span>
+                  <b>{next.g.title}</b>
+                </button>
+              )}
+            </div>
+          </div>
+          <aside className="lp-about">
+            <h2 className="mn-mono">About</h2>
+            <p>{entry.cat.blurb}</p>
+            <dl>
+              <div>
+                <dt>Section</dt>
+                <dd>
+                  <button onClick={() => go(entry.cat.id)}>{entry.cat.label}</button>
+                </dd>
+              </div>
+              <div>
+                <dt>{entry.repos ? "Repos" : "Reading time"}</dt>
+                <dd>{entry.repos ? entry.repos : `${entry.mins} min`}</dd>
+              </div>
+              <div>
+                <dt>Guide</dt>
+                <dd>
+                  {entry.gi + 1} of {entry.cat.guides.length}
+                </dd>
+              </div>
+            </dl>
+            <button
+              className="lp-copy"
+              onClick={() => navigator.clipboard?.writeText(window.location.href).then(() => setCopied(true), () => {})}
+            >
+              {copied ? <Check size={15} /> : <Link2 size={15} />} {copied ? "Link copied" : "Copy link"}
+            </button>
+            <p className="lp-about-note mn-mono">Written in my own words · not affiliated with any vendor</p>
+          </aside>
+        </div>
+      </article>
+    );
+  })();
+
   return (
     <div className="mn ready lp">
-      <header className="mn-header scrolled">
-        <div className="mn-wrap">
-          <a className="mn-brand" href="/">
-            <i aria-hidden="true" />
-            Mark Remetio
+      <aside className="lp-side" aria-label="Playbook">
+        <a className="mn-brand lp-brand" href="/">
+          <i aria-hidden="true" />
+          Mark Remetio
+        </a>
+        <p className="lp-side-k mn-mono">Guides</p>
+        <nav className="lp-side-nav" aria-label="Sections">
+          <button className={`lp-side-link${cat === "all" && !entry ? " on" : ""}`} onClick={() => go("")}>
+            <BookOpen size={17} aria-hidden="true" />
+            <span>All guides</span>
+            <em className="mn-mono">{ALL.length}</em>
+          </button>
+          {CATEGORIES.map((c) => {
+            const Icon = ICONS[c.id] ?? BookOpen;
+            return (
+              <button
+                key={c.id}
+                className={`lp-side-link${cat === c.id ? " on" : ""}`}
+                aria-current={cat === c.id ? "true" : undefined}
+                onClick={() => go(c.id)}
+              >
+                <Icon size={17} aria-hidden="true" />
+                <span>{c.label}</span>
+                <em className="mn-mono">{c.guides.length}</em>
+              </button>
+            );
+          })}
+        </nav>
+        <p className="lp-side-k mn-mono">Claude Code catalog</p>
+        <nav className="lp-side-nav" aria-label="Claude Code catalog">
+          {CC_TYPES.map((t) => (
+            <button
+              key={t.id}
+              className={`lp-side-link${cc === t.id ? " on" : ""}`}
+              aria-current={cc === t.id ? "true" : undefined}
+              onClick={() => go(`cc/${t.id}`)}
+            >
+              <t.icon size={17} aria-hidden="true" />
+              <span>{t.label}</span>
+              {meta?.counts[t.id] !== undefined && <em className="mn-mono">{meta.counts[t.id]}</em>}
+            </button>
+          ))}
+          <button className={`lp-side-link${trending ? " on" : ""}`} aria-current={trending ? "true" : undefined} onClick={() => go("trending")}>
+            <TrendingUp size={17} aria-hidden="true" />
+            <span>Trending</span>
+          </button>
+        </nav>
+        <p className="lp-side-k mn-mono">Resources</p>
+        <nav className="lp-side-nav lp-side-res" aria-label="More">
+          <a className="lp-side-link" href="/prompts">
+            <Sparkles size={17} aria-hidden="true" />
+            <span>Prompt library</span>
           </a>
-          <nav className="mn-nav" aria-label="Primary">
-            <a href="/">Home</a>
-            <a href="/prompts">Prompts</a>
-            <a href="/stack">Tools</a>
-            <a href="/learn" className="on" aria-current="page">
-              Playbook
-            </a>
-          </nav>
-          <div className="mn-tools">
+          <a className="lp-side-link" href="/stack">
+            <Wrench size={17} aria-hidden="true" />
+            <span>Tools I use</span>
+          </a>
+          <a className="lp-side-link" href="/">
+            <Home size={17} aria-hidden="true" />
+            <span>Portfolio</span>
+          </a>
+        </nav>
+      </aside>
+
+      <div className="lp-shell">
+        <header className="lp-top">
+          <label className="lp-top-search">
+            <span className="mn-mono" aria-hidden="true">
+              &gt;
+            </span>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                if (entry) go(cat === "all" ? "" : cat);
+                else if (cc && item) go(`cc/${cc}`);
+                else if (trending) go("cc/skills");
+              }}
+              placeholder={cc || trending ? "Search components…" : "Search the playbook…"}
+              aria-label={cc || trending ? "Search components" : "Search the playbook"}
+            />
+          </label>
+          <div className="lp-top-tools">
             <PaletteButton />
             <button
               className="mn-icon"
@@ -659,139 +884,114 @@ const Learn = () => {
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
           </div>
-        </div>
-      </header>
+        </header>
 
-      <section className="mn-wrap lp-hero">
-        <div className="mn-eyebrow mn-mono">
-          <span>Claude Playbook</span>
-          <span>Free · written in my own words</span>
-        </div>
-        <h1 className="mn-display">
-          The Claude <em>Playbook</em>.
-        </h1>
-        <p className="mn-lede">
-          My working reference for getting genuinely good with Claude, from first principles to agent skills.
-          Short guides, organised so you can jump straight to what you need.
-        </p>
-        <div className="mn-stats">
-          <div className="mn-stat">
-            <b>{totalGuides}</b>
-            <span className="mn-mono">Guides</span>
-          </div>
-          <div className="mn-stat">
-            <b>{CATEGORIES.length}</b>
-            <span className="mn-mono">Sections</span>
-          </div>
-          <div className="mn-stat">
-            <b>0</b>
-            <span className="mn-mono">Sign-ups needed</span>
-          </div>
-        </div>
-      </section>
+        {trending ? (
+          <TrendingView go={go} />
+        ) : cc ? (
+          <CatalogView key={cc} type={cc} item={item} go={go} query={query} setQuery={setQuery} />
+        ) : detail ?? (
+          <>
+            <section className="lp-banner">
+              <span className="lp-tile lg" aria-hidden="true">
+                <CurIcon size={30} />
+              </span>
+              <div>
+                <h1>
+                  {current ? `${current.guides.length} ${current.label}` : `${ALL.length} guides & resources`}
+                  {current && <span className="lp-banner-tag"> {current.tag}</span>}
+                </h1>
+                <p>
+                  {current
+                    ? current.blurb
+                    : "My working reference for AI-assisted work: prompting, Claude workflows, agent skills and the open-source repos worth bookmarking, grouped so you can jump to what you need."}
+                </p>
+              </div>
+            </section>
 
-      <div className="mn-wrap lp-layout">
-        <aside className="lp-side">
-          <p className="mn-mono lp-side-k">Contents</p>
-          <nav aria-label="Sections">
-            {CATEGORIES.map((c, i) => (
-              <button
-                key={c.id}
-                className={`lp-side-link${active === c.id ? " on" : ""}`}
-                aria-current={active === c.id ? "true" : undefined}
-                onClick={() => jump(c.id)}
-              >
-                <span className="mn-mono">{String(i + 1).padStart(2, "0")}</span>
-                <span className="t">
-                  {c.label}
-                  <em>{c.tag}</em>
-                </span>
-                {c.time && <span className="mn-mono time">{c.time}</span>}
-              </button>
-            ))}
-          </nav>
-        </aside>
+            <div className="lp-toolbar">
+              <label className="lp-search">
+                <Search size={16} aria-hidden="true" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search guides…"
+                  aria-label="Search guides"
+                />
+              </label>
+              <select className="lp-select" value={cat} onChange={(e) => go(e.target.value === "all" ? "" : e.target.value)} aria-label="Section">
+                <option value="all">All sections</option>
+                {CATEGORIES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.label}
+                  </option>
+                ))}
+              </select>
+              <div className="lp-seg" role="group" aria-label="Layout">
+                <button aria-pressed={layout === "grid"} onClick={() => setLayout("grid")} aria-label="Grid view">
+                  <LayoutGrid size={16} />
+                </button>
+                <button aria-pressed={layout === "list"} onClick={() => setLayout("list")} aria-label="List view">
+                  <List size={16} />
+                </button>
+              </div>
+              <label className="lp-sort">
+                <span className="mn-mono">Sort by</span>
+                <select className="lp-select" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
+                  <option value="order">Playbook order</option>
+                  <option value="az">A → Z</option>
+                  <option value="short">Quickest read</option>
+                </select>
+              </label>
+            </div>
 
-        <main className="lp-main">
-          <div className="lp-tools">
-            <label className="lp-search">
-              <Search size={16} aria-hidden="true" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search the guides…"
-                aria-label="Search the guides"
-              />
-            </label>
-            <button className="mn-btn" onClick={() => setAll(!allOpen)}>
-              {allOpen ? "Collapse all" : "Expand all"}
-            </button>
-          </div>
-          {q && (
-            <p className="mn-mono lp-count" role="status">
-              {hits} {hits === 1 ? "guide" : "guides"} match “{query.trim()}”
+            <p className="lp-count mn-mono" role="status">
+              {shown.length} {shown.length === 1 ? "guide" : "guides"}
+              {q && ` match “${query.trim()}”`}
             </p>
-          )}
 
-          {CATEGORIES.map((c, i) => {
-            if (!shown[i].some(Boolean)) return null;
-            return (
-              <section className="lp-cat" id={c.id} key={c.id} aria-labelledby={`${c.id}-h`}>
-                <header className="lp-cat-head">
-                  <span className="mn-mono lp-no">({String(i + 1).padStart(2, "0")})</span>
-                  <h2 id={`${c.id}-h`}>
-                    {c.label} <em>{c.tag}</em>
-                  </h2>
-                  <p>{c.blurb}</p>
-                  {c.time && <span className="mn-mono lp-time">{c.time}</span>}
-                </header>
-                <ul className="lp-guides">
-                  {c.guides.map((g, gi) => {
-                    if (!shown[i][gi]) return null;
-                    const key = `${c.id}-${gi}`;
-                    const isOpen = !!open[key] || (!!q && hits <= 3);
-                    return (
-                      <li className={`lp-guide${isOpen ? " open" : ""}`} key={key}>
-                        <button
-                          className="lp-toggle"
-                          aria-expanded={isOpen}
-                          aria-controls={`${key}-body`}
-                          onClick={() => setOpen((o) => ({ ...o, [key]: !isOpen }))}
-                        >
-                          <span className="mn-mono lp-gno">{String(gi + 1).padStart(2, "0")}</span>
-                          <span className="lp-gt">
-                            <b>{g.title}</b>
-                            <span>{g.summary}</span>
-                          </span>
-                          <Plus className="lp-plus" size={18} aria-hidden="true" />
-                        </button>
-                        {isOpen && (
-                          <div className="lp-body" id={`${key}-body`}>
-                            {g.body.map(renderBlock)}
-                          </div>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            );
-          })}
-          {q && hits === 0 && <p className="lp-empty">No guides match that search. Try “projects”, “skills” or “prompt”.</p>}
-        </main>
+            {shown.length ? (
+              <ul className={`lp-cards ${layout}`}>
+                {shown.map((e) => {
+                  const Icon = ICONS[e.cat.id] ?? BookOpen;
+                  return (
+                    <li key={e.key}>
+                      <a
+                        className="lp-card"
+                        href={`#${e.key}`}
+                        onClick={(ev) => {
+                          ev.preventDefault();
+                          go(e.key);
+                        }}
+                      >
+                        <span className="lp-tile" aria-hidden="true">
+                          <Icon size={19} />
+                        </span>
+                        <span className="lp-card-t">
+                          <b className="mn-mono">{e.g.title}</b>
+                          <span className="lp-card-d">{e.g.summary}</span>
+                          <Chips e={e} />
+                        </span>
+                        <ArrowUpRight className="lp-card-go" size={16} aria-hidden="true" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p className="lp-empty">No guides match that search. Try “projects”, “mcp” or “prompt”.</p>
+            )}
+          </>
+        )}
+
+        <footer className="lp-foot mn-mono">
+          <span>© {new Date().getFullYear()} Mark Remetio · Personal notes, not affiliated with any vendor</span>
+          <span>
+            <a href="/">Home</a> · <a href="/prompts">Prompts</a> · <a href="/stack">Tools</a>
+          </span>
+        </footer>
       </div>
-
-      <footer className="mn-wrap mn-footer">
-        <div className="mn-footer-row mn-mono">
-          <span>© {new Date().getFullYear()} Mark Remetio · Personal notes, not affiliated with Anthropic</span>
-          <nav aria-label="Footer">
-            <a href="/">Home</a>
-            <a href="/prompts">Prompts</a>
-            <a href="/stack">Tools</a>
-          </nav>
-        </div>
-      </footer>
     </div>
   );
 };

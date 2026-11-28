@@ -632,7 +632,7 @@ const Home = () => {
                 Browse the prompt library <ArrowUpRight size={15} />
               </a>
               <a className="mn-btn rv" href="/learn">
-                Read my Claude Playbook <ArrowUpRight size={15} />
+                Read my Playbook <ArrowUpRight size={15} />
               </a>
             </div>
           </div>
