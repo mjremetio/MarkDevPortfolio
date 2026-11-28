@@ -4,6 +4,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { useContentSection as useSection } from "@/hooks/useContentSection";
 import { getRenderableImageSource } from "@/utils/imagePath";
 import { PaletteButton } from "@/components/CommandPalette";
+import { MobileMenu, NavMenus } from "@/components/SiteNav";
 import ProjectCover from "@/components/ProjectCover";
 import {
   getAboutContent,
@@ -765,8 +766,7 @@ function Header({ name, ready }: { name: string; ready: boolean }) {
               {n.label}
             </a>
           ))}
-          <a href="/prompts">Prompts</a>
-          <a href="/stack">Tools</a>
+          <NavMenus />
         </nav>
         <div className="mn-tools">
           <PaletteButton />
@@ -780,6 +780,7 @@ function Header({ name, ready }: { name: string; ready: boolean }) {
           >
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>
+          <MobileMenu sections={NAV.map((n) => ({ href: `#${n.id}`, label: n.label }))} />
         </div>
       </div>
       <div className="mn-progress" aria-hidden="true" />

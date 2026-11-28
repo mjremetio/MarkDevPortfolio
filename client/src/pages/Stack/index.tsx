@@ -3,6 +3,7 @@ import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PaletteButton } from "@/components/CommandPalette";
+import { MobileMenu, NavMenus } from "@/components/SiteNav";
 import { PRINCIPLES, STACK } from "./data";
 import "../Home/minimal.css";
 import "./stack.css";
@@ -32,11 +33,7 @@ export default function Stack() {
           </a>
           <nav className="mn-nav" aria-label="Primary">
             <a href="/">Home</a>
-            <a href="/prompts">Prompts</a>
-            <a href="/stack" className="on" aria-current="page">
-              Tools
-            </a>
-            <a href="/learn">Playbook</a>
+            <NavMenus current="tools" />
           </nav>
           <div className="mn-tools">
             <PaletteButton />
@@ -47,6 +44,7 @@ export default function Stack() {
             >
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
+            <MobileMenu />
           </div>
         </div>
       </header>

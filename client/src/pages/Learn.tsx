@@ -25,6 +25,7 @@ import {
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PaletteButton } from "@/components/CommandPalette";
+import { NavMenus } from "@/components/SiteNav";
 import { CC_TYPES, CatalogView, TrendingView, useCatalogMeta } from "./learnCatalog";
 import "./Home/minimal.css";
 import "./learn.css";
@@ -927,6 +928,10 @@ const Learn = () => {
               aria-label={cc || trending ? "Search components" : "Search the playbook"}
             />
           </label>
+          <nav className="mn-nav lp-top-nav" aria-label="Primary">
+            <a href="/">Home</a>
+            <NavMenus current="playbook" />
+          </nav>
           <div className="lp-top-tools">
             <PaletteButton />
             <button

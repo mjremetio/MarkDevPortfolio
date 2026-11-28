@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Copy, Download, Moon, Pause, Play, Search, Shuffle
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { PaletteButton } from "@/components/CommandPalette";
+import { MobileMenu, NavMenus } from "@/components/SiteNav";
 import { CODING_CATEGORIES, CODING_PROMPTS } from "./codingPrompts";
 import { FIX_GROUPS, FIX_PROMPTS } from "./fixPrompts";
 import { BannerBuilder, VideoBuilder } from "./builders";
@@ -565,11 +566,7 @@ export default function Prompts() {
           </a>
           <nav className="mn-nav" aria-label="Primary">
             <a href="/">Home</a>
-            <a href="/prompts" className="on" aria-current="page">
-              Prompts
-            </a>
-            <a href="/stack">Tools</a>
-            <a href="/learn">Playbook</a>
+            <NavMenus current="prompts" />
           </nav>
           <div className="mn-tools">
             <PaletteButton />
@@ -580,6 +577,7 @@ export default function Prompts() {
             >
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
+            <MobileMenu />
           </div>
         </div>
       </header>
