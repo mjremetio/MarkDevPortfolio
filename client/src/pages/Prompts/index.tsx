@@ -569,7 +569,7 @@ export default function Prompts() {
             <a href="/prompts" className="on" aria-current="page">
               Prompts
             </a>
-            <a href="/stack">Stack</a>
+            <a href="/stack">Tools</a>
             <a href="/learn">Playbook</a>
           </nav>
           <div className="mn-tools">

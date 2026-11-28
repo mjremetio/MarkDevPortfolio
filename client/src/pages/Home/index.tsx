@@ -641,7 +641,7 @@ const Home = () => {
           <nav aria-label="Footer">
             <a href="/desk">3D desk</a>
             <a href="/prompts">Prompts</a>
-            <a href="/stack">Stack</a>
+            <a href="/stack">Tools</a>
             <a href="/learn">Playbook</a>
             <a href="#top">Back to top ↑</a>
           </nav>
@@ -729,7 +729,7 @@ function Header({ name, ready }: { name: string; ready: boolean }) {
             </a>
           ))}
           <a href="/prompts">Prompts</a>
-          <a href="/stack">Stack</a>
+          <a href="/stack">Tools</a>
         </nav>
         <div className="mn-tools">
           <span className="mn-clock mn-mono" title="Local time in Manila">

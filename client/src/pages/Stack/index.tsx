@@ -33,7 +33,7 @@ export default function Stack() {
             <a href="/">Home</a>
             <a href="/prompts">Prompts</a>
             <a href="/stack" className="on" aria-current="page">
-              Stack
+              Tools
             </a>
             <a href="/learn">Playbook</a>
           </nav>
