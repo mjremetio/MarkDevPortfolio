@@ -13,6 +13,8 @@ const AdminDashboard = lazy(() => import("@/pages/AdminDashboard"));
 const Learn = lazy(() => import("@/pages/Learn"));
 const Prompts = lazy(() => import("@/pages/Prompts"));
 const Desk = lazy(() => import("@/pages/Desk"));
+const Hub = lazy(() => import("@/pages/Hub"));
+const Stack = lazy(() => import("@/pages/Stack"));
 
 function App() {
   return (
@@ -31,6 +33,12 @@ function App() {
             </Route>
             <Route path="/prompts">
               <Prompts />
+            </Route>
+            <Route path="/stack">
+              <Stack />
+            </Route>
+            <Route path="/hub">
+              <Hub />
             </Route>
             <Route path="/desk">
               <Desk />

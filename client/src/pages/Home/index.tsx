@@ -1,7 +1,7 @@
 import { type CSSProperties, forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowUpRight, Check, Copy, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
+import { useContentSection as useSection } from "@/hooks/useContentSection";
 import { getRenderableImageSource } from "@/utils/imagePath";
 import {
   getAboutContent,
@@ -31,12 +31,6 @@ const NAV = [
 ];
 
 // ───────────────────────────── helpers ─────────────────────────────
-
-/** CMS section via react-query (cached across routes), bundled default until it lands. */
-function useSection<T>(section: string, fallback: T): [T, boolean] {
-  const q = useQuery<T>({ queryKey: [`/api/content/${section}`] });
-  return [q.data ?? fallback, q.isFetched];
-}
 
 const isRealUrl = (u?: string) => !!u && /^https?:\/\/[^/]+/.test(u);
 
@@ -647,6 +641,7 @@ const Home = () => {
           <nav aria-label="Footer">
             <a href="/desk">3D desk</a>
             <a href="/prompts">Prompts</a>
+            <a href="/stack">Stack</a>
             <a href="/learn">Playbook</a>
             <a href="#top">Back to top ↑</a>
           </nav>
@@ -734,7 +729,7 @@ function Header({ name, ready }: { name: string; ready: boolean }) {
             </a>
           ))}
           <a href="/prompts">Prompts</a>
-          <a href="/desk">Desk</a>
+          <a href="/stack">Stack</a>
         </nav>
         <div className="mn-tools">
           <span className="mn-clock mn-mono" title="Local time in Manila">

@@ -5,6 +5,7 @@ import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { CODING_CATEGORIES, CODING_PROMPTS } from "./codingPrompts";
 import { FIX_GROUPS, FIX_PROMPTS } from "./fixPrompts";
+import { BannerBuilder, VideoBuilder } from "./builders";
 import "../Home/minimal.css";
 import "./prompts.css";
 
@@ -40,6 +41,8 @@ interface Sound {
 
 const TABS = [
   { id: "coding", label: "Coding" },
+  { id: "video-builder", label: "Video builder" },
+  { id: "banner-builder", label: "Banner builder" },
   { id: "videos", label: "Video" },
   { id: "fixes", label: "Fix-it" },
   { id: "sounds", label: "Sound effects" },
@@ -566,8 +569,8 @@ export default function Prompts() {
             <a href="/prompts" className="on" aria-current="page">
               Prompts
             </a>
+            <a href="/stack">Stack</a>
             <a href="/learn">Playbook</a>
-            <a href="/desk">Desk</a>
           </nav>
           <div className="mn-tools">
             <button
@@ -590,7 +593,7 @@ export default function Prompts() {
           Prompts that <em>actually</em> ship.
         </h1>
         <p className="mn-lede">
-          Coding prompts I use for agents, RAG and everyday engineering, a credited index of videos people made with
+          Coding prompts I use for agents, RAG and everyday engineering, two prompt builders with a live demo, a credited index of videos people made with
           Claude in code, fix-it prompts for when a render looks off, and a free sound pack.
         </p>
         <div className="mn-stats">
@@ -627,6 +630,8 @@ export default function Prompts() {
         </div>
         <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {tab === "coding" && <CodingTab />}
+          {tab === "video-builder" && <VideoBuilder />}
+          {tab === "banner-builder" && <BannerBuilder />}
           {tab === "videos" && <VideoTab />}
           {tab === "fixes" && <FixTab />}
           {tab === "sounds" && <SoundTab />}

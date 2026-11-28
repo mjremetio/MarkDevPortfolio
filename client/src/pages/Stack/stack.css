@@ -1,0 +1,203 @@
+/* /stack — editorial tables. Chips reuse .pl-chip from the prompt library. */
+
+.st-hero {
+  padding-top: calc(var(--mn-header-h, 60px) + 72px);
+  padding-bottom: 40px;
+}
+.st-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid var(--mn-line);
+  font-size: 11px;
+}
+.st-toc a {
+  color: var(--mn-muted);
+}
+.st-toc a:hover {
+  color: var(--mn-fg);
+}
+.st-toc span {
+  color: var(--mn-faint);
+  margin-left: 4px;
+}
+
+.st-rules h2,
+.st-group h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 32px);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.st-rules ol {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.st-rules li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--mn-line);
+  border-radius: 16px;
+}
+.st-rules li .mn-mono {
+  color: var(--mn-accent-text);
+  font-size: 11px;
+}
+.st-rules li b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.st-rules li p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mn-muted);
+}
+
+.st-main {
+  padding-top: 56px;
+  padding-bottom: 96px;
+}
+.st-filter {
+  position: sticky;
+  top: var(--mn-header-h, 60px);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 0;
+  background: var(--mn-bg);
+  border-bottom: 1px solid var(--mn-line);
+}
+.st-group {
+  padding-top: 48px;
+  scroll-margin-top: calc(var(--mn-header-h, 60px) + 60px);
+}
+.st-group > header p {
+  margin: 4px 0 18px;
+  color: var(--mn-muted);
+}
+.st-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) 1.4fr 1.6fr 110px;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--mn-line);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: background-color 0.15s ease;
+}
+.st-row:not(.st-head):hover {
+  background: var(--mn-hover);
+}
+.st-head {
+  font-size: 10.5px;
+  color: var(--mn-faint);
+  padding: 8px 0;
+}
+.st-name {
+  display: flex;
+  flex-direction: column;
+}
+.st-name a,
+.st-name b {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--mn-fg);
+}
+.st-name a:hover {
+  color: var(--mn-accent-text);
+}
+.st-name small {
+  font-size: 12px;
+  color: var(--mn-faint);
+}
+.st-use {
+  color: var(--mn-muted);
+}
+.st-kind {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--mn-line);
+  font-size: 10px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.st-kind.k-plugin,
+.st-kind.k-skill {
+  border-color: color-mix(in srgb, var(--mn-accent) 50%, transparent);
+  color: var(--mn-accent-text);
+}
+.st-kind.k-open-source {
+  border-color: color-mix(in srgb, #16a34a 50%, transparent);
+  color: #16a34a;
+}
+.st-credit {
+  margin-top: 48px;
+  font-size: 14px;
+  color: var(--mn-muted);
+}
+.st-credit a {
+  color: var(--mn-fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* chip styles live in the prompt library sheet; duplicated minimal version here */
+.st .pl-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--mn-line);
+  background: none;
+  color: var(--mn-muted);
+  cursor: pointer;
+  font-size: 11px;
+}
+.st .pl-chip:hover {
+  color: var(--mn-fg);
+  border-color: var(--mn-fg);
+}
+.st .pl-chip[aria-pressed="true"] {
+  color: var(--mn-fg);
+  border-color: var(--mn-accent);
+  background: color-mix(in srgb, var(--mn-accent) 10%, transparent);
+}
+
+@media (max-width: 900px) {
+  .st-rules ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-row {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  .st-head {
+    display: none;
+  }
+  .st-row > :nth-child(2),
+  .st-row > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .st-row > :nth-child(4) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+@media (max-width: 560px) {
+  .st-rules ol {
+    grid-template-columns: 1fr;
+  }
+}
