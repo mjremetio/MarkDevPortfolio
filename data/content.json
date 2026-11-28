@@ -82,8 +82,8 @@
     ],
     "experience": "7+ Years",
     "description": [
-      "Detail-oriented Web Developer with over 7 years of hands-on experience specializing in both Front-End and Back-End development, including UI/UX design and server management. Proven track record in deploying live applications and driving their market presence, demonstrating a keen understanding of the complete development lifecycle.",
-      "I'm passionate about creating clean, efficient code and intuitive user experiences. My expertise spans from crafting visually appealing interfaces to implementing robust back-end systems and managing server infrastructure."
+      "Full-stack and AI engineer with 7+ years of experience shipping web apps, iOS apps and AI products. I model software around the business with Domain-Driven Design and clean, test-driven architecture, and I build AI that holds up in production: tool-using agents, MCP integrations, RAG over real documents, and LLM pipelines tuned for quality and cost.",
+      "Day to day I work AI-first. I plan with spec-driven workflows and agent skills, build and review alongside Claude Code, and keep the fundamentals that make that safe: bounded contexts and a shared ubiquitous language, tests and evals, observability, and servers I understand end to end. I still sweat the details people actually see."
     ],
     "profilePicture": "/api/uploads/3"
   },
@@ -140,6 +140,14 @@
           {
             "name": "REST API Design",
             "percentage": 90
+          },
+          {
+            "name": "Domain-Driven Design (DDD)",
+            "percentage": 85
+          },
+          {
+            "name": "Clean / Hexagonal Architecture",
+            "percentage": 82
           },
           {
             "name": "MySQL / PostgreSQL",

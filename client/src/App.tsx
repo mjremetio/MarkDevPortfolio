@@ -4,8 +4,6 @@ import { Route, Switch } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { Toaster } from "@/components/ui/toaster";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { AccessibilityProvider } from "@/contexts/AccessibilityContext";
-import AccessibilityPanel from "@/components/AccessibilityPanel";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
 
@@ -20,35 +18,32 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <AccessibilityProvider>
-          <Suspense fallback={<div className="route-fallback" />}>
-            <Switch>
-              <Route path="/maglogin">
-                <AdminLogin />
-              </Route>
-              <Route path="/admin">
-                <AdminDashboard />
-              </Route>
-              <Route path="/learn">
-                <Learn />
-              </Route>
-              <Route path="/prompts">
-                <Prompts />
-              </Route>
-              <Route path="/desk">
-                <Desk />
-              </Route>
-              <Route path="/">
-                <Home />
-              </Route>
-              <Route>
-                <NotFound />
-              </Route>
-            </Switch>
-          </Suspense>
-          <AccessibilityPanel />
-          <Toaster />
-        </AccessibilityProvider>
+        <Suspense fallback={<div className="route-fallback" />}>
+          <Switch>
+            <Route path="/maglogin">
+              <AdminLogin />
+            </Route>
+            <Route path="/admin">
+              <AdminDashboard />
+            </Route>
+            <Route path="/learn">
+              <Learn />
+            </Route>
+            <Route path="/prompts">
+              <Prompts />
+            </Route>
+            <Route path="/desk">
+              <Desk />
+            </Route>
+            <Route path="/">
+              <Home />
+            </Route>
+            <Route>
+              <NotFound />
+            </Route>
+          </Switch>
+        </Suspense>
+        <Toaster />
       </ThemeProvider>
     </QueryClientProvider>
   );

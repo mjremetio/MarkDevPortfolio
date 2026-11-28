@@ -14,12 +14,6 @@
     --font-mono: "Fira Code", ui-monospace, "SF Mono", Consolas, monospace;
     --font-sans: var(--font-body);
 
-    /* Accessibility variables with defaults */
-    --a11y-font-scale: 1;
-    --a11y-font-family: var(--font-body);
-    --a11y-line-height: 1.65;
-    --a11y-letter-spacing: 0px;
-
     --r: 18px;
 
     /* Default (dark/void) tokens so first paint is never unstyled */
@@ -47,11 +41,11 @@
   }
 
   body {
-    font-family: var(--a11y-font-family);
+    font-family: var(--font-body);
     background: var(--bg);
     color: var(--ink);
     font-size: 16px;
-    line-height: var(--a11y-line-height);
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     transition: background-color 0.5s ease, color 0.5s ease;
@@ -105,29 +99,8 @@
   --code-face: rgba(20, 24, 58, 0.85);
 }
 
-/* Apply accessibility settings to text elements */
 html {
-  font-size: calc(16px * var(--a11y-font-scale));
   scroll-behavior: smooth;
-}
-
-body,
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-span,
-button,
-a,
-li,
-input,
-select,
-textarea {
-  font-family: var(--a11y-font-family);
-  letter-spacing: var(--a11y-letter-spacing);
 }
 
 section {
@@ -595,38 +568,7 @@ section {
   }
 }
 
-/* =====================================================
-   ACCESSIBILITY (preserved)
-   ===================================================== */
-.enhanced-focus *:focus {
-  outline: 3px solid var(--indigo) !important;
-  outline-offset: 3px !important;
-}
-.enhanced-focus *:focus-visible {
-  box-shadow: 0 0 0 3px var(--indigo) !important;
-}
-
-.reduced-motion * {
-  transition-duration: 0.001ms !important;
-  animation-duration: 0.001ms !important;
-  animation-iteration-count: 1 !important;
-}
-
-.high-contrast.light {
-  --ink: #000;
-  --muted: #1a1a1a;
-  --bg: #fff;
-  --line: rgba(0, 0, 0, 0.5);
-  --line-strong: rgba(0, 0, 0, 0.7);
-}
-.high-contrast.dark {
-  --ink: #fff;
-  --muted: #e5e5e5;
-  --bg: #000;
-  --line: rgba(255, 255, 255, 0.5);
-  --line-strong: rgba(255, 255, 255, 0.7);
-}
-
+/* Respect the OS-level reduced-motion setting */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -648,15 +590,6 @@ section {
   #cursor-ring {
     display: none;
   }
-}
-
-/* Dyslexic font fallback */
-@font-face {
-  font-family: "Open Dyslexic";
-  src: url("https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/woff/OpenDyslexic-Regular.woff") format("woff");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
 }
 
 /* Blank, theme-coloured placeholder while a lazy route loads. */

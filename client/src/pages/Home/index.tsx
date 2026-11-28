@@ -1,8 +1,7 @@
 import { type CSSProperties, forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Accessibility, ArrowDown, ArrowUpRight, Check, Copy, Moon, Sun } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Copy, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
-import { useAccessibility } from "@/contexts/AccessibilityContext";
 import { getRenderableImageSource } from "@/utils/imagePath";
 import {
   getAboutContent,
@@ -422,7 +421,7 @@ const Home = () => {
             <dl className="mn-facts rv">
               <div>
                 <dt className="mn-mono">Focus</dt>
-                <dd>Full-stack, AI agents &amp; RAG</dd>
+                <dd>AI engineering, full-stack &amp; DDD</dd>
               </div>
               <div>
                 <dt className="mn-mono">Experience</dt>
@@ -714,7 +713,6 @@ function useScrollChrome() {
 
 function Header({ name, ready }: { name: string; ready: boolean }) {
   const { theme, toggleTheme } = useTheme();
-  const { togglePanel } = useAccessibility();
   const ref = useScrollChrome();
   const active = useActiveSection(ready);
   return (
@@ -742,9 +740,6 @@ function Header({ name, ready }: { name: string; ready: boolean }) {
           <span className="mn-clock mn-mono" title="Local time in Manila">
             <Clock timeZone="Asia/Manila" prefix="PH " />
           </span>
-          <button className="mn-icon" onClick={togglePanel} aria-label="Accessibility settings">
-            <Accessibility size={17} />
-          </button>
           <button
             className="mn-icon"
             onClick={toggleTheme}

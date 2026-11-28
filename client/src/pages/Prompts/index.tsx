@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Copy, Download, Moon, Pause, Play, Search, Shuffle
 import { useTheme } from "@/hooks/useTheme";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { CODING_CATEGORIES, CODING_PROMPTS } from "./codingPrompts";
+import { FIX_GROUPS, FIX_PROMPTS } from "./fixPrompts";
 import "../Home/minimal.css";
 import "./prompts.css";
 
@@ -40,6 +41,7 @@ interface Sound {
 const TABS = [
   { id: "coding", label: "Coding" },
   { id: "videos", label: "Video" },
+  { id: "fixes", label: "Fix-it" },
   { id: "sounds", label: "Sound effects" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -348,6 +350,67 @@ function VideoTab() {
   );
 }
 
+// ───────────────────────────── fix-it ─────────────────────────────
+
+function FixTab() {
+  const [q, setQ] = useState("");
+  const [group, setGroup] = useState<string>("all");
+  const list = FIX_PROMPTS.filter(
+    (f) => (group === "all" || f.group === group) && matches(q, f.problem, f.cause, f.prompt),
+  );
+  const groups = FIX_GROUPS.map((g) => [g, list.filter((f) => f.group === g)] as const).filter(([, l]) => l.length);
+  return (
+    <>
+      <p className="pl-tip">
+        First render of a code-made video look off? Paste the matching follow-up into the same Claude Code chat.
+      </p>
+      <div className="pl-toolbar">
+        <SearchBox value={q} onChange={setQ} placeholder="Describe the problem (sync, captions, stutter…)" />
+        <Chips
+          label="Problem area"
+          value={group}
+          onChange={setGroup}
+          options={[
+            { value: "all", label: "All", count: FIX_PROMPTS.length },
+            ...FIX_GROUPS.map((g) => ({ value: g, label: g, count: FIX_PROMPTS.filter((f) => f.group === g).length })),
+          ]}
+        />
+      </div>
+      {groups.map(([g, items]) => (
+        <section key={g} className="pl-group">
+          <h3 className="mn-mono">
+            {g} <span>{items.length}</span>
+          </h3>
+          <ul className="pl-fixes mn-list">
+            {items.map((f) => (
+              <li key={f.id} id={f.id} className="pl-fix">
+                <div>
+                  <h4>{f.problem}</h4>
+                  <p className="pl-summary">
+                    <span className="mn-mono">Why:</span> {f.cause}
+                  </p>
+                </div>
+                <div className="pl-fix-body">
+                  <p>{f.prompt}</p>
+                  <CopyButton text={f.prompt} label="Copy fix" />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      {groups.length === 0 && <p className="pl-empty">No fixes match that search.</p>}
+      <p className="pl-credit">
+        Problem list inspired by the{" "}
+        <a href="https://lumpongautomated.com/opus-video-library/fixes" target="_blank" rel="noopener noreferrer">
+          Lumpong Automated fix-it prompts
+        </a>
+        ; the prompts here are written for this site and free to copy.
+      </p>
+    </>
+  );
+}
+
 // ───────────────────────────── sounds ─────────────────────────────
 
 function SoundTab() {
@@ -528,7 +591,7 @@ export default function Prompts() {
         </h1>
         <p className="mn-lede">
           Coding prompts I use for agents, RAG and everyday engineering, a credited index of videos people made with
-          Claude in code, and a free sound pack for them.
+          Claude in code, fix-it prompts for when a render looks off, and a free sound pack.
         </p>
         <div className="mn-stats">
           <div className="mn-stat">
@@ -565,6 +628,7 @@ export default function Prompts() {
         <div id={`panel-${tab}`} role="tabpanel" aria-labelledby={`tab-${tab}`}>
           {tab === "coding" && <CodingTab />}
           {tab === "videos" && <VideoTab />}
+          {tab === "fixes" && <FixTab />}
           {tab === "sounds" && <SoundTab />}
         </div>
       </main>
