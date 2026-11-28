@@ -14,10 +14,7 @@ const TOTAL = STACK.reduce((n, g) => n + g.tools.length, 0);
 export default function Stack() {
   const { theme, toggleTheme } = useTheme();
   const [kind, setKind] = useState("All");
-  usePageMeta(
-    "Stack — Mark Remetio",
-    "The tools Mark Remetio builds with: Claude Code and its plugins, a code-rendered video pipeline, this site's libraries and the automation behind it.",
-  );
+  usePageMeta("stack");
   useEffect(() => {
     document.body.classList.add("mn-body");
     return () => document.body.classList.remove("mn-body");

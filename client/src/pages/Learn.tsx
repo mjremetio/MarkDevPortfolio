@@ -660,10 +660,7 @@ const Learn = () => {
   const [layout, setLayout] = useState<"grid" | "list">("grid");
   const [sort, setSort] = useState<"order" | "az" | "short">("order");
   const [copied, setCopied] = useState(false);
-  usePageMeta(
-    "Playbook — Mark Remetio",
-    "Practical guides and resources for AI-assisted work: prompting, Claude workflows, agent skills and categorised GitHub repos with use cases.",
-  );
+  usePageMeta("learn");
 
   useEffect(() => {
     document.body.classList.add("mn-body");

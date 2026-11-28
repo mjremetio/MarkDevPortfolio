@@ -5,6 +5,7 @@ import type { DeskController, DeskState, FocusMode, HintKind } from "./scene";
 import { TABS, type Tab } from "./screenUI";
 import { ACHIEVEMENTS, award, unlocked, type Achievement } from "./achievements";
 import { SWITCHES } from "./keySynth";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import "./desk.css";
 
 const THEME_LABELS: Record<string, string> = {
@@ -184,9 +185,9 @@ const Desk = () => {
     window.setTimeout(() => setFlash(false), 450);
   };
 
+  usePageMeta("desk");
+
   useEffect(() => {
-    const prevTitle = document.title;
-    document.title = "Desk Setup — Mark Remetio";
     const mount = mountRef.current;
     if (!mount) return;
     let cancelled = false;
@@ -229,7 +230,6 @@ const Desk = () => {
 
     return () => {
       cancelled = true;
-      document.title = prevTitle;
       ctrlRef.current?.dispose();
       ctrlRef.current = null;
     };

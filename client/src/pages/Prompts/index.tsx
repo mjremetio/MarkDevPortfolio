@@ -520,10 +520,7 @@ export default function Prompts() {
   const { favs } = useFavs();
   const lib = LIBS.find((l) => l.id === tab);
 
-  usePageMeta(
-    "Prompt Library — Mark Remetio",
-    "Free coding prompts for agents, RAG and LLM cost optimization, 700+ credited Claude video prompts, and a CC0 sound-effects pack.",
-  );
+  usePageMeta("prompts");
 
   useEffect(() => {
     document.body.classList.add("mn-body");
