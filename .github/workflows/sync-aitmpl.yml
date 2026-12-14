@@ -1,0 +1,40 @@
+name: Sync Claude Code catalog
+
+# Daily refresh of the Playbook's catalog and trending data from
+# github.com/davila7/claude-code-templates (MIT). Upstream updates ~03:10 UTC.
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-aitmpl
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch catalog and trending data
+        run: node scripts/sync-aitmpl.mjs
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- client/public/data/aitmpl; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add client/public/data/aitmpl
+          git commit -m "chore: daily catalog + trending sync"
+          git push
